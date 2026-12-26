@@ -7,3 +7,15 @@ dialog{border:0;padding:0;color:white;background:#071c2c;width:100%;max-width:no
 @media(max-width:720px){nav,footer{width:93%;gap:14px;height:60px;font-size:13px}.brand{font-size:14px;letter-spacing:.08em;gap:6px}.brand svg{width:31px}.home,.contents{max-width:460px;width:88%}.intro{display:block;padding:34px 0 26px}.intro h1{margin:6px 0 16px}.intro p{padding-left:14px;letter-spacing:.03em;line-height:1.65}#books,.contents,#about{display:block}.book{margin-bottom:40px}.caption{margin-top:12px;gap:12px}.caption strong{font-size:19px}.book p{font-size:16px;margin-top:0}#about{padding:24px 16px;margin-top:36px;font-size:15px}#about h2{margin-bottom:24px;font-size:24px}#about a{display:block}.contents{padding-top:24px}.contents .art{width:65%;margin:0 auto 28px}.contents h1{font-size:28px}.paper{font-size:17px}.paper h2{font-size:24px}footer{font-size:12px;gap:10px;margin-top:40px}.read h1{font-size:15px}}
 @media(max-width:370px){nav{gap:9px;font-size:12px}.brand{font-size:13px}.brand svg{width:26px}footer{font-size:11px}.read h1 span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.art img{transition:none}}
+
+#books{row-gap:44px}.paper{overflow-wrap:anywhere}.read h1 span{white-space:nowrap}:is([data-book="gita"],[data-book="church"]) article p:last-child{font-size:.88em;color:var(--muted)}
+
+#about{background:linear-gradient(130deg,#103554,#164969 65%,#0e3a57);color:#f7fbff;grid-template-columns:39% 1fr;gap:4%;font-size:17px}
+#about h2{font-size:clamp(30px,3.5vw,44px);margin:0 0 18px}
+#about .greeting p{font-size:1.16em;letter-spacing:.04em}
+#about .reach{display:grid;gap:10px;font-size:15px;justify-items:start}
+#about a{color:#d6ecff;text-decoration-thickness:1px}
+#about .bio strong,#about a:hover{color:#ffda98}
+#about .message{font-size:15px}
+@media(max-width:900px){#about{padding:5%;font-size:16px}}
+@media(max-width:720px){#about{padding:30px 6%;font-size:16px}#about .greeting{padding-bottom:24px;margin-bottom:26px;border-bottom:1px solid #a5c9e455}#about .bio br{display:none}#about .bio strong{display:block;margin-bottom:8px}#about p{text-wrap:pretty}}

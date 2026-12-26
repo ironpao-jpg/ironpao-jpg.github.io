@@ -5,7 +5,7 @@ try {
   if(book) localStorage.setItem('iy:'+book.dataset.book,book.dataset.chapter);
   if(resume) {
     const n=localStorage.getItem('iy:'+resume.dataset.resume);
-    if(/^0[1-8]$/.test(n)&&document.querySelector('ol a[href="'+n+'.html"]')){
+    if(/^\d{2}$/.test(n)&&document.querySelector('ol a[href="'+n+'.html"]')){
       resume.href=n+'.html';
       resume.textContent='繼續閱讀第 '+n+' 回　→';
     }
