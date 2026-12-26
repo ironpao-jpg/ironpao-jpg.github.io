@@ -26,29 +26,6 @@ body {
   background: linear-gradient(180deg, #091e33, #123654 52%, #0a243e 92%, #091e33);
 }
 header { background: #091e33; }
-.brand svg { height:auto; aspect-ratio:1; border-radius:50%; box-shadow:0 0 0 1px #78aed46b; }
-.lake-hero {
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  display:grid;
-  align-items:center;
-  min-height:clamp(350px,28vw,545px);
-  background:#091e33;
-}
-.lake-hero::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:url(moonlake.svg) center center / cover no-repeat;
-  mask-image:linear-gradient(to bottom, #000 78%,transparent);
-}
-.welcome {width:min(90%,1120px);margin:auto;padding:40px 0 54px}
-.welcome small {letter-spacing:.22em}
-.welcome small:before {content:"";display:inline-block;vertical-align:middle;background:var(--gold);height:1px;width:37px;margin-right:16px}
-.welcome h1 {font-size:clamp(46px,5vw,74px);letter-spacing:.1em;margin:12px 0 14px;line-height:1.26}
-.welcome p {color:#e0edf9;font:clamp(17px,1.45vw,20px)/1.86 var(--serif);letter-spacing:.08em}
 .gallery {background:linear-gradient(#091e33 0,#091e33 18%,#123654 54%,#0a243e 100%)}
 #books {scroll-margin-top:86px}
 .shelf-label {display:flex;gap:22px;align-items:center;padding:18px 0 30px}
@@ -78,11 +55,9 @@ header { background: #091e33; }
 #about .message:hover, #about .reach a:hover {color:#ffe0a8}
 .paper details a {color:#b9e1ff}
 .paper details a:hover {color:var(--gold)}
-@media(min-width:1950px) {
-  .lake-hero::before {background-size:1950px auto;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent),linear-gradient(#000 78%,transparent);mask-composite:intersect;max-width:1950px;margin:auto}
-}
+
 @media(min-width:721px) and (max-width:1020px) {
-  .lake-hero::before {background-position:55% center}
+
   #about {gap:4%;grid-template-columns:37% 1fr}
   #about .bio br {display:none}
   #about .bio strong {display:block}
@@ -93,15 +68,6 @@ header { background: #091e33; }
   .moments img:not(:first-child) {aspect-ratio:1.28;height:auto}
 }
 @media(max-width:720px) {
-  .lake-hero {display:block;min-height:422px;background:linear-gradient(#091e33,#0a2340 40%,#091e33)}
-  .lake-hero::before {
-    width:940px;height:300px;left:calc(69% - 658px);top:auto;
-    mask-image:linear-gradient(transparent,#000 32%,#000 90%,transparent);
-  }
-  .welcome {width:min(88%,460px);padding:36px 0 0}
-  .welcome small {font-size:12px}
-  .welcome h1 {font-size:clamp(36px,10.4vw,48px);margin:10px 0 12px;letter-spacing:.08em}
-  .welcome p {font-size:clamp(15px,4vw,17px);letter-spacing:.035em;line-height:1.8}
   .shelf-label {padding:10px 0 22px;gap:12px}
   .shelf-label small {font-size:12px}
   #books {scroll-margin-top:66px}

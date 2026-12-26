@@ -3,6 +3,21 @@
  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s))
  const el=(tag,text,cls)=>{const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node}
  const box=$('#note'), prefix=document.body.dataset.root
+ const menu=$('nav .menu')
+ if(menu){
+   const nav=menu.closest('nav')
+   const close=()=>menu.setAttribute('aria-expanded','false')
+   const wide=matchMedia('(min-width: 721px)')
+   menu.hidden=false
+   nav.classList.add('collapsible')
+   menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
+   document.addEventListener('click',e=>{if(!menu.contains(e.target))close()})
+   nav.addEventListener('focusout',e=>{if(!nav.contains(e.relatedTarget))close()})
+   nav.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}
+   })
+   wide.addEventListener('change',close)
+ }
  let timeout
  function note(text){clearTimeout(timeout);box.textContent=text;timeout=setTimeout(()=>box.textContent='',3200)}
  let memory={},local=true

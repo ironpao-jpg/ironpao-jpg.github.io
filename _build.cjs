@@ -9,9 +9,7 @@ const lines=f=>read(f).trim().split('\n').map(s=>s.split('|'))
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const root='https://ironpao-jpg.github.io/', canonical=f=>root+f.replace(/index\.html$/,'')
 const pad=n=>String(n).padStart(2,'0'), clean=s=>s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()
-const old=read('index.html'), logo=old.match(/<svg [^>]*>.*?<\/svg>/)[0]
-const about=old.match(/<section id="about"[\s\S]*?<\/section>/)[0]
-const intro=old.match(/<div class="welcome">[\s\S]*?<\/p>/)[0]
+const {banner,about,farewell,brand}=require('./_ferry.cjs')
 const meta=lines('_stories.txt'),edges=lines('_links.txt'),story={},list=[],pages=new Map(),cards=[]
 for(const [letter,dir,name,short,cover,category,blurb,last,invite] of books){
   assert(/^[A-Z]$/.test(letter)&&/^[a-z0-9-]+$/.test(dir))
@@ -52,26 +50,32 @@ const artfile=b=>b.dir+'/'+b.cover
 const social=(file,title,sub,art)=>{const out=file.replace('.html','-og.jpg');cards.push({out,title,sub,art});return out}
 const shelfLink=(x,pre='')=>link(pre+x.file,`<small>${label(x)}</small><strong>${x.title}</strong>`,'story-link')
 const selector=(name,note)=>`<div class="shelf-label"><h2>${name}</h2><span aria-hidden="true"></span><small>${note}</small></div>`
-const footer=p=>`<footer><span>© IRONYOGAI　小鋼炮</span><a href="${p}library.html">我的書籤</a><a href="${p}classes.html">課程與合作</a><a href="#top">回到頂端 ↑</a></footer>`
-const nav=(p,file,reader)=>`<header><nav aria-label="主導覽"><a class="brand" aria-label="IRONYOGAI 首頁" href="${file==='index.html'?'#top':p+'index.html'}">${logo}IRONYOGAI</a>${reader||`<a href="${file==='index.html'?'':p+'index.html'}#books">故事書櫃</a><a href="${p}explore.html">探索主題</a><a href="${file==='index.html'?'':p+'index.html'}#about">認識老師</a><a href="${p}classes.html">一起練習</a><a href="${p}library.html" class="saves" aria-label="我的書籤"><svg width="18" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 2h14v19l-7-5-7 5z"/></svg></a>`}</nav><i id="progress"></i></header>`
+const footer=p=>`<footer><span>© IronyogAI　小鋼炮</span><a href="${p}library.html">我的書籤</a><a href="${p}classes.html">舒緩瑜珈</a><a href="#top">回到頂端 ↑</a></footer>`
+function nav(p,file,reader){
+  const home=file==='index.html'?'':p+'index.html'
+  const menu=`<button class="menu" hidden aria-label="選單" aria-expanded="false" aria-controls="site-links"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+    <div id="site-links"><a href="${home}#books">故事書櫃</a><a href="${p}explore.html">探索主題</a><a href="${home}#about">認識老師</a><a href="${p}classes.html">一起練習</a></div>
+    <a href="${p}library.html" class="saves" aria-label="我的書籤"><svg width="19" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 2h14v19l-7-5-7 5z"/></svg></a>`
+  return `<header><nav class="${reader?'reader-nav':'main-nav'}" aria-label="主導覽"><a class="brand" aria-label="IronyogAI 首頁" href="${home||'#top'}">${brand(p)}</a>${reader||menu}</nav><i id="progress"></i></header>`
+}
 function page(file,title,description,body,opt={}){
-  const p=file.includes('/')?'../':'', url=canonical(file), full=title+'｜IRONYOGAI'
+  const p=file.includes('/')?'../':'', url=canonical(file), full=title+'｜IronyogAI'
   const image=root+(opt.image||social(file,opt.card||title,opt.sub||'瑜珈故事館',opt.art||'moonlake.svg'))
-  const schema={'@context':'https://schema.org','@type':opt.type||'WebPage',headline:title,name:title,url,description,image,inLanguage:'zh-Hant-TW',author:{'@type':'Person',name:'林品翰',alternateName:'小鋼炮',url:root+'#about'},isPartOf:{'@type':'WebSite',name:'IRONYOGAI 瑜珈故事館',url:root}}
+  const schema={'@context':'https://schema.org','@type':opt.type||'WebPage',headline:title,name:title,url,description,image,inLanguage:'zh-Hant-TW',author:{'@type':'Person',name:'林品翰',alternateName:'小鋼炮',url:root+'#about'},isPartOf:{'@type':'WebSite',name:'IronyogAI 瑜珈故事館',url:root}}
   const head=`<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(full)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">${opt.hidden?'<meta name="robots" content="noindex,follow">':''}
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${opt.type==='Article'?'article':'website'}"><meta property="og:locale" content="zh_TW">
-<meta property="og:site_name" content="IRONYOGAI 瑜珈故事館"><meta property="og:url" content="${url}">
+<meta property="og:site_name" content="IronyogAI 瑜珈故事館"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
-<meta name="theme-color" content="#091e33"><link rel="icon" href="${p}lake.svg">
-<link rel="stylesheet" href="${p}site.css?v=lake3"><link rel="stylesheet" href="${p}reading.css?v=r4">
-<script defer src="${p}reading.js?v=r4"></script></head>`
-  assert(!pages.has(file)); pages.set(file,{hidden:opt.hidden,description,html:head+`\n<body id="top" data-root="${p}">${nav(p,file,opt.nav)}\n${body}\n${footer(p)}<div id="note" role="status"></div></body></html>\n`})
+<meta name="theme-color" content="#091e33"><link rel="icon" type="image/webp" href="${p}boatman.webp">
+<link rel="stylesheet" href="${p}site.css?v=boat1"><link rel="stylesheet" href="${p}reading.css?v=boat1">
+<script defer src="${p}reading.js?v=boat1"></script></head>`
+  assert(!pages.has(file)); pages.set(file,{hidden:opt.hidden,description,html:head+`\n<body id="top" data-root="${p}">${nav(p,file,opt.nav)}\n${body}\n${file==='index.html'?farewell:footer(p)}<div id="note" role="status"></div></body></html>\n`})
 }
 const smallImg=f=>f.replace(/\.(webp|jpg)$/,'-sm.webp')
 const variants=new Map()
@@ -92,35 +96,20 @@ function bookcard(b){
   return `<a class="book" data-volume="${b.dir}" href="${b.file}">${coverHTML(b)}<div class="caption"><strong>${b.letter==='T'?b.category:b.short}</strong><span>${b.total===1?'單篇':'全 '+b.total+' 回'}</span><b>↗</b></div><p>${b.blurb}</p><div class="meter" hidden></div></a>`
 }
 const home=`<main class="gallery">
-<section class="lake-hero">${intro}<div class="hero-links"><a href="explore.html">第一次來，從這裡選一篇　→</a></div></div></section>
+${banner}
 <div class="home"><div id="continue" hidden></div>
 <section id="books" aria-label="故事書櫃">${selector('故事書櫃',list.length+' 部作品　·　'+meta.length+' 篇')}
 <div class="book-grid">${list.map(bookcard).join('\n')}
 <aside class="pick"><small>小鋼炮選讀</small><h2>老師一走過來，<br>我怎麼就不敢休息了？</h2><p>從教室的角落，到墊高的那塊磚。<br>三篇故事，聊聊被看見的心情。</p><a href="explore.html#path1">讀這三篇　→</a></aside></div></section>
-${about.replace(/<a class="message"[^>]*>.*?<\/a>/,'<a class="message" href="classes.html">一起練習　看看課程與合作方式 →</a>')}</div></main>`
-page('index.html','瑜珈故事館','林品翰（小鋼炮）的瑜珈圖文連載。從教室裡的三角式、呼吸和師生對話，讀到《博伽梵歌》，也認識台北內湖的瑜珈小班。',home,{sub:'小鋼炮　／　圖文連載',type:'CollectionPage'})
+${about}</div></main>`
+page('index.html','瑜珈故事館','人生是一次渡河，我們竟在這麼小的一艘船上相遇。和林品翰（小鋼炮）一起讀瑜珈故事，從三角式、呼吸和師生對話，讀到《博伽梵歌》。',home,{sub:'一個瑜珈行者的 AI',type:'CollectionPage',art:'crossing.webp'})
 const explore=`<main class="wide"><div class="lead"><small>主題閱讀</small><h1>今天，想從哪個問題開始？</h1><p>每條路線選了幾篇不同系列的故事。從感興趣的那一篇讀起就好。</p><a class="go quick-find" href="#index">已有想讀的題目？搜尋全部故事 ↓</a></div>
 <div class="trails">${routes.map(([q,desc,ids],i)=>`<section id="path${i+1}"><div><small>選讀　${pad(i+1)}</small><h2>${q}</h2><p>${desc}</p></div><div class="stops">${ids.split(' ').map(id=>shelfLink(story[id])).join('')}</div></section>`).join('')}</div>
 <section id="index">${selector('找一篇故事',meta.length+' 篇')}<label for="find">搜尋主題、篇名或故事摘要</label><input type="search" id="find" placeholder="例如　前彎、倒立、呼吸、師資班"><p id="count" role="status"></p><div class="catalog">${Object.values(story).map(x=>`<details data-series="${x.b.dir}"><summary><small>${label(x)}　／　${x.tag}</small>${x.title}</summary><p>${x.desc}</p>${link(x.file,'閱讀這篇 →','go')}<h3>換個角度讀</h3>${x.related.map(([y,why])=>`<a href="${y.file}">${label(y)}　${y.title}<span>${why}</span></a>`).join('')}</details>`).join('')}</div></section></main>`
 page('explore.html','探索主題','想練倒立、剛開始教課，還是想讓心安靜一點？用問題找瑜珈漫畫，沿著課堂故事與經典之間的連結閱讀。',explore,{art:'triangle/cover.jpg',type:'CollectionPage'})
 
-const insta='https://www.instagram.com/ironpao1224/'
-const classes=`<main class="wide classes"><section class="lesson">
-<div><small>台北內湖　／　小鋼炮的瑜珈課</small><h1>一起練習</h1>
-<p>「老師，手一定要碰到地板嗎？」</p><p>我會先拿一塊瑜珈磚過來。<br>換個高度，再試一次。<br>剛剛那一口氣，有沒有比較好吐？</p>
-<a class="start" href="${insta}" rel="noopener noreferrer">到 Instagram 詢問課程 ↗</a></div>
-<img src="yoga-river.webp" width="960" height="640" alt="小鋼炮在河岸草地帶領團體瑜珈練習"></section>
-<section class="ways"><div><h2>內湖小班</h2><p>從站姿、呼吸與輕柔的流動開始。用磚、椅子或牆面，試試同一個動作的不同做法。</p></div>
-<div><h2>樂齡正位瑜珈</h2><p>從起身、站穩，到自在地坐下來。一起找適合今天的動作幅度，也留時間休息。</p></div>
-<div><h2>個別練習與團體合作</h2><p>想細看一個動作，或想替社區、公司安排一堂課？可以先聊聊人數、場地和想練習的內容。</p></div></section>
-<section class="questions"><h2>上課前，你可能想問</h2>
-<details open><summary>沒練過，身體很硬，可以參加嗎？</summary><p>可以從現在做得到的地方開始。第一次來，先讓我知道你平常怎麼活動，有哪些動作想試，或想先跳過。</p></details>
-<details><summary>跟不上大家，能停下來嗎？</summary><p>可以。想休息就休息，也可以先看看，下一輪再跟上。<a href="simple/05.html">讀讀阿尼亞怎麼練習休息 →</a></p></details>
-<details><summary>時間、地點、費用和名額怎麼確認？</summary><p>請在 Instagram 私訊我想參加的課型和方便的時段。我們再確認最新課表、上課地點、名額與費用。</p></details>
-<h2>想一起上課嗎？</h2><p>第一次私訊，可以這樣問。</p><blockquote id="request">小鋼炮你好，我想了解內湖瑜珈小班。我方便的時段是＿＿，想請問近期的上課時間、名額與費用。</blockquote>
-<button data-copy="request" hidden>複製詢問範例</button>　<a class="go" href="${insta}" rel="noopener noreferrer">私訊 @ironpao1224 ↗</a>
-<p><a href="index.html#about">認識林品翰老師 →</a></p></section></main>`
-page('classes.html','一起練習｜內湖瑜珈課程與合作','林品翰老師在台北內湖的小班與樂齡正位瑜珈。了解第一次上課怎麼開始，以及個別練習、社區與企業合作方式。',classes,{card:'一起練習',sub:'內湖小班　／　樂齡正位瑜珈',art:'andy-lake.webp'})
+const classes=require('./_classes.cjs')()
+page('classes.html','Funspace 舒緩瑜珈｜每週二晚上 7:40','林品翰（小鋼炮）目前唯一的公開課在 Funspace，每週二晚上 7:40 練習舒緩瑜珈。名額、費用與報名方式請透過 Instagram 私訊詢問。',classes,{card:'Funspace 舒緩瑜珈',sub:'每週二晚上 7:40',art:'andy-lake.webp'})
 const lib=`<main class="wide"><div class="lead"><small>這台裝置上的閱讀紀錄</small><h1>我的書籤</h1><p>書籤、摘句與閱讀紀錄只留在這個瀏覽器。清除網站資料後就會消失，換裝置也不會同步。</p></div>
 <noscript>開啟 JavaScript 後才能使用這台裝置上的書籤。</noscript><div id="myShelf"></div>
 <details class="audit"><summary>這台裝置的閱讀統計</summary><p>僅供自己回顧。讀到篇末、按下分享、課程與私訊連結都只計操作次數，無法得知是否真的分享或送出訊息。</p><div id="stats"></div><button id="export" hidden>下載本機統計 CSV</button></details></main>`
@@ -183,7 +172,7 @@ async function render(){
     await screen.route('**/*',r=>r.abort())
     const uri=f=>'data:image/'+(f.endsWith('.svg')?'svg+xml':f.endsWith('.jpg')?'jpeg':'webp')+';base64,'+fs.readFileSync(f).toString('base64')
     for(const {out,title,art,sub} of cards){
-      const lake=art==='moonlake.svg'
+      const lake=art==='crossing.webp'||art==='moonlake.svg'
       const bg=uri(lake?art:'moonlake.svg')
       await screen.setContent(`<!DOCTYPE html><html lang="zh-Hant-TW"><style>
 body{margin:0;min-height:100vh;background:#0b2540 url("${bg}") 61% 50% / cover no-repeat;color:#f3f9ff;font-family:"Microsoft JhengHei",sans-serif}
@@ -191,7 +180,11 @@ main{position:absolute;inset:0;background:linear-gradient(90deg,#091e33df 0%,#09
 img{position:absolute;width:406px;height:542px;object-fit:cover;right:52px;top:43px;box-shadow:0 16px 44px #03152da8;border:1px solid #f6d49c99;border-radius:6px 20px 20px 6px}
 b{font-size:30px;letter-spacing:5px;color:#ffdd9e}p{margin:0;font-size:28px;letter-spacing:4px}
 h1{font:${title.length>16?56:66}px/1.42 "PMingLiU",serif;font-weight:bold;letter-spacing:3px;margin:0;max-width:627px;text-wrap:balance;text-shadow:0 2px 10px #112438}
-</style><main><b>☾　IRONYOGAI</b><h1>${esc(title)}</h1><p>${esc(sub)}</p></main>${lake?'':'<img src="'+uri(art)+'" alt="">'}`)
+
+.identity{display:flex;align-items:center;gap:0;font:700 35px Arial;letter-spacing:.3px;color:white}
+.identity em{color:#ffc462;font:800 40px Arial}
+${lake?'main{padding:62px 144px 0 0;justify-content:flex-start;align-items:center;gap:17px;background:none}h1{font-size:86px}p{font-weight:bold;color:#ffda98;text-shadow:0 1px 9px #021930}':''}
+</style><main><b class="identity">Ironyog<em>AI</em></b><h1>${esc(title)}</h1><p>${esc(sub)}</p></main>${lake?'':'<img src="'+uri(art)+'" alt="">'}`)
       await screen.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
       assert(await screen.locator('h1').evaluate(e=>e.clientHeight<360 && e.scrollWidth<=e.clientWidth),out)
       await screen.screenshot({path:out,type:'jpeg',quality:88})

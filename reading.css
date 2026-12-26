@@ -15,10 +15,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 button:active{transform:scale(.98)}
 footer{flex-wrap:wrap;gap:18px 26px;min-height:88px;height:auto;padding:24px 0}
 footer a{padding:8px 0}
-.hero-links{margin-top:24px;display:flex;gap:18px}
 .hero-links a,.go,.invitation a,.pick a,.questions p a{color:var(--gold);font-weight:600;text-underline-offset:6px}
-.hero-links a{font-size:15px;letter-spacing:.045em;border-bottom:1px solid #f6d49c85;padding:4px 0}
-.welcome{padding:32px 0 44px}
 .pick{padding:9% 7% 9% 10%;align-self:center;border-left:1px solid #95c8e264}
 .pick h2{font-size:clamp(21px,1.8vw,28px);line-height:1.65;letter-spacing:.035em;margin:24px 0 14px}
 .pick p,.lead p,.trails p,.catalog p,.entry small,.questions p,.ways p,.lesson p,.audit p,#myShelf p{color:#c7daec;line-height:1.95}
@@ -113,11 +110,6 @@ dialog button{border:none;min-width:50px}
  :root{--nav:61px}
  nav{gap:13px;font-size:13px}
  nav .brand{font-size:13px;letter-spacing:.04em}
- .welcome{padding:25px 0 0}
- .hero-links{margin-top:10px}
- .hero-links a{font-size:13px;padding:1px 0}
- .lake-hero{min-height:451px}
- .lake-hero:before{left:calc(72% - 658px)}
  .pick{padding:8px 0 8px 22px;margin:36px 0 46px}
  .pick h2{margin:14px 0 9px}
  .pick a{margin-top:12px}
@@ -141,7 +133,6 @@ dialog button{border:none;min-width:50px}
 }
 @media(max-width:540px){
  nav{gap:clamp(8px,2.5vw,14px)}
- body:not(:has(.read)) nav .brand{font-size:0;gap:0}
  nav .saves{padding:0}
  nav .brand svg{width:29px}
  footer{font-size:12px}
@@ -162,10 +153,100 @@ dialog button{border:none;min-width:50px}
 @media(prefers-reduced-motion:no-preference){
  .book,.reason,.story-link{transition:transform .28s ease}
  @media(hover:hover){.book:hover{transform:translateY(-6px)}.reason:hover,.story-link:hover{transform:translateX(4px)}}
- .welcome,.chapter-intro{animation:opening .55s ease-out both}
+ .poem,.chapter-intro{animation:opening .55s ease-out both}
  @keyframes opening{from{opacity:.86;transform:translateY(7px)}to{opacity:1;transform:none}}
 }
 
 .lead .quick-find{display:inline-block;margin-top:15px;padding:7px 0;font-size:15px}
 .lead h1,.trails h2,.entry a{text-wrap:balance}
 button.clip-quote:active{transform:translateX(-50%) scale(.98)}
+
+/* A single responsive masthead across the shelf, the reader and the course. */
+header{background:#021d35}
+nav{width:min(92%,1550px);font-size:clamp(14px,1.08vw,17px)}
+nav .brand{gap:clamp(7px,.92vw,16px);letter-spacing:0;color:#fff;min-height:44px}
+.brand .wordmark{font:700 clamp(23px,2.08vw,34px)/1.2 "Century Gothic","Avenir Next",Arial,sans-serif;letter-spacing:.005em}
+.wordmark b{font:800 1.1em/1 Arial,sans-serif;color:#ffc466}
+.ferry-mark{display:block;overflow:hidden;position:relative;width:clamp(74px,6.9vw,109px);aspect-ratio:1.64}
+.ferry-mark img{position:absolute;display:block;width:129%;height:auto;top:-19%;left:-14.5%}
+#site-links{display:flex;gap:clamp(21px,2.55vw,44px);align-items:center}
+nav .menu{display:none}
+nav .saves{color:#ffca72}
+.questions>.go{display:inline-block;padding:10px 0;margin-inline-start:.5em}
+
+/* Use actual text over the two art-directed lake paintings. */
+.gallery{background:linear-gradient(#031e37 0 28%,#103654 62%,#071f37)}
+.crossing{isolation:isolate;position:relative;text-align:center;min-height:min(45.44vw,890px);background:#031e37}
+.crossing picture,.crossing picture img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;display:block}
+.crossing picture{z-index:-1;max-width:1960px;margin:auto;mask-image:linear-gradient(#000 90%,transparent)}
+.poem{padding:clamp(26px,2.2vw,48px) 12px 0;color:#fffbf4;letter-spacing:.095em;text-shadow:0 2px 10px #04172b}
+.poem small{color:#ffcb7d;font:600 clamp(17px,1.82vw,32px)/1.45 var(--serif);letter-spacing:.22em}
+.poem h1{font-size:clamp(39px,5.15vw,91px);font-weight:600;line-height:1.25;letter-spacing:.115em;margin:.11em 0 .15em .115em}
+.poem p{font:500 clamp(17px,1.82vw,32px)/1.45 var(--serif);letter-spacing:.12em}
+.poem a{display:inline-flex;gap:.9em;align-items:center;min-height:44px;color:#ffd37e;margin-top:clamp(12px,1.3vw,24px);padding:0 2px .2em;font:700 clamp(16px,1.48vw,26px)/1.6 var(--serif);border-bottom:2px solid currentColor}
+.poem a:hover,.poem a:focus-visible{color:white}
+.poem a span{font:1.25em/1 Arial,sans-serif}
+@media(min-width:1021px){
+  .gallery .home{width:min(88%,1380px)}
+  #books .shelf-label{padding:4px 0 clamp(18px,1.7vw,28px)}
+  #books .shelf-label h2{font-size:clamp(26px,2.05vw,36px)}
+}
+#about{background:linear-gradient(140deg,#133e60,#0d304e);border:0;border-radius:18px;box-shadow:none;align-items:center}
+#about .greeting small{margin:0 0 15px;letter-spacing:.17em}
+#about h2{font-size:clamp(26px,2.3vw,38px);font-weight:500;line-height:1.52;margin:0}
+#about .reach{margin-top:25px;display:flex;flex-wrap:wrap;gap:10px 20px;font-size:14px}
+#about .back-home{font:600 clamp(25px,2.15vw,35px)/1.55 var(--serif);letter-spacing:.12em;color:#ffdb9e}
+#about .bio .back-home br{display:inline}
+#about .bio p{max-width:29em;text-wrap:pretty}
+#about .bio p:has(strong){margin-bottom:0}
+#about .bio .availability{margin:18px 0 0;color:#c7dded;font-size:.9em}
+.gallery{padding-bottom:clamp(34px,4vw,74px)}
+footer.landing{width:100%;margin:0;padding:0;border:none;display:grid;position:relative;isolation:isolate;align-items:center;justify-items:center;background:#011d35;font:500 clamp(17px,2vw,36px)/2.05 var(--serif);color:#fff8ea;letter-spacing:.1em}
+.landing img,.landing div{grid-area:1/1}
+.landing img{display:block;width:min(100%,1960px);height:auto;mask-image:linear-gradient(transparent,#000 14%);z-index:-1}
+.landing div{width:min(53%,1020px);margin-left:min(43vw,840px);text-align:center;padding-bottom:4%}
+.landing p:last-child{color:#ffda94;font-size:1.25em;margin-top:.55em}
+@media(min-width:1961px){
+ .crossing picture,.landing img{mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent),linear-gradient(#000 90%,transparent);mask-composite:intersect}
+}
+@media(min-width:651px) and (max-width:960px){
+ .poem{padding-top:2.2vw}
+ .poem h1{font-size:5.3vw}
+ .poem p{font-size:clamp(15px,1.96vw,18px);letter-spacing:.07em}
+ .poem a{margin-top:6px;min-height:38px}
+}
+@media(max-width:720px){
+ nav{font-size:13px;gap:clamp(11px,3.6vw,22px)}
+ .brand .wordmark{font-size:clamp(21px,5.85vw,26px)}
+ .ferry-mark{width:clamp(66px,19vw,82px)}
+ nav .saves{order:1;justify-content:center;min-width:34px}
+ nav .menu{order:2;display:grid;place-items:center;min-width:43px;min-height:44px;border:0;background:transparent;padding:0}
+ nav.main-nav{gap:9px}
+ #site-links{position:absolute;inset:100% 0 auto;background:#021d35;justify-content:space-around;padding:3px 3vw 10px;gap:0;border-bottom:1px solid var(--line);box-shadow:0 8px 12px #00112630}
+ .collapsible .menu[aria-expanded="false"]+#site-links{display:none}
+ #site-links a{padding:0 1vw;font-size:clamp(14px,3.8vw,17px)}
+ .reader-nav .wordmark{font-size:clamp(15px,4.45vw,21px)}
+ .reader-nav .ferry-mark{width:clamp(42px,12vw,68px)}
+ .reader-nav{gap:clamp(8px,3vw,18px)}
+ .reader-nav .brand{gap:5px}
+ #about .reach{margin:18px 0 0}
+ #about .moments{margin:22px 0 0}
+ #about .bio strong{margin-top:6px}
+ .questions>.go{margin:8px 0 0}
+}
+@media(max-width:650px){
+ .crossing{min-height:0;display:grid;place-items:start center}
+ .crossing picture,.poem{grid-area:1/1}
+ .crossing picture{position:relative;width:100%;height:auto;aspect-ratio:941/1672;max-width:480px;mask-image:linear-gradient(#000 92%,transparent)}
+ .poem{position:relative;padding:0 5px;margin-top:min(29.6vw,142px)}
+ .poem small{font-size:clamp(15px,4.25vw,21px)}
+ .poem h1{font-size:clamp(36px,10.7vw,52px);letter-spacing:.085em;margin:.16em 0 .21em .085em}
+ .poem p{font-size:clamp(15px,4.15vw,20px);letter-spacing:.055em;line-height:1.63}
+ .poem a{margin-top:min(3vw,17px);font-size:clamp(15px,4.15vw,20px);padding-bottom:0;min-height:42px}
+ footer.landing{display:flex;flex-flow:column-reverse nowrap;gap:0;font-size:clamp(16px,4.4vw,22px);letter-spacing:.065em;overflow:hidden;padding:35px 0 0}
+ .landing div{margin:0;width:100%;padding:0 5px}
+ .landing img{width:173%;max-width:none;align-self:flex-start;mask-image:linear-gradient(transparent,#000 16%)}
+}
+@media(min-width:481px) and (max-width:650px){
+ .crossing picture{mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(#000 92%,transparent);mask-composite:intersect}
+}

@@ -29,6 +29,12 @@ for(const f of all){
  }
 }
 console.log(all.length,'pages',refs,'reciprocal links')
+const farewell=['船靠岸了。','每一次的相遇，都是久別重逢。','下一次，瑜珈墊上見。']
+for(const f of ['index.html','classes.html']){
+ const html=get(f)
+ for (const text of ['Funspace','舒緩瑜珈','7:40','每週二晚上','排滿']) a(html.includes(text),f+' '+text)
+ a(!/樂齡正位|內湖瑜珈小班|課程與合作/.test(html),f)
+}
 ;(async()=>{
  const b=await chromium.launch({channel:'chrome'});try{
  const p=await b.newPage({viewport:{width:390,height:844}})
@@ -42,10 +48,29 @@ console.log(all.length,'pages',refs,'reciprocal links')
  const visit=async f=>{await p.goto(root+f);await p.waitForLoadState('domcontentloaded')}
  const shot=async f=>{if(process.env.QA_OUT)await p.screenshot({path:path.join(process.env.QA_OUT,'qa'+f+'.png')})}
  const check=async f=>{let v=await p.evaluate(()=>[document.body.scrollWidth,innerWidth,document.querySelector('header').offsetHeight]); if(v[0]>v[1]+1||v[2]>77)errors.push([f,v])}
- for(let width of [390,1280,320,721,1024,375]){
+ for(let width of [390,1280,320,721,1024,375,650,651,1536]){
  await p.setViewportSize({width,height:880})
  for(const f of ['index.html','explore.html','classes.html','library.html','gita/index.html','triangle/01.html','simple/all.html#ep03','church/index.html']){
   await visit(f);await check(f)
+  if(f==='index.html'){
+   a.deepEqual(await p.locator('footer p').allTextContents(),farewell)
+   a.equal((await p.locator('footer').textContent()).replace(/\s/g,''),farewell.join(''))
+   a.equal(await p.locator('h1').innerText(),'瑜珈故事館')
+   a.equal(await p.locator('.poem p').innerText(),'人生是一次渡河，\n我們竟在這麼小的一艘船上相遇。')
+   a.equal(await p.locator('.brand').textContent(),'IronyogAI')
+   a(await p.locator('.crossing img').evaluate(i=>i.naturalWidth>0&&i.currentSrc.endsWith('phone.webp')===(innerWidth<=650)))
+   a(await p.locator('footer p').evaluateAll(ps=>ps.every(el=>{
+     const rect=el.getBoundingClientRect()
+     return rect.left>=0&&rect.right<=innerWidth+1&&rect.height<=parseFloat(getComputedStyle(el).lineHeight)+1
+   })),'詩句位置與換行 '+width)
+   if(width<=720){
+    await p.locator('.menu').click();a(await p.locator('#site-links').isVisible())
+    await p.keyboard.press('Escape');a(!await p.locator('#site-links').isVisible())
+    await p.locator('.menu').click();await p.locator('#site-links a[href="#about"]').click()
+    await p.waitForURL(/#about$/);a(!await p.locator('#site-links').isVisible())
+    await p.locator('.brand').click();await p.waitForURL(/#top$/)
+   }
+  }
   if([1280,390].includes(width)&&f!=='library.html'&&!f.startsWith('church')&&!f.startsWith('simple'))await shot(width+f.split('.')[0].replace('/',''))
  }}
  console.log('layout',errors)
