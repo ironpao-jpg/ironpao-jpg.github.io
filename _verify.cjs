@@ -1,0 +1,74 @@
+const fs=require('fs'),path=require('path'),a=require('assert/strict'),{chromium}=require('playwright')
+const old=process.env.SNAPSHOT ? JSON.parse(fs.readFileSync(process.env.SNAPSHOT,'utf8')) : {}
+const all=fs.readdirSync('.',{recursive:true}).filter(x=>x.endsWith('.html')&&!x.startsWith('.')&&!x.startsWith('node_modules')).map(x=>x.replaceAll('\\','/'))
+const root='https://ironpao-jpg.github.io/'
+const get=f=>fs.readFileSync(f,'utf8').replace(/\r/g,'')
+let errors=[],refs=0
+for(const f of all){
+ const data=get(f)
+ const once=m=>a.equal((data.match(m)||[]).length,1,f+' '+m)
+ once(/<title>/g);once(/name="description"/g);once(/rel="canonical"/g);once(/<h1>/g)
+ once(/property="og:image"/g);once(/<meta property="og:title"/g)
+ JSON.parse(data.match(/application\/ld\+json">(.+?)<\/script>/)[1])
+ const img=data.match(/property="og:image" content="([^"]+)"/)[1];a(fs.existsSync(img.slice(root.length)),img)
+ for(const [,s] of data.matchAll(/(?:href|src)="([^"]+)"/g)){
+   const url=new URL(s,root+f); if(!url.href.startsWith(root))continue
+   const tgt=url.pathname.slice(1).replace(/(^|\/)$/,'$1index.html')
+   a(fs.existsSync(tgt),f+' '+s)
+   if(url.hash)a(get(tgt).includes('id="'+url.hash.slice(1)+'"'),f+' '+s)
+ }
+ for(const [,s] of data.matchAll(/srcset="([^"]+)"/g))for(let u of s.split(', '))a(fs.existsSync(new URL(u.split(' ')[0],root+f).pathname.slice(1)),s)
+ const orig=old[f]?.replace(/\r/g,'')
+ if(data.includes('id="post"')){if(orig){
+   a(data.includes(orig.slice(orig.indexOf('<details open id='),orig.indexOf('<div class="turn"')).trim()),f+' content')
+   a.deepEqual([...data.matchAll(/<a href="([^"]+)" aria-label="放大/g)].map(m=>m[1]),[...orig.matchAll(/<a href="([^"]+)" aria-label="放大/g)].map(m=>m[1]))
+   }
+   const rr=[...data.matchAll(/class="reason" href="\.\.\/([^"]+)"/g)]
+   a(rr.length>=2)
+   for(const [_,r] of rr){a(get(r).includes('class="reason" href="../'+f+'"'));refs++}
+ }
+}
+console.log(all.length,'pages',refs,'reciprocal links')
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome'});try{
+ const p=await b.newPage({viewport:{width:390,height:844}})
+ p.setDefaultTimeout(7000)
+ p.on('pageerror',e=>errors.push(String(e)))
+ await p.route('**/*',async r=>{const s=r.request().url()
+ if(!s.startsWith(root)){errors.push(s);return r.abort()}
+ const f=new URL(s).pathname.slice(1).replace(/(^|\/)$/,'$1index.html')
+ if(!fs.existsSync(f)){errors.push('missing '+s);return r.abort()}
+ await r.fulfill({path:path.resolve(f)})})
+ const visit=async f=>{await p.goto(root+f);await p.waitForLoadState('domcontentloaded')}
+ const shot=async f=>{if(process.env.QA_OUT)await p.screenshot({path:path.join(process.env.QA_OUT,'qa'+f+'.png')})}
+ const check=async f=>{let v=await p.evaluate(()=>[document.body.scrollWidth,innerWidth,document.querySelector('header').offsetHeight]); if(v[0]>v[1]+1||v[2]>77)errors.push([f,v])}
+ for(let width of [390,1280,320,721,1024,375]){
+ await p.setViewportSize({width,height:880})
+ for(const f of ['index.html','explore.html','classes.html','library.html','gita/index.html','triangle/01.html','simple/all.html#ep03','church/index.html']){
+  await visit(f);await check(f)
+  if([1280,390].includes(width)&&f!=='library.html'&&!f.startsWith('church')&&!f.startsWith('simple'))await shot(width+f.split('.')[0].replace('/',''))
+ }}
+ console.log('layout',errors)
+ await p.setViewportSize({width:390,height:840})
+ await visit('triangle/06.html')
+ const loc=s=>p.locator(s).first(),click=async s=>loc(s).click()
+ await click('#mark');a.equal(await loc('#mark').textContent(),'已收藏')
+ await click('button[data-mode="pic"]');a(!await loc('#post').isVisible())
+ await click('button[data-mode="text"]');a(!await loc('.panel').isVisible())
+ await click('button[data-mode="both"]');await click('.panel');a(await loc('dialog').isVisible());await p.keyboard.press('ArrowRight');a((await loc('dialog span').textContent()).startsWith('2 /'));await p.keyboard.press('Escape')
+ await click('.to-post');await p.evaluate(()=>{const s=getSelection(),r=document.createRange();r.selectNodeContents(document.querySelector('#post p'));s.removeAllRanges();s.addRange(r)})
+ await click('.clip-quote');await visit('library.html');a.equal(await p.locator('.entry blockquote').count(),1);await shot('shelf')
+ await click('.entry blockquote');await p.waitForURL(/triangle\/06/);a(await loc('#post').isVisible())
+ await visit('classes.html');a((await loc('.start').getAttribute('href')).endsWith('/ironpao1224/'))
+ await visit('library.html');await click('.audit summary')
+ const download=p.waitForEvent('download');await click('#export');a.equal((await download).suggestedFilename(),'IRONYOGAI-local.csv')
+ await click('.entry button');a.equal(await p.locator('.entry button').count(),1)
+ await visit('gita/06.html');await p.evaluate(()=>scrollTo(0,2400));await p.waitForFunction(()=>JSON.parse(localStorage.getItem('iy:reader:2')).items.G6?.pos>0)
+ await visit('index.html');await click('.recent');await p.waitForFunction(()=>scrollY>1700);console.log('resume',await p.evaluate(()=>scrollY))
+ await click('.reason');a(!p.url().includes('gita/'));await visit('explore.html');await loc('#find').fill('倒立');a((await p.locator('.catalog details:visible').count())>1)
+ await visit('gita/all.html#ep09');await p.waitForFunction(()=>localStorage.getItem('iy:gita')==='09');await click('.to-post');a(await loc('#post09').isVisible());await click('button[data-mode="text"]');await p.waitForFunction(()=>localStorage.getItem('iy:gita')==='09')
+ await visit('gita/index.html');a((await loc('[data-resume]').textContent()).includes('09'))
+ for(const f of all){await visit(f);await check(f)}
+ console.log('errors',errors);a(!errors.length)
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
