@@ -123,7 +123,7 @@
    if(a.hasAttribute('data-out'))stat('share')
    else if(a.matches('.reason,.catalog details a:not(.go)'))stat('cross')
    else if(a.closest('.turn')&&a.textContent.includes('下一回'))stat('next')
-   else if(a.hostname==='www.instagram.com'&&cc)stat('contact')
+   else if(a.matches('[data-enroll]'))stat('contact')
  })
  if(!read)return
  let active,mode='both',ready=false,frame=0,delay,done=new Set(),visited=new Set()

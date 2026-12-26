@@ -199,6 +199,10 @@ nav .saves{color:#ffca72}
 #about .bio .back-home br{display:inline}
 #about .bio p{max-width:29em;text-wrap:pretty}
 #about .bio p:has(strong){margin-bottom:0}
+#about .class-links{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+#about .class-links a{display:inline-flex;align-items:center;min-height:44px;margin:0}
+#about .class-links [data-enroll]{color:#ffdb9e}
+#about .class-links [data-enroll]:hover{color:white}
 #about .bio .availability{margin:18px 0 0;color:#c7dded;font-size:.9em}
 .gallery{padding-bottom:clamp(34px,4vw,74px)}
 footer.landing{width:100%;margin:0;padding:0;border:none;display:grid;position:relative;isolation:isolate;align-items:center;justify-items:center;background:#011d35;font:500 clamp(17px,2vw,36px)/2.05 var(--serif);color:#fff8ea;letter-spacing:.1em}

@@ -1,5 +1,7 @@
 'use strict'
 
+const { registration } = require('./_classes.cjs')
+
 const banner = `<section class="crossing">
   <picture>
     <source media="(max-width: 650px)" srcset="crossing-phone.webp" width="941" height="1672">
@@ -30,7 +32,10 @@ const about = `<section id="about" aria-labelledby="hello">
     <p>在台大和師大念書的時候，我學的是健康行為和行為改變理論。那時候一直想知道，怎麼運動才健康？</p>
     <p>後來在研究所，埋頭苦讀沒能解開的煩惱，倒是在一堂又一堂瑜珈課裡，慢慢安靜了下來。</p>
     <p>目前唯一的公開課在 Funspace。<br><strong>舒緩瑜珈　每週二晚上 7:40</strong></p>
-    <a class="message" href="classes.html">一起練習　看看這堂課 →</a>
+    <div class="class-links">
+      <a class="message" data-enroll href="${registration}" rel="noopener noreferrer">報名請私訊 Funspace ↗</a>
+      <a class="message" href="classes.html">看看這堂課 →</a>
+    </div>
     <p class="availability">謝謝你的邀請。目前時間已排滿，暫時無法承接新的合作，還請見諒。</p>
   </div>
 </section>`

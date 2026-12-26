@@ -59,6 +59,7 @@ function nav(p,file,reader){
   return `<header><nav class="${reader?'reader-nav':'main-nav'}" aria-label="主導覽"><a class="brand" aria-label="IronyogAI 首頁" href="${home||'#top'}">${brand(p)}</a>${reader||menu}</nav><i id="progress"></i></header>`
 }
 function page(file,title,description,body,opt={}){
+  const readerVersion=['index.html','classes.html'].includes(file)?'boat2':'boat1'
   const p=file.includes('/')?'../':'', url=canonical(file), full=title+'｜IronyogAI'
   const image=root+(opt.image||social(file,opt.card||title,opt.sub||'瑜珈故事館',opt.art||'moonlake.svg'))
   const schema={'@context':'https://schema.org','@type':opt.type||'WebPage',headline:title,name:title,url,description,image,inLanguage:'zh-Hant-TW',author:{'@type':'Person',name:'林品翰',alternateName:'小鋼炮',url:root+'#about'},isPartOf:{'@type':'WebSite',name:'IronyogAI 瑜珈故事館',url:root}}
@@ -73,8 +74,8 @@ function page(file,title,description,body,opt={}){
 <meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 <meta name="theme-color" content="#091e33"><link rel="icon" type="image/webp" href="${p}boatman.webp">
-<link rel="stylesheet" href="${p}site.css?v=boat1"><link rel="stylesheet" href="${p}reading.css?v=boat1">
-<script defer src="${p}reading.js?v=boat1"></script></head>`
+<link rel="stylesheet" href="${p}site.css?v=boat1"><link rel="stylesheet" href="${p}reading.css?v=${readerVersion}">
+<script defer src="${p}reading.js?v=${readerVersion}"></script></head>`
   assert(!pages.has(file)); pages.set(file,{hidden:opt.hidden,description,html:head+`\n<body id="top" data-root="${p}">${nav(p,file,opt.nav)}\n${body}\n${file==='index.html'?farewell:footer(p)}<div id="note" role="status"></div></body></html>\n`})
 }
 const smallImg=f=>f.replace(/\.(webp|jpg)$/,'-sm.webp')
@@ -108,8 +109,8 @@ const explore=`<main class="wide"><div class="lead"><small>主題閱讀</small><
 <section id="index">${selector('找一篇故事',meta.length+' 篇')}<label for="find">搜尋主題、篇名或故事摘要</label><input type="search" id="find" placeholder="例如　前彎、倒立、呼吸、師資班"><p id="count" role="status"></p><div class="catalog">${Object.values(story).map(x=>`<details data-series="${x.b.dir}"><summary><small>${label(x)}　／　${x.tag}</small>${x.title}</summary><p>${x.desc}</p>${link(x.file,'閱讀這篇 →','go')}<h3>換個角度讀</h3>${x.related.map(([y,why])=>`<a href="${y.file}">${label(y)}　${y.title}<span>${why}</span></a>`).join('')}</details>`).join('')}</div></section></main>`
 page('explore.html','探索主題','想練倒立、剛開始教課，還是想讓心安靜一點？用問題找瑜珈漫畫，沿著課堂故事與經典之間的連結閱讀。',explore,{art:'triangle/cover.jpg',type:'CollectionPage'})
 
-const classes=require('./_classes.cjs')()
-page('classes.html','Funspace 舒緩瑜珈｜每週二晚上 7:40','林品翰（小鋼炮）目前唯一的公開課在 Funspace，每週二晚上 7:40 練習舒緩瑜珈。名額、費用與報名方式請透過 Instagram 私訊詢問。',classes,{card:'Funspace 舒緩瑜珈',sub:'每週二晚上 7:40',art:'andy-lake.webp'})
+const {classes}=require('./_classes.cjs')
+page('classes.html','Funspace 舒緩瑜珈｜每週二晚上 7:40','林品翰（小鋼炮）目前唯一的公開課在 Funspace，每週二晚上 7:40 練習舒緩瑜珈。報名、名額與費用請私訊 Funspace 的 Instagram @funspace202009。',classes(),{card:'Funspace 舒緩瑜珈',sub:'每週二晚上 7:40',art:'andy-lake.webp'})
 const lib=`<main class="wide"><div class="lead"><small>這台裝置上的閱讀紀錄</small><h1>我的書籤</h1><p>書籤、摘句與閱讀紀錄只留在這個瀏覽器。清除網站資料後就會消失，換裝置也不會同步。</p></div>
 <noscript>開啟 JavaScript 後才能使用這台裝置上的書籤。</noscript><div id="myShelf"></div>
 <details class="audit"><summary>這台裝置的閱讀統計</summary><p>僅供自己回顧。讀到篇末、按下分享、課程與私訊連結都只計操作次數，無法得知是否真的分享或送出訊息。</p><div id="stats"></div><button id="export" hidden>下載本機統計 CSV</button></details></main>`
