@@ -41,7 +41,7 @@ const about = `<section id="about" aria-labelledby="hello">
 </section>`
 
 const farewell = `<footer class="landing">
-  <img loading="lazy" width="1585" height="991" src="landing.webp" alt="">
+  <img loading="lazy" width="1585" height="992" src="landing-steps.4050061ec5e7.webp" alt="">
   <div>
     <p>船靠岸了。</p>
     <p>每一次的相遇，都是久別重逢。</p>

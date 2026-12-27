@@ -74,7 +74,7 @@ function page(file,title,description,body,opt={}){
 <meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 <meta name="theme-color" content="#091e33"><link rel="icon" type="image/webp" href="${p}boatman.webp">
-<link rel="stylesheet" href="${p}site.css?v=boat1"><link rel="stylesheet" href="${p}reading.css?v=${readerVersion}">
+<link rel="stylesheet" href="${p}site.css?v=boat1"><link rel="stylesheet" href="${p}reading.css?v=${file==="index.html"?"dock-9231a9d74ecd":readerVersion}">
 <script defer src="${p}reading.js?v=${readerVersion}"></script></head>`
   assert(!pages.has(file)); pages.set(file,{hidden:opt.hidden,description,html:head+`\n<body id="top" data-root="${p}">${nav(p,file,opt.nav)}\n${body}\n${file==='index.html'?farewell:footer(p)}<div id="note" role="status"></div></body></html>\n`})
 }
