@@ -81,6 +81,7 @@ function page(file,title,description,body,opt={}){
 const smallImg=f=>f.replace(/\.(webp|jpg)$/,'-sm.webp')
 const variants=new Map()
 function variantsFor(file,cover=false){
+  if(file.startsWith('mat/'))return ''
   const low=smallImg(file), w=cover&&!/^(gita|church)\//.test(file)?520:816
   if(!cover&&fs.statSync(file).size<220000)return ''
   if(!cover&&/^(wednesday|simple|triangle)\//.test(file)&&!fs.existsSync(low))return ''
@@ -101,7 +102,7 @@ ${banner}
 <div class="home"><div id="continue" hidden></div>
 <section id="books" aria-label="故事書櫃">${selector('故事書櫃',list.length+' 部作品　·　'+meta.length+' 篇')}
 <div class="book-grid">${list.map(bookcard).join('\n')}
-<aside class="pick"><small>小鋼炮選讀</small><h2>老師一走過來，<br>我怎麼就不敢休息了？</h2><p>從教室的角落，到墊高的那塊磚。<br>三篇故事，聊聊被看見的心情。</p><a href="explore.html#path1">讀這三篇　→</a></aside></div></section>
+</div><aside class="pick" style="margin:42px auto 0;padding:8px 24px"><small>小鋼炮選讀</small><h2>老師說休息，誰還在出力？</h2><p>從下犬式的手掌，到三角式裡的磚，再看看躺下以後還在偷看的眼睛。</p><a href="explore.html#path8">讀這四篇　→</a></aside></section>
 ${about}</div></main>`
 page('index.html','瑜珈故事館','人生是一次渡河，我們竟在這麼小的一艘船上相遇。和林品翰（小鋼炮）一起讀瑜珈故事，從三角式、呼吸和師生對話，讀到《博伽梵歌》。',home,{sub:'一個瑜珈行者的 AI',type:'CollectionPage',art:'crossing.webp'})
 const explore=`<main class="wide"><div class="lead"><small>主題閱讀</small><h1>今天，想從哪個問題開始？</h1><p>每條路線選了幾篇不同系列的故事。從感興趣的那一篇讀起就好。</p><a class="go quick-find" href="#index">已有想讀的題目？搜尋全部故事 ↓</a></div>
@@ -173,6 +174,7 @@ async function render(){
     await screen.route('**/*',r=>r.abort())
     const uri=f=>'data:image/'+(f.endsWith('.svg')?'svg+xml':f.endsWith('.jpg')?'jpeg':'webp')+';base64,'+fs.readFileSync(f).toString('base64')
     for(const {out,title,art,sub} of cards){
+      if(process.env.ONLY_NEW_CARDS && fs.existsSync(out))continue
       const lake=art==='crossing.webp'||art==='moonlake.svg'
       const bg=uri(lake?art:'moonlake.svg')
       await screen.setContent(`<!DOCTYPE html><html lang="zh-Hant-TW"><style>
