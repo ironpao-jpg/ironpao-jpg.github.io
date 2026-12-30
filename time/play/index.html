@@ -322,15 +322,92 @@ html:not(.ready) .readbook>small{color:#c9e1ee}
 #response .mini p{overflow-wrap:break-word;line-break:strict}
 @media(max-width:360px){.nav .short{display:none!important}}
 
+
+/* The ferryman's opening and the first reply occupy the same space above the circle. */
+#crossing[hidden]{display:none}
+#crossing,.passenger{font-family:var(--serif);color:#edf7ff;line-break:strict;text-shadow:0 1px 5px #06172f,0 1px 12px #071c36}
+#ferry-line,.passenger p{margin:0}
+#ferry-line{font-size:clamp(16px,2vw,19px);letter-spacing:.035em;line-height:1.68}
+#ferry-line strong{display:inline-block;color:#ffe1a5;font-weight:600;margin-top:.2em}
+#island[data-phase="0"]{--slot:clamp(119px,15.9svh,145px)}
+#crossing{display:grid;align-items:center;padding:5px 0;min-height:var(--slot);box-sizing:border-box}
+.ready #island[data-phase="0"]{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.ready #island[data-phase="0"] .ribbon{grid-row:1}
+.ready #island[data-phase="0"] h1{grid-row:2}
+.ready #island[data-phase="0"] #crossing,.ready #island[data-phase="0"] #response .say{grid-row:3}
+.ready #island[data-phase="0"] #board{grid-row:4}
+.ready #island[data-phase="0"] #response{display:contents}
+.ready #island[data-phase="0"] #response .say{box-sizing:border-box;width:min(96%,550px);margin:5px auto;min-height:calc(var(--slot) - 10px);justify-content:center;align-content:center;display:grid}
+.ready #island[data-phase="0"] #response .do,.ready #island[data-phase="0"] .passenger{grid-row:5;margin:0 auto}
+.ready #island[data-phase="0"] #steps{grid-row:6}
+.ready #island.boarding #steps{display:none}
+#island[data-phase="0"] #board{margin-block:12px 16px}
+.passenger p{font-size:clamp(15px,1.6vw,18px);line-height:1.6;letter-spacing:.04em}
+.passenger button.tales,.readbook .passenger a{display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.25;padding:7px 14px;margin-top:4px;min-height:44px;color:#ffdb95;background:#092742c9;border:1px solid #efc88099;font:600 15px/1.35 var(--serif);letter-spacing:.035em;border-radius:28px}
+.passenger .icon{height:1.12em;width:1.12em}
+.passenger button.tales:hover,.passenger button.tales:focus-visible{background:#ffda96;color:#122f47;text-shadow:none}
+#island.boarding .hub .hint{color:#ffe0a4}
+#island.boarding .hub svg.scene{width:78%;height:auto}
+#island.boarding .hub small{font-weight:500}
+@media(min-width:861px) and (max-height:855px){
+ #island[data-phase="0"]{--slot:134px}
+ #island[data-phase="0"] #board{width:min(97%,54svh,475px);min-width:365px}
+ #island[data-phase="0"] #ferry-line{font-size:17px}
+}
+@media(max-width:860px){
+ #island[data-phase="0"]{--slot:128px}
+ #island[data-phase="0"] #board{margin-block:11px 17px}
+}
+@media(max-width:370px),(max-height:700px){
+ #island[data-phase="0"]{--slot:111px}
+ #island[data-phase="0"] #board{margin-block:8px 12px}
+ #ferry-line{font-size:15px;letter-spacing:.005em;line-height:1.6}
+ .passenger p{font-size:14px}
+}
+@media(max-height:610px) and (min-width:570px) and (orientation:landscape){
+ .ready #island[data-phase="0"]{width:min(97%,1080px);grid-template-columns:50% 50%;padding-top:5px}
+ .ready #island[data-phase="0"] #board{grid-column:2;grid-row:1/7;min-width:0;width:min(98%,92svh);margin:0 auto}
+ .ready #island[data-phase="0"] .ribbon,.ready #island[data-phase="0"] h1,.ready #island[data-phase="0"] #crossing,.ready #island[data-phase="0"] #response .say,.ready #island[data-phase="0"] .passenger,.ready #island[data-phase="0"] #response .do,.ready #island[data-phase="0"] #steps{grid-column:1}
+ #island[data-phase="0"] h1{font-size:23px}
+ .ready #island[data-phase="0"] #response .do{flex-wrap:wrap}
+}
+@media (min-width:861px){#island[data-phase="0"]{--slot:145px}}
+@media (max-width:860px) and (max-height:700px){
+ .ready #island[data-phase="0"] #response .say{line-height:1.57;padding-block:7px}
+ .ready #island[data-phase="0"] #response .say p+p{margin-top:2px}
+}
+@media (max-width:370px){
+ .ready #island[data-phase="0"] #response .say{width:99%;font-size:clamp(14px,4.3vw,15px);letter-spacing:-.015em;line-height:1.55;padding:7px 4px}
+ .ready #island[data-phase="0"] #response .say b{font-size:12px}
+ .ready #island[data-phase="0"] #response .say p{gap:3px}
+}
+@media (max-width:560px) and (max-height:609px){
+ #island[data-phase="0"]{margin-top:6px}
+ #island[data-phase="0"] #board{margin-block:3px 5px;width:min(98%,55svh)}
+ #island[data-phase="0"] #ask{margin-top:2px}
+ #island[data-phase="0"] #response .do{padding-top:4px}
+ .passenger button.tales{margin-top:1px}
+}
+
+
 </style>
 </head>
 <body>
 <header class="mast"><a class="logo" href="../../" aria-label="回瑜珈故事館首頁"><img width="85" height="57" src="../../boatman.webp" alt=""><span>Ironyog<em>AI</em></span><span class="brandnote">瑜珈故事館</span></a><nav class="nav"><button class="smallbtn" data-act="books" id="books"></button><button class="smallbtn" data-act="about" id="about"></button><button id="wipe" data-act="reset" class="smallbtn">重玩</button></nav></header>
 <main id="island" class="boardcol" data-phase="0">
 <div class="ribbon">瑜珈老師的惡性循環</div>
-<h1 id="ask" tabindex="-1">最近，你也有這些狀況嗎？</h1>
-<input class="staticPick" id="q0" type="checkbox" autocomplete="off" aria-label="一有代課，我就接"><input class="staticPick" id="q1" type="checkbox" autocomplete="off" aria-label="忙著教課，沒空練習"><input class="staticPick" id="q2" type="checkbox" autocomplete="off" aria-label="回家太晚，休息不夠"><input class="staticPick" id="q3" type="checkbox" autocomplete="off" aria-label="教課卡住，力不從心"><input class="staticPick" id="q4" type="checkbox" autocomplete="off" aria-label="學生變少，擔心停班"><input class="staticPick" id="q5" type="checkbox" autocomplete="off" aria-label="收入不穩，心裡不安"><div id="board" class="board" role="group" aria-labelledby="ask"><svg class="ring" aria-hidden="true" viewBox="0 0 560 456" preserveAspectRatio="none"><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5.6" refY="3.25" orient="auto-start-reverse"><path d="M0 0 6 3.25 0 6.5 1.5 3.25Z" fill="#54899a"></path></marker><marker id="warm" markerWidth="6" markerHeight="6" refX="5.6" refY="3.25" orient="auto-start-reverse"><path d="M0 0 6 3.25 0 6.5 1.5 3.25Z" fill="#c95732"></path></marker></defs>
- <ellipse cx="280" cy="228" rx="206" ry="166" fill="none" stroke="#90adac" stroke-dasharray="1 8" stroke-width="1.8"></ellipse><g class="seg" style="--delay:0s"><path class="target" d="M352 45 Q438 27 472 93"></path><path class="live" d="M352 45 Q438 27 472 93" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M352 45 Q438 27 472 93"></path></g><g class="seg" style="--delay:0s"><path class="target" d="M491 174 Q520 228 491 282"></path><path class="live" d="M491 174 Q520 228 491 282" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M491 174 Q520 228 491 282"></path></g><g class="seg" style="--delay:0s"><path class="target" d="M472 363 Q438 429 352 411"></path><path class="live" d="M472 363 Q438 429 352 411" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M472 363 Q438 429 352 411"></path></g><g class="seg" style="--delay:0s"><path class="target" d="M208 411 Q122 429 88 363"></path><path class="live" d="M208 411 Q122 429 88 363" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M208 411 Q122 429 88 363"></path></g><g class="seg" style="--delay:0s"><path class="target" d="M69 282 Q40 228 69 174"></path><path class="live" d="M69 282 Q40 228 69 174" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M69 282 Q40 228 69 174"></path></g><g class="seg" style="--delay:0s"><path class="target" d="M88 93 Q122 27 208 45"></path><path class="live" d="M88 93 Q122 27 208 45" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M88 93 Q122 27 208 45"></path></g></svg><label class="node" for="q0"  style="left:50%;top:10.087719298245615%" aria-label="一有代課，我就接"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7.5 3v4m9-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path></svg><span>一有代課<small>我就接</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><label class="node" for="q1"  style="left:84.28571428571429%;top:29.385964912280706%" aria-label="忙著教課，沒空練習"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="16" rx="4"></rect><path d="M5 12h14M9 6h6M8 16h1m6 0h1M8 19l-2 3m10-3 2 3"></path></svg><span>忙著教課<small>沒空練習</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><label class="node" for="q2"  style="left:84.28571428571429%;top:70.6140350877193%" aria-label="回家太晚，休息不夠"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4 9.1 9.1 0 1 0 20.5 14.5ZM16 3v6m-3-3h6m1 3v3m-1.5-1.5h3"></path></svg><span>回家太晚<small>休息不夠</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><label class="node" for="q3"  style="left:50%;top:89.9122807017544%" aria-label="教課卡住，力不從心"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"></circle><path d="M3 13q3 .4 5-3q4-3 8 0q2 3.4 5 3M9 11l-1 4q-6-1-5 2t8 2l5-4q6-1 5 2t-8 2l-5-4m8 0-1-4M3 22h18"></path></svg><span>教課卡住<small>力不從心</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><label class="node" for="q4"  style="left:15.714285714285715%;top:70.6140350877193%" aria-label="學生變少，擔心停班"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8.4" r="3.2"></circle><path d="M2 20v-1q.3-5 6-5t6 5v1M14 5q4-1.5 5 2t-3 5m1 2q5 0 5 5v1"></path></svg><span>學生變少<small>擔心停班</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><label class="node" for="q5"  style="left:15.714285714285715%;top:29.385964912280706%" aria-label="收入不穩，心裡不安"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l13-4 1.2 4M6 7h12q2 0 2 2v2m0 6v1q0 2-2 2H6q-3 0-3-3V8q0-1 3-1Z"></path><rect x="14" y="11" width="8" height="6" rx="1.5"></rect><path d="M17 14h.1"></path></svg><span>收入不穩<small>心裡不安</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><div class="hub"><a href="#story1" aria-label="讀沒空練習的故事" class="focuspic"><img src="../ex-02-5794de9b8.webp" alt=""></a><span class="hint">點一個像你的</span><small>可以複選</small></div></div>
+<h1 id="ask" tabindex="-1">嘿，今天還好嗎？</h1>
+<div id="crossing" class="ferry-says"><span class="liveinfo">渡船人說</span><p id="ferry-line">來，坐。墊子放旁邊就好。<br>我以前也教瑜珈。兩堂課之間，<br>坐車那幾分鐘，才是我的大休息。<br><strong>現在，換我划船載你一程。</strong></p></div>
+<input class="staticPick" id="q0" type="checkbox" autocomplete="off" aria-label="一有代課，我就接"><input class="staticPick" id="q1" type="checkbox" autocomplete="off" aria-label="忙著教課，沒空練習"><input class="staticPick" id="q2" type="checkbox" autocomplete="off" aria-label="回家太晚，休息不夠"><input class="staticPick" id="q3" type="checkbox" autocomplete="off" aria-label="教課卡住，力不從心"><input class="staticPick" id="q4" type="checkbox" autocomplete="off" aria-label="學生變少，擔心停班"><input class="staticPick" id="q5" type="checkbox" autocomplete="off" aria-label="收入不穩，心裡不安"><div id="board" class="board" role="group" aria-labelledby="ask" aria-describedby="crossing"><svg class="ring" aria-hidden="true" viewBox="0 0 560 456" preserveAspectRatio="none"><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5.6" refY="3.25" orient="auto-start-reverse"><path d="M0 0 6 3.25 0 6.5 1.5 3.25Z" fill="#54899a"></path></marker><marker id="warm" markerWidth="6" markerHeight="6" refX="5.6" refY="3.25" orient="auto-start-reverse"><path d="M0 0 6 3.25 0 6.5 1.5 3.25Z" fill="#c95732"></path></marker></defs>
+ <ellipse cx="280" cy="228" rx="206" ry="166" fill="none" stroke="#90adac" stroke-dasharray="1 8" stroke-width="1.8"></ellipse><g class="seg" style="--delay:0s"><path class="target" d="M352 45 Q438 27 472 93"></path><path class="live" d="M352 45 Q438 27 472 93" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M352 45 Q438 27 472 93"></path></g><g class="seg" style="--delay:0s"><path class="target" d="M491 174 Q520 228 491 282"></path><path class="live" d="M491 174 Q520 228 491 282" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M491 174 Q520 228 491 282"></path></g><g class="seg" style="--delay:0s"><path class="target" d="M472 363 Q438 429 352 411"></path><path class="live" d="M472 363 Q438 429 352 411" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M472 363 Q438 429 352 411"></path></g><g class="seg" style="--delay:0s"><path class="target" d="M208 411 Q122 429 88 363"></path><path class="live" d="M208 411 Q122 429 88 363" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M208 411 Q122 429 88 363"></path></g><g class="seg" style="--delay:0s"><path class="target" d="M69 282 Q40 228 69 174"></path><path class="live" d="M69 282 Q40 228 69 174" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M69 282 Q40 228 69 174"></path></g><g class="seg" style="--delay:0s"><path class="target" d="M88 93 Q122 27 208 45"></path><path class="live" d="M88 93 Q122 27 208 45" style="stroke:#54899a;marker-end:url(#arrow)"></path><path class="thread" d="M88 93 Q122 27 208 45"></path></g></svg><label class="node" for="q0"  style="left:50%;top:10.087719298245615%" aria-label="一有代課，我就接"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7.5 3v4m9-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path></svg><span>一有代課<small>我就接</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><label class="node" for="q1"  style="left:84.28571428571429%;top:29.385964912280706%" aria-label="忙著教課，沒空練習"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="16" rx="4"></rect><path d="M5 12h14M9 6h6M8 16h1m6 0h1M8 19l-2 3m10-3 2 3"></path></svg><span>忙著教課<small>沒空練習</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><label class="node" for="q2"  style="left:84.28571428571429%;top:70.6140350877193%" aria-label="回家太晚，休息不夠"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4 9.1 9.1 0 1 0 20.5 14.5ZM16 3v6m-3-3h6m1 3v3m-1.5-1.5h3"></path></svg><span>回家太晚<small>休息不夠</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><label class="node" for="q3"  style="left:50%;top:89.9122807017544%" aria-label="教課卡住，力不從心"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"></circle><path d="M3 13q3 .4 5-3q4-3 8 0q2 3.4 5 3M9 11l-1 4q-6-1-5 2t8 2l5-4q6-1 5 2t-8 2l-5-4m8 0-1-4M3 22h18"></path></svg><span>教課卡住<small>力不從心</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><label class="node" for="q4"  style="left:15.714285714285715%;top:70.6140350877193%" aria-label="學生變少，擔心停班"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8.4" r="3.2"></circle><path d="M2 20v-1q.3-5 6-5t6 5v1M14 5q4-1.5 5 2t-3 5m1 2q5 0 5 5v1"></path></svg><span>學生變少<small>擔心停班</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><label class="node" for="q5"  style="left:15.714285714285715%;top:29.385964912280706%" aria-label="收入不穩，心裡不安"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l13-4 1.2 4M6 7h12q2 0 2 2v2m0 6v1q0 2-2 2H6q-3 0-3-3V8q0-1 3-1Z"></path><rect x="14" y="11" width="8" height="6" rx="1.5"></rect><path d="M17 14h.1"></path></svg><span>收入不穩<small>心裡不安</small></span><i class="tag4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i></label><div class="hub"><svg class="scene" viewBox="0 0 184 84" fill="none" aria-hidden="true">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#eaa25f"/><stop offset="1" stop-color="#f8d7a3"/></linearGradient></defs>
+<circle cx="97" cy="35" r="30" fill="url(#sun)"/>
+<path fill="#c6ddda" d="M3 59q10-5 20-4l20-12q6-4 11-1l6-2 17 9 9-3 9 3 14-4 9-5 7 1 14-7 21 13 19 7 4 6Z"/>
+<path fill="#80aebb" d="M7 60l18-7 9 1 9-3 13 2 19 5 12 1 24-8 13 1 15-6 5 1 13-6 10 6 16 8 1 5Z"/>
+<path d="M17 63h149M39 67h24m54 0h20m-59 9h39m-24 4h14m-81-9h11m102-1h13" stroke="#6f9fac" stroke-linecap="round" stroke-width="1.6"/>
+<path d="M60 56q32 8 65-1l-9 11H70z" fill="#174860"/><path d="m99 49-13-19 20 34" stroke="#244b5c" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="92" cy="40" r="4" fill="#183e54"/><path d="m85 58 4-12q2-3 5-1l9 7-2 2-8-4 4 9Z" fill="#183e54"/>
+<path d="M28 26q5-2 10 2 3-6 9-6m76-5q5-1 9 3 3-6 9-6m-98 2q3-1 6 1 2-3 5-3" stroke="#2d6176" stroke-linecap="round" stroke-width="1.7"/></svg><span class="hint">想說說嗎？</span><small>點圈上的字，可複選</small></div></div>
 <section id="response" aria-label="我的故事"><div class="readbook"><section class="fallResult" id="comb1"><strong>答應得很快，練習卻一直改期。</strong><p>也許你是想幫忙，也許擔心下次沒人找你。回想最近一次答應代課，那天原本打算做什麼？</p><div><a href="#story0">先看「又接了一堂」</a></div></section>
 <section class="fallResult" id="comb2"><strong>教了十八堂。自己練了幾堂？</strong><p>星期四有人找你去教課，剛好撞上自己的練習。你跟老師請了假，想說回家再練。等你回到家，已經是明天了。</p><div><a href="#story1">先看「沒空練習」</a></div></section>
 <section class="fallResult" id="comb3"><strong>多接了課，少了誰的課？</strong><p>星期四晚上多了一班學生。那天原本要去上課的你，得跟自己的老師請假了。</p><div><a href="#story1">先看「沒空練習」</a><a href="#story0">看「又接了一堂」</a></div></section>
@@ -393,7 +470,7 @@ html:not(.ready) .readbook>small{color:#c9e1ee}
 <section class="fallResult" id="comb60"><strong>最近教得卡，又剛好有人不來了。</strong><p>這兩件事撞在一起，你難免擔心下期的課。但少了一位學生，到底影響整班，還是只少一張墊子？</p><div><a href="#story2">先看「休息不夠」</a><a href="#story3">看「教課卡住」</a><a href="#story4">看「學生變少」</a><a href="#story5">看「收入不穩」</a></div></section>
 <section class="fallResult" id="comb61"><strong>少掉的那一班，讓下一堂更難拒絕。</strong><p>一個學生不能來，整班可能停開。代課群組再響的時候，你還記得自己原本想把那晚留給誰嗎？</p><div><a href="#story0">先看「又接了一堂」</a><a href="#story2">看「休息不夠」</a><a href="#story3">看「教課卡住」</a><a href="#story4">看「學生變少」</a><a href="#story5">看「收入不穩」</a></div></section>
 <section class="fallResult" id="comb62"><strong>那堂教得很累的課，從昨晚就開始了。</strong><p>白天沒空練，回家才試明天的教案。越試越晚，隔天腦袋一片空白。下課時，你對自己說：「今晚要再多準備一點。」</p><div><a href="#story1">先看「沒空練習」</a><a href="#story2">看「休息不夠」</a><a href="#story3">看「教課卡住」</a><a href="#story4">看「學生變少」</a><a href="#story5">看「收入不穩」</a></div></section>
-<section class="fallResult" id="comb63"><strong>這一圈，又回到第一堂代課。</strong><p>怕停班，所以多接。忙著教，沒時間練，也沒好好休息。教得吃力的時候，少一個人，就更怕停班。哪一段最像你？</p><div><a href="#story1">先看「沒空練習」</a><a href="#story0">看「又接了一堂」</a><a href="#story2">看「休息不夠」</a><a href="#story3">看「教課卡住」</a><a href="#story4">看「學生變少」</a><a href="#story5">看「收入不穩」</a></div></section><div class="readhint">點圈上的狀況，或直接往下滑看故事。</div><article class="litecard" id="story0"><header>一有代課，我就接</header><h2>我以為只會代這一次</h2>
+<section class="fallResult" id="comb63"><strong>這一圈，又回到第一堂代課。</strong><p>怕停班，所以多接。忙著教，沒時間練，也沒好好休息。教得吃力的時候，少一個人，就更怕停班。哪一段最像你？</p><div><a href="#story1">先看「沒空練習」</a><a href="#story0">看「又接了一堂」</a><a href="#story2">看「休息不夠」</a><a href="#story3">看「教課卡住」</a><a href="#story4">看「學生變少」</a><a href="#story5">看「收入不穩」</a></div></section><div class="readhint"><div class="passenger"><p>這些年，我載過不少瑜珈老師過河。</p><a href="#story5">聽聽他們的故事 →</a></div></div><article class="litecard" id="story0"><header>一有代課，我就接</header><h2>我以為只會代這一次</h2>
  <div class="talk"><p><b>阿尼亞</b>「最後一次。這次代完就不接了。」</p><p><b>小鋼炮</b>「妳上次那個最後一次，才上禮拜耶。」</p></div>
  <div class="heard"><span class="ref4">Adam Keen　·　Keen on Yoga · #265</span><h3>早上六點到晚上六點，中間放了整天的假？</h3><p>Adam 回憶，他曾經在六點上工前先練習。教完早課回家，等到傍晚，再開車穿過城鎮，去另一間教室教兩個鐘頭。課表中間一大片空白，他卻覺得那一天一直在等。</p><p class="limit">這是他的困擾。把兩班排在一起，是潘信宏的建議和漫畫的推演。</p></div>
  <div class="experiment"><b>多一堂課，少了哪一段時間？</b><p>下一次收到邀請，先說「我看一下，晚點回你。」把前後兩堂的車程也放進去，再決定要不要接。</p></div>
@@ -672,6 +749,7 @@ function suggested(){
  return [i,j]
 }
 function center3(){
+ if(phase===0&&!picks.size)return paperBoat+'<span class="hint">想說說嗎？</span><small>點圈上的字，可複選</small>';
  if(phase===0)return `<button id="artlink" data-act="gallery:1" class="focuspic" aria-label="讀番外漫畫"><img src="${art[122]}" alt=""></button><span class="hint">${picks.size?'選了 '+picks.size+' 個狀況':'點一個像你的'}</span><small>${picks.size?'再點一次可取消':'可以複選'}</small>`;
  if(phase===1)return `${paperBoat}<b>${picks.size===1?'從這裡開始':'這幾件事，<br>可能連在一起。'}</b><small>點箭頭看故事</small>`;
  return `${paperBoat}<b>${chosen.size?'已剪 '+chosen.size+' 支':'選一把剪刀'}</b><small>${chosen.size?'點勾勾可以改選':'先聽一個故事'}</small>`
@@ -699,7 +777,12 @@ const afters=["","「……你等一下，我重算。」","","「然後我自�
 
 function render(){
  $('island').dataset.phase=phase;
- $('ask').textContent=['最近，你也有這些狀況嗎？','怎麼又繞回來了？','這一圈，你想從哪裡剪？'][phase];
+ const boarding=phase===0&&!picks.size;
+ $('crossing').hidden=!boarding;
+ $('island').classList.toggle('boarding',boarding);
+ if(boarding)$('board').setAttribute('aria-describedby','crossing');
+ else $('board').removeAttribute('aria-describedby');
+ $('ask').textContent=[boarding?'嘿，今天還好嗎？':'你讓我想起兩位老師。','怎麼又繞回來了？','這一圈，你想從哪裡剪？'][phase];
  $('steps').innerHTML=['認出自己','看看循環','試一個改變'].map((x,i)=>`<span class="${i===phase?'here':''}" ${i===phase?'aria-current="step"':''}>${x}</span>`).join('');
  ring();
  let body='',go='',links='',extras='';
@@ -707,7 +790,7 @@ function render(){
  if(picks.size){
  const a=lines[last];body=`<div class="mini say"><div><p><b>${a[0]}</b>${a[1]}</p><p><b>${a[2]}</b>${a[3]}</p>${afters[last]?`<p><b>阿尼亞</b>${afters[last]}</p>`:""}</div></div>`;
  go=btn('peek:'+last,last===4?'讀溫哥華的故事':'讀 '+people[last]+' 的故事','smallbtn','book')+btn('phase:1','看我的循環','btn dark','next');
- }else body=`<button class="startline" data-act="books">${svg('book')} 兩個瑜珈老師，怎麼一直約不到時間練瑜珈？</button>`;
+ }else body=`<div class="passenger"><p>這些年，我載過不少瑜珈老師過河。</p><button id="ferry-open" data-act="crossingStories" class="tales">聽聽他們的故事 ${svg("next")}</button></div>`;
  }else if(phase===1){
  const [head,msg]=thread();
  body=`<div class="mini reading"><b>${head}</b><p>${msg}</p></div>`;
@@ -824,7 +907,7 @@ function sources(){
  <p>開場小鋼炮和阿尼亞的對話、亮起的連線與下一週是遊戲推演。點到其中一項，就能從那裡想一想，不代表六件事都發生了。老師說過的經歷、他提出的建議和遊戲裡的試法分開呈現。個別故事能說明有人怎麼做、碰到什麼限制，無法證明剪了某支箭頭就一定能留住學生或收入。</p>
  <p class="muted">《Keen on Yoga》依九集原始逐字稿的相關段落轉述，未逐句核音。時間是稿件段落範圍，平台版本可能略有差異。其餘資料依公開節目逐字稿、文章與原作整理。外部原文與節目需要網路。</p>
  ${cards.map((c,i)=>`<details><summary>${i+1}　${hooks[i]}</summary>${c.paths.map(p=>ref(p.src)).join('')}${c.more?ref(c.more[0]):''}${related(c)}</details>`).join('')}
- <p class="muted">IronyogAI　／　IY-TIME　·　互動番外篇 05　·　2026.12.30<br>原作十三回及番外篇沿用公開版。遊戲中的擬答、班級和一週推演為編輯設例。</p>`,rtn()+btn('books','讀原作','btn dark','book'))
+ <p class="muted">IronyogAI　／　IY-TIME　·　互動番外篇 05.1　·　2026.12.30<br>渡船人與船上的提問是故事情境。老師經歷依訪談與文章轉述。原作十三回及番外篇沿用公開版。遊戲中的擬答、班級和一週推演為編輯設例。</p>`,rtn()+btn('books','讀原作','btn dark','book'))
 }
 function reset(){modal('重玩',`<h3 class="main">重新看看這一圈？</h3><p>會清掉所選狀況、剪過的箭頭和筆記。已下載的文字檔會保留。</p>`,btn('back','先留著','btn')+btn('wipe','重新開始','btn red','back'),'back')}
 async function copy(){
@@ -832,13 +915,33 @@ async function copy(){
 }
 function exportText(){return reportText()}
 function down(){const u=URL.createObjectURL(new Blob(['\uFEFF',exportText()],{type:'text/plain;charset=utf-8'}));const x=document.createElement('a');x.href=u;x.download='瑜珈老師-這一週的小實驗.txt';document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);$('copyStatus').textContent='若瀏覽器沒有開始下載，可以改用複製。'}
-const routes={about,books,article,gallery,sources,frame:picture,reset,peek,edge,club,rescue};
+
+// Each question is a reader's predicament. The accounts and sources are from the existing game.
+const passages=[
+ [5,0,'我是不是該再找一份工作？','還是很喜歡教。只是每到月底，總要把這個月教了幾堂課，再數一遍。'],
+ [1,1,'教了這麼久，我還能做些什麼？','有些老師把課堂上沒說完的話，留到了下課以後。'],
+ [4,1,'如果有一天，沒人排課給我呢？','有時候，一個班是這樣開始的。<br>「老師，你願不願意來我們這裡教？」']
+];
+function crossingStories(n=0){
+ const [i,j,question,lead]=passages[n];
+ const p=cards[i].paths[j],end=n===passages.length-1;
+ const content=`<h3 class="main">「${question}」</h3><p>${lead}</p>
+ <div class="story">${intro(p.src)}<h3>${p.head}</h3><p>${p.story}</p></div>
+ <details><summary>故事與出處</summary><p class="muted">${p.limit}</p>${ref(p.src)}</details>`;
+ modal('同船的老師們　'+(n+1)+' / '+passages.length,content,
+ (n?btn('ferryNext:'+(n-1),'上一篇','smallbtn','prev'):rtn('回到圈上'))+
+ (end?btn('close','換我說說','btn dark','next'):btn('ferryNext:'+(n+1),'再聽一個','btn dark','next')),'book');
+}
+
+
+const routes={crossingStories,about,books,article,gallery,sources,frame:picture,reset,peek,edge,club,rescue};
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('[data-act]');if(!t)return;const [act,...args]=t.dataset.act.split(':'),[i,j]=args.map(Number);
  if(!dlg.open)focusTarget=act==='edge'?'sc'+i:t.id;
  
  if(routes[act])return navigate(routes[act],...args.map(Number));
  switch(act){
+ case 'ferryNext':return change(crossingStories,i);
  case 'pick':return pick(i);
  case 'link':return follow(i);
  case 'phase':return changeStage(i);
@@ -869,6 +972,15 @@ function flip(n){if(dlg.open&&current[0]===gallery&&current[1]+n>=0&&current[1]+
 dlg.addEventListener('keydown',e=>{if(current[0]!==gallery)return;if(e.key==='ArrowLeft')flip(-1);if(e.key==='ArrowRight')flip(1)});
 let tx,ty;inner.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});inner.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)flip(dx<0?1:-1)},{passive:true});
 
+// A fixed link can preview either opening. Otherwise use the reader's local hour.
+const dayPassage=$('ferry-line').innerHTML;
+function choosePassage(){
+ const watchHour=new Date().getHours();
+ const late=location.hash==='#night'||(location.hash!=='#day'&&(watchHour>=21||watchHour<5));
+ $('ferry-line').innerHTML=late?'我以前也教瑜珈。有時候夜深了，<br>明天的課早就備好了，想的卻是……<br>「明年，我還能這樣教下去嗎？」<br><strong>來，先上船。這一程，我送你。</strong>':dayPassage;
+}
+choosePassage();
+window.addEventListener('hashchange',choosePassage);
 render();document.documentElement.classList.add("ready");
 
 </script>
