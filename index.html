@@ -10,7 +10,30 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","headline":"瑜珈故事館","name":"瑜珈故事館","url":"https://ironpao-jpg.github.io/","description":"人生是一次渡河，我們竟在這麼小的一艘船上相遇。和林品翰（小鋼炮）一起讀瑜珈故事，從三角式、呼吸和師生對話，讀到《博伽梵歌》。","image":"https://ironpao-jpg.github.io/index-og.jpg","inLanguage":"zh-Hant-TW","author":{"@type":"Person","name":"林品翰","alternateName":"小鋼炮","url":"https://ironpao-jpg.github.io/#about"},"isPartOf":{"@type":"WebSite","name":"IronyogAI 瑜珈故事館","url":"https://ironpao-jpg.github.io/"}}</script>
 <meta name="theme-color" content="#091e33"><link rel="icon" type="image/webp" href="boatman.webp">
 <link rel="stylesheet" href="site.css?v=boat1"><link rel="stylesheet" href="reading.css?v=dock-9231a9d74ecd">
-<script defer src="reading.js?v=boat2"></script></head>
+<script defer src="reading.js?v=boat2"></script><style id="iy-time-play">
+.crossing .poem .play-pair{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:clamp(20px,2.9vw,46px);row-gap:0}
+.crossing .poem .play-pair a{gap:.52em;white-space:nowrap;letter-spacing:.07em}
+.crossing .poem .play-pair a+a{color:#fffcf3}
+.crossing .poem .play-pair a:hover{color:#ffcf78}
+.crossing .play-pair svg{width:1.23em;height:1.23em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#time-game{margin:clamp(44px,5.5vw,84px) auto 0;scroll-margin-top:100px}
+#time-game .play-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);position:relative;isolation:isolate;overflow:hidden;color:#f5f9ff;background:linear-gradient(113deg,#113653,#0e2c47 64%,#154262);border:1px solid #9bcdf83b;border-radius:18px;align-items:stretch}
+#time-game .play-art{position:relative;min-height:252px}
+#time-game .play-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36.5%}
+#time-game .play-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 83%,#102f49)}
+#time-game .play-copy{padding:clamp(25px,3vw,54px) clamp(21px,3.5vw,62px);align-self:center;position:relative}
+#time-game small{font-size:14px;letter-spacing:.17em;color:var(--gold)}
+#time-game h2{margin:9px 0 12px;font:600 clamp(23px,2.25vw,36px)/1.46 var(--serif);letter-spacing:.075em}
+#time-game p{font-size:clamp(15px,1.13vw,18px);line-height:1.9;color:#d8eafa;letter-spacing:.04em;text-wrap:pretty}
+#time-game .play-go{display:inline-flex;min-height:44px;align-items:center;margin-top:13px;font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--gold);gap:12px}
+#time-game .play-go b{font:400 24px Arial;transition:transform .18s}
+#time-game a:hover .play-go b{transform:translateX(5px)}
+#time-game a:hover{border-color:#efca8890}
+@media(max-width:880px){#time-game .play-story{grid-template-columns:.88fr 1fr}#time-game .play-copy{padding:24px 19px}#time-game .play-art{min-height:0}}
+@media(max-width:760px){#time-game .play-story{display:block}#time-game .play-art{height:auto;aspect-ratio:2.08}#time-game .play-art:after{background:linear-gradient(0deg,#10314d 0%,transparent 16%)}#time-game .play-copy{padding:17px 22px 18px;background:linear-gradient(#10314d,#103551)}#time-game h2{font-size:clamp(22px,5.8vw,30px);margin:6px 0 8px}#time-game p{letter-spacing:0;line-height:1.75}#time-game .play-go{margin-top:8px}#time-game small{font-size:13px}}
+@media(max-width:360px){.crossing .poem .play-pair{column-gap:15px}.crossing .poem .play-pair a{font-size:14px;letter-spacing:.02em}#time-game .play-copy{padding:14px 16px}}
+</style>
+</head>
 <body id="top" data-root=""><header><nav class="main-nav" aria-label="主導覽"><a class="brand" aria-label="IronyogAI 首頁" href="#top"><span class="ferry-mark"><img src="boatman.webp" width="400" height="267" alt=""></span><span class="wordmark">Ironyog<b>AI</b></span></a><button class="menu" hidden aria-label="選單" aria-expanded="false" aria-controls="site-links"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
     <div id="site-links"><a href="#books">故事書櫃</a><a href="explore.html">探索主題</a><a href="#about">認識老師</a><a href="classes.html">一起練習</a></div>
     <a href="library.html" class="saves" aria-label="我的書籤"><svg width="19" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 2h14v19l-7-5-7 5z"/></svg></a></nav><i id="progress"></i></header>
@@ -24,7 +47,7 @@
     <small>一個瑜珈行者的 AI</small>
     <h1>瑜珈故事館</h1>
     <p>人生是一次渡河，<br>我們竟在這麼小的一艘船上相遇。</p>
-    <a href="#books">選一篇故事 <span aria-hidden="true">→</span></a>
+    <div class="play-pair"><a href="#books">選一篇故事 <span aria-hidden="true">→</span></a><a href="time/play/" aria-label="玩個小遊戲，瑜珈老師的惡性循環"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3.1"/><circle cx="6" cy="18" r="3.1"/><path d="m8 8 13 12M8 16 21 4"/></svg>玩個小遊戲</a></div>
   </div>
 </section>
 <div class="home"><div id="continue" hidden></div>
@@ -36,6 +59,16 @@
 <a class="book" data-volume="gita" href="gita/index.html"><div class="art gita"><img src="gita/01-01.webp" srcset="gita/01-01-sm.webp 816w, gita/01-01.webp 1080w" sizes="(max-width:720px) 88vw, 350px" loading="lazy" width="810" height="1080" alt="練瑜珈，讀《博伽梵歌》封面"></div><div class="caption"><strong>博伽梵歌</strong><span>全 13 回</span><b>↗</b></div><p>如果有一天，要你把箭射向當年教你拉弓的人，你射得出去嗎？</p><div class="meter" hidden></div></a>
 <a class="book" data-volume="church" href="church/index.html"><div class="art church"><img src="church/01-01.webp" srcset="church/01-01-sm.webp 816w, church/01-01.webp 1080w" sizes="(max-width:720px) 88vw, 350px" loading="lazy" width="810" height="1080" alt="練了這麼久的瑜珈，我們走得出教堂嗎？封面"></div><div class="caption"><strong>走出教堂</strong><span>單篇</span><b>↗</b></div><p>做個三角式，怎麼還得偷偷來？當年不喜歡被管的我，如今也當了老師。</p><div class="meter" hidden></div></a>
 </div><aside class="pick" style="margin:42px auto 0;padding:8px 24px"><small>小鋼炮選讀</small><h2>老師說休息，誰還在出力？</h2><p>從下犬式的手掌，到三角式裡的磚，再看看躺下以後還在偷看的眼睛。</p><a href="explore.html#path8">讀這四篇　→</a></aside></section>
+<section id="time-game" aria-label="故事館小遊戲">
+  <a class="play-story" href="time/play/">
+    <div class="play-art"><img src="time/ex-02-5794de9b8.webp" width="900" height="1200" loading="lazy" alt="小鋼炮和阿尼亞趴在墊子上，商量要剪掉哪一支箭頭。"></div>
+    <div class="play-copy"><small>故事館小遊戲　／　互動番外篇</small>
+      <h2>瑜珈老師的惡性循環</h2>
+      <p>「我這禮拜上了十八堂瑜珈課耶！」<br>「把妳站在前面教的扣掉呢？」</p>
+      <span class="play-go">換你剪一刀 <b aria-hidden="true">→</b></span>
+    </div>
+  </a>
+</section>
 <section id="about" aria-labelledby="hello">
   <div class="greeting">
     <small>認識老師</small>
