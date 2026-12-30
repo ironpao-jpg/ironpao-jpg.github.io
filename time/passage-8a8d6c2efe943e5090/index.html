@@ -689,6 +689,7 @@ function scene(p){
  let caption=step===0?category:after?'想像一下，剪開以後':p.cut?'這一次，換你剪':stageNames[step];
  let answer=p.cut?'想試試看嗎？':p.ask?'你想怎麼回？':go.length>1?'你想怎麼說？':'';
  if(id==='again'&&state.memory)answer='那一趟以後，發生了什麼？';
+ if(!p.cut&&/？[」』]?$/.test(lines.at(-1)))answer='';
  let visual=(p.cut||after)?knot(p,after):'';
  if(p.turn)visual=`<div class="arrowline"><span>${E((p.loop||loops[p.route-1])[0])}</span>${svg('next')}<span>${E((p.loop||loops[p.route-1])[1])}</span>${svg('wheel')}</div>`;
  return `<div class="view playing${p.cut?' cutting':''}${after?' uncut':''}${p.turn?' turning':''}">
