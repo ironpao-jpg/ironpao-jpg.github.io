@@ -584,9 +584,6 @@ body:has(dialog[open]){overflow:hidden}
 .note4 a{color:#884023;gap:6px;font-size:14px;min-height:40px;margin-top:12px;font-weight:650}
 .note4 a .icon{height:17px;width:17px}
 .deep .note4{margin-top:12px}
-.pocket{padding:14px 18px 5px}
-.pocket blockquote{font-size:19px;line-height:1.5;font-weight:700;letter-spacing:.02em}
-.pocket a{margin-top:0;font-size:13px}
 .sail .souvenir{font:600 clamp(20px,5vw,25px)/1.6 var(--serif);text-align:center;color:#ffe2ac;text-wrap:balance}
 .talePic{display:flex;align-items:center;flex-direction:column;gap:9px}
 .talePic .snapshot{width:min(52%,200px)}
@@ -726,6 +723,38 @@ body:has(dialog[open]){overflow:hidden}
  .sail .responses{gap:6px}
  .sail .between{font-size:15px}
 }
+
+/* Shared detours use the same full-width scene as the main story. */
+.sail.riverBranch{width:100%;max-width:none}
+.sail .afterTalk small{display:block;font-size:14px;color:#bddcec;font-weight:500;letter-spacing:.04em;margin-bottom:2px}
+.afterTalk>.icon{width:21px;height:21px}
+.deep .leadIn{align-self:stretch;text-align:left;color:#d9eef9;text-wrap:pretty}
+.sail.deep .note4{margin-top:2px;align-self:stretch}
+.deep .note4 blockquote{text-align:left;margin:0;text-wrap:balance}
+.deep .note4 a{margin-top:6px;min-height:44px}
+.deep .note4{padding:clamp(16px,2.1vw,28px) clamp(18px,2vw,32px) 7px}
+.sail.deep .talk p{line-height:1.58}
+.sail.finished .talk p{text-wrap:pretty}
+@media(max-width:889px) and (min-height:511px){
+ .sail.deep{padding-top:12px;padding-bottom:max(10px,env(safe-area-inset-bottom));--gap4:14px}
+ .deep .illustration,.deep .tell{gap:10px}
+ .sail.deep .leadIn,.sail.deep .hint4,.sail.deep .talk p{font-size:17px;line-height:1.55}
+ .deep .note4 blockquote{font-size:clamp(20px,5.4vw,26px);line-height:1.52;letter-spacing:.045em}
+ .deep .note4{padding:14px 18px 3px}
+ .deep .note4 a{margin-top:2px}
+ .sail.deep .responses{gap:8px}
+}
+@media(max-width:889px) and (min-height:511px) and (max-height:750px){
+ .sail.deep .illustration,.sail.deep .tell,.sail.deep .responses{gap:6px}
+ .sail.deep .part{display:none}
+ .sail.deep .leadIn,.sail.deep .talk p,.sail.deep .hint4{font-size:16px;line-height:1.45}
+ .sail.deep .note4 blockquote{font-size:19px;line-height:1.5}
+ .sail.deep .note4{padding:10px 14px 0}
+ .sail.deep{--gap4:9px}
+ .sail.deep .note4 a{font-size:13px}
+}
+.deep .leadIn{white-space:pre-line}
+.note4 blockquote span{white-space:nowrap}
 
 </style>
 </head>
@@ -1389,6 +1418,117 @@ const storiesOnCut={cue:'jivana','1a':'adam','2a':'jo','2b':'marque','2c':'ruth'
 const cutProps={cue:'chat','1a':'train','1b':'calendar','2a':'door','2b':'clock','2c':'book','2d':'chat','3a':'people','3b':'pen','4a':'chat','4b':'door','5a':'phone','5b':'calendar','5c':'people','6a':'calendar','6b':'chat','6c':'coin',side:'coin',sleep:'clock',road:'train',phone:'phone',short:'mat',rest:'moon',reply:'phone',quiet:'tea',ask:'people'};
 const cutArt={cue:'b3','1a':'a4','1b':'b5','2a':'b1','2b':'x3','2c':'x2','2d':'b0','3a':'a4','3b':'b4','4a':'x0','4b':'b1','5a':'b5','5b':'b0','5c':'a4','6a':'x0','6b':'b5','6c':'a5',side:'b4',sleep:'x3',road:'b0',phone:'b5',short:'a1',rest:'x3',reply:'b0',quiet:'b1',ask:'x0'};
 
+const replies={
+ "1a": [
+  "欸，這一小時差點就被訂走了。還好，有人連你的墊子都鋪好了。",
+  "我也接過這樣的課。那天省下一趟車，回家才發現，早上泡的茶還沒喝。"
+ ],
+ "1b": [
+  "以前我請假，最累的就是到處問誰有空。這回，總算有人陪你一起問了。",
+  "我那本月曆也常常擦到破。這次，先把你們約好要談的那一天圈起來吧。"
+ ],
+ "2a": [
+  "欸，你剛才一口氣跟兩個人約好了。下午，跟學生。現在，跟自己。",
+  "「老師，再一題就好。」以前我一聽到這句，回過神來，下一堂的學生都到了。你今天，還記得看鐘呢。",
+  "我還以為得等他走了，你才能練。結果他往旁邊挪了一點，你們就都坐下來了。"
+ ],
+ "2b": [
+  "要是只能留一個動作，你最想練哪個？我先猜。大休息？",
+  "欸，明天那一格，記得寫上名字。免得有人看它空著，又問你能不能代課。",
+  "還好你忍住了。不然這一聲「大家」，整棟樓都得起來練。"
+ ],
+ "2c": [
+  "那句口令，忘了有點可惜。可是剛才老師說「換邊」，你也跟大家一起換邊了耶。",
+  "一張紙條能寫的就這麼多。下回我借你一張小一點的？"
+ ],
+ "2d": [
+  "你們以前也常說「下次一起練」嗎？我頭一次聽到「下次」還有地址。",
+  "先留個問號也好。起碼這回，你們知道在等哪一天的答案。"
+ ],
+ "3a": [
+  "我以前老怕教案寫少了。你看，光是腳放哪裡，就夠你們試上好一會兒。",
+  "你昨晚在想，三個班要備幾份教案。你看，今天光是一張椅子，大家就有這麼多話聊。"
+ ],
+ "3b": [
+  "那五支箭頭先讓它們在紙上過夜吧。你就別陪了。",
+  "以前我備課卡住，常常一個人想兩小時。同事一句「你要教誰啊？」我就知道從哪兒改了。"
+ ],
+ "4a": [
+  "欸，他都已經在想怎麼回來了。下回說「可以休息」時，記得把回來的路也告訴他。",
+  "你少數了幾個拍子，倒是看清楚了，誰還想留一會兒，誰已經夠了。"
+ ],
+ "4b": [
+  "他那句「上禮拜的事」，你聽見了吧？再晚五分鐘，等大家都來了，也許他就不好意思說了。",
+  "我喜歡這五分鐘。你不用忙著招呼，他也不用急著解釋怎麼來早了。",
+  "你聽，還是那個鈴聲。這回它一響，你剛好也練完了。"
+ ],
+ "5a": [
+  "那張空墊子看了半天，怎麼也猜不到，她週四晚上正站在另一張墊子上教課。",
+  "這句「改天」都半歲了。今天就先讓它過個生日吧。"
+ ],
+ "5b": [
+  "等到週五，另一堂可能就有人接了。要是兩邊能約在同一天給答覆，該多好。",
+  "教室星期二有空，五個人還沒點頭。這張課表得等他們一起寫。"
+ ],
+ "5c": [
+  "我還在替多來的那一位高興，差點忘了星期二得去接小孩的那一位。",
+  "你替學生多找到一個去處。自己的班還差人，心裡難免有點捨不得吧。"
+ ],
+ "6a": [
+  "先翻一頁就好。月底再談的時候，也問問自己，這幾個星期六過得怎麼樣。",
+  "課表只寫了一小時。車站到教室這一段，總算也有人替你寫進去了。",
+  "少了那筆錢，會心疼吧。這幾個星期六，你原本想拿來做什麼？"
+ ],
+ "6b": [
+  "你多問了這一句，才知道他最在意的，是下課以後還有沒有力氣上班。",
+  "我還以為那個「可」後面，非得接個「以」。欸，原來還可以接「能」。"
+ ],
+ "6c": [
+  "教室先讓別人訂走了，有點可惜。好在你們還能慢慢找一天，大家都來得了。",
+  "一堂租起來貴一點，倒是能先試一次。接下來，得聽聽那兩位怎麼想了。"
+ ],
+ "cue": [
+  "他挪那一下腳，剛好就用了兩秒。你要是再早一點開口，我們大概都沒看見。",
+  "還好你走近了。剛剛那句話，重講一次就夠了。"
+ ],
+ "phone": [
+  "欸，才五分鐘，群組裡的同學已經互相教起來了。",
+  "櫃檯等到了教室號碼。剩下那一長串，等你練完再慢慢看吧。"
+ ],
+ "road": [
+  "列車還是那班列車。有人先去開個門，你下了車，總算可以用走的。",
+  "這禮拜的車還是得搭。下個月，你倒是能在兩堂課中間，坐下來喝杯水了。"
+ ],
+ "rest": [
+  "平常大休息，你總是最後一個才閉眼睛。今天我來看時間。",
+  "明早要做的事，本子替你記著了。今晚不用躺在床上，一遍一遍地背。"
+ ],
+ "short": [
+  "你還記得留時間躺一下。我以前只剩十分鐘，最常省掉的就是這一段。",
+  "我那本書也夾了一張船票。每回打開，都知道上次走到了哪裡。"
+ ],
+ "side": [
+  "這一趟少賺了一堂課的錢。等你聽完工時和待遇，再決定想留下哪幾堂課。",
+  "這堂課的錢，你現在用得上。面談那頭還在等消息，咱們先把想問的事記下來。"
+ ],
+ "reply": [
+  "你看，剛才群組裡少一個老師。過了兩分鐘，有人去教，也有人終於能去練了。",
+  "你替練習找到了星期四。欸，別忘了，那頓飯也還在等你約。"
+ ],
+ "quiet": [
+  "兩個人，隔著一扇門，一起喝水。今天的第一個動作，倒是挺整齊的。",
+  "你把門開了，也沒急著說話。原來有人一起坐，教室還是可以這麼安靜。"
+ ],
+ "ask": [
+  "朋友可以放心去環島了。下次想問這一班的事，你知道電話要打給誰了。",
+  "以前我一聽見手機響，就以為是課表來了。知道哪天才有消息，總算能把手機放遠一點。"
+ ],
+ "sleep": [
+  "鬧鐘才響一聲，今天的第一個練習就做完了。從床上站起來。",
+  "那隻手剛剛往旁邊摸了一下，沒摸到手機。好，翻個身，再睡一會兒。"
+ ]
+};
+
 
 const artAlt={b0:'手機亮了，茶還沒接過來',b1:'學生從門邊探頭，老師正在鋪墊子',b2:'窗外月亮升起，老師正打瞌睡',b3:'老師蹙著眉，還沒想好下一句',b4:'老師看著桌上攤開的本子',b5:'夜色裡，手機亮了',a0:'先喝一口茶',a1:'一個人坐在墊子上',a2:'關掉書桌的燈',a3:'轉向身邊的人，好好聽他說',a4:'提筆記下來',a5:'把便條排開，看看有什麼選擇',x0:'兩個人坐在一起說話',x1:'兩個人並肩坐著',x2:'在教室後面跟著練習',x3:'枕頭旁邊的鬧鐘'};
 const btn=(cmd,label,style='reply',ic='next')=>nbtn(cmd,label,ic,style);
@@ -1510,29 +1650,40 @@ function trial(){
  `<p class="actionScene">${E(c.scene)}</p>`+((state.edge==null||!current(state.edge).story)?bookLink(b):'')+voice(c.ask),
  c.options.map((o,i)=>btn('answer:'+i,o.say)).join('')+small('undo','換個做法','prev'),'trial');
 }
-function paper(short=false){
- return `<div class="note4 ${short?'pocket':''}"><blockquote>${E(game.quote)}</blockquote><a href="${E(sources.pan.val[4])}" rel="noreferrer noopener" target="_blank">潘信宏〈瑜伽教學的惡性循環〉${svg('external')}</a></div>`;
+
+function paper(){
+ return `<div class="note4"><blockquote>${E(game.quote).replace(/注定|離不開|惡性循環|威脅！/g,word=>'<span>'+word+'</span>')}</blockquote><a href="${E(sources.pan.val[4])}" rel="noreferrer noopener" target="_blank">潘信宏〈瑜伽教學的惡性循環〉${svg('external')}</a></div>`;
 }
 function outcome(){
- const c=cuts[state.cut],o=c.options[state.answer],k=state.snipped.at(-1);
- const turning=state.edge==null?'這一回，你試了一個新做法。':'從「'+current(state.edge).label+'」到「'+current(state.edge+1).label+'」，這一箭，剪開了。';
- return spread(4,'這一回，船轉了個彎',c.title,art(o.art,o.prop,'剪開以後')+`<p class="souvenir">${E(o.ticket)}</p>`,
- you(o.say)+`<p class="actionScene">${E(o.show)}</p>`+voice(turning+'再送你一句話。')+paper(true),
- btn('deeper','如果下個月沒人排課呢？','reply soft','next')+btn('take','帶這句靠岸','reply honey','next')+`<div class="altrow">${(state.edge==null?small('overview','看看整圈','wheel'):small('againCut','再剪一處','shears'))}${small('circle','換件心事','wheel')}</div>`,'finished');
+ const c=cuts[state.cut],o=c.options[state.answer];
+ const after=replies[state.cut][state.answer];
+ const dock=state.snipped.length>1?'挑一句靠岸':'帶這句靠岸';
+ const last=`<button data-cmd="deeper" class="reply soft afterTalk"><span><small>潘信宏老師的一句話</small>再聊聊下個月的課表</span>${svg('book')}</button>`;
+ return spread(4,'這一回，船轉了個彎',c.title,art(o.art,o.prop,'這一次')+`<p class="souvenir">${E(o.ticket)}</p>`,
+ you(o.say)+`<p class="actionScene">${E(o.show)}</p>`+voice(after),
+ last+btn('take',dock,'reply honey','next')+`<div class="altrow">${state.edge==null?small('overview','看看整圈','wheel'):small('againCut','再剪一處','shears')}${small('circle','換件心事','wheel')}</div>`,'finished');
 }
 
 
 const freeBtn=()=>state.snipped.length?btn("take","挑一句靠岸","reply honey"):btn("rest","先陪我坐一下。","reply soft","moon");
-const branch=(title,artKey,prop,words,actions,phase='河上的岔路')=>spread(3,phase,title,art(artKey,prop),words,actions,'shore');
+const branch=(title,artKey,prop,words,actions,phase='河上的岔路')=>spread(3,phase,title,art(artKey,prop),words,actions,'riverBranch');
 function elsewhere(){
- return branch('好，換你帶路。','a0','tea',voice('那我把剛才那張課表收起來。接下來，你想去哪裡？'),
+ return branch('好，換你帶路。','a0','tea',voice('剛才那一圈，咱們先放一邊。這一段，想怎麼過？'),
  btn('circle','我想換一格聊聊。')+btn('help','我想聽你給個建議。')+btn('library','先聽一位老師的故事。')+btn('rest','今天就陪我坐一下。','reply soft','moon'));
 }
 function deeper(){
- return spread(4,'船上留下的一張紙','最後兩個字',paper(),
- voice('我也有過很需要別人給課的時候。紙上最後兩個字是「威脅」。喜歡現在的教室，可以繼續教。')+
- promptLine('如果明天少了一堂，你還能找誰談下一堂？'),
- btn('contact','我認識開班的人，可以找他談。')+btn('independent','想自己開班，還沒人知道。')+btn('club','我想加入一間大會館。')+freeBtn(),'deep');
+ const afterClass=historyLog.at(-1)?.id==='result'&&state.cut==='2a';
+ const scene=afterClass?[
+   '下午，你回完了學生的問題。手機又亮了。\n「老師，下個月還是你教嗎？」',
+   '五分鐘到了。他走到門口，又回過頭來。\n「老師，下個月還是你教嗎？」',
+   '兩個人坐了一會兒。他捲起墊子，忽然問了句。\n「老師，下個月還是你教嗎？」'
+ ][state.answer]:'以前每到月底，我都在等一張課表。看見自己的名字，心就安了。安到……下個月底。';
+ const thought=afterClass?'以前學生這樣問，我都說「等課表出來就知道了。」有一天我才發現，欸，明明他問的是我，我卻得等別人替我回答。':'頭一次讀，我只看到「注定」。後來才留意到最後兩個字，「威脅」。我還是留在那間教室，只是開始多想了一件事。';
+ const end=state.snipped.length===1?btn('take','帶著剛才的做法靠岸','reply honey'):freeBtn();
+ return spread(4,'靠岸前，渡船人遞來一張紙','下個月的課表',
+ `<p class="leadIn">${E(scene)}</p>`+paper(),
+ voice(thought)+promptLine('萬一這班停了，你還能找誰談下一堂課？'),
+ btn('contact','我認識開班的人，可以找他談。')+btn('independent','我想試著自己揪一班。')+btn('club','我想加入一間大會館。')+end,'deep');
 }
 function detour(){
  switch(state.id){
@@ -1545,9 +1696,9 @@ function detour(){
  case 'terms':return branch('兩堂之間','b0','train',
  voice('鐘點沒變，兩堂卻排在不同分館，這樣你還想接嗎？')+promptLine('離開這裡，別的地方也願意給這個鐘點嗎？'),
  btn('direct:1a','我想先談同一間教室連著排。')+btn('direct:road','我要把轉車時間算進去。')+btn('ten','我比較在意能在這裡教多久。')+freeBtn());
- case 'exclusive':return spread(4,'打不過就加入？','還有得選嗎？',paper(),
- voice('這張紙我一直留著。先問清楚，哪些課受限制、要多久。哪天離開了，你還有哪些選擇？'),
- btn('ten','我想想十年以後。')+btn('contact','我還有別的開班窗口。')+btn('direct:side','我也想試試教課以外的工作。')+freeBtn(),'deep');
+ case 'exclusive':return branch('還有得選嗎？','a4','calendar',
+ voice('假如他們希望你只在館裡教，先問清楚，原來帶的班怎麼辦？哪天想回去教，得等多久？'),
+ btn('deeper','要是整張課表都交給會館呢？')+btn('contact','我還有別的開班窗口。')+btn('direct:side','我也想試試教課以外的工作。')+freeBtn(),'打不過就加入？');
  case 'contact':return branch('朋友介紹的，算嗎？','a3','people',
  voice('小鋼炮教的社區班、企業班，也有人牽線。假如牽線的人明天去環島，下期的時間你能跟誰談？')+
  small('article','讀小鋼炮的故事','book'),btn('direct:ask','先和開班的人搭上線。')+btn('direct:5c','我可以跟大家確認時段。')+freeBtn());
@@ -1621,7 +1772,7 @@ function render(){
  stage.focus({preventScroll:true});
 }
 function logEntry(spoken=''){
- let title=stage.querySelector('h1')?.textContent||'靠岸',words=Array.from(stage.querySelectorAll('.talk p,.actionScene,.hint4,.note4 blockquote,.souvenir')).map(n=>n.textContent);
+ let title=stage.querySelector('h1')?.textContent||'靠岸',words=Array.from(stage.querySelectorAll('.talk p,.actionScene,.hint4,.leadIn,.note4 blockquote,.souvenir')).map(n=>n.textContent);
  if(state.id==='ring')words=state.path.map(id=>stops[id].label).concat(current(0).label).join(' → ').split('\n');
  const tale=stage.querySelector('.readTale')?.dataset.cmd.split(':')[1];
  return {group:subjects[state.r]?.[0]||'這一趟船',title,words,spoken,tale};
@@ -1720,7 +1871,7 @@ function transition(b){
  case 'recap':return recap();
  case 'sources':return references();
  case 'info':return show('老師，這一程我送你。',`<p>以前我也教瑜珈，現在，我在這裡等你們下課。</p><p>點一格，點中央的小漫畫，跟我說說你的事。看到圈圈時，點金色箭頭，就能換個走法。想歇歇，隨時都能靠岸。</p><p>每個圈圈只是一種可能。回話只留在這次開啟的頁面，重新整理就回到起點。</p>${btn('sources','故事與出處','linkrow','book')}<p class="about">IronyogAI 瑜珈故事館　·　渡船人 04</p>`);
- case 'rest':case 'deeper':case 'exclusive':case 'contact':case 'club':case 'independent':case 'ten':case 'terms':case 'boatman':case 'name':case 'help':return go(cmd,{edge:null},b.closest('.responses')?speech:'');
+ case 'rest':case 'deeper':case 'exclusive':case 'contact':case 'club':case 'independent':case 'ten':case 'terms':case 'boatman':case 'name':case 'help':return go(cmd,{edge:null},b.closest('.responses')&&!b.classList.contains('afterTalk')?speech:'');
  }
 }
 let previousTap=-1000;
