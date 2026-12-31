@@ -9,7 +9,7 @@ const lines=f=>read(f).trim().split('\n').map(s=>s.split('|'))
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const root='https://ironpao-jpg.github.io/', canonical=f=>root+f.replace(/index\.html$/,'')
 const pad=n=>String(n).padStart(2,'0'), clean=s=>s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()
-const {banner,about,farewell,brand}=require('./_ferry.cjs')
+const {banner,pierStyle,pier,about,farewell,brand}=require('./_ferry.cjs')
 const meta=lines('_stories.txt'),edges=lines('_links.txt'),story={},list=[],pages=new Map(),cards=[]
 for(const [letter,dir,name,short,cover,category,blurb,last,invite] of books){
   assert(/^[A-Z]$/.test(letter)&&/^[a-z0-9-]+$/.test(dir))
@@ -75,7 +75,7 @@ function page(file,title,description,body,opt={}){
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 <meta name="theme-color" content="#091e33"><link rel="icon" type="image/webp" href="${p}boatman.webp">
 <link rel="stylesheet" href="${p}site.css?v=boat1"><link rel="stylesheet" href="${p}reading.css?v=${file==="index.html"?"dock-9231a9d74ecd":readerVersion}">
-<script defer src="${p}reading.js?v=${readerVersion}"></script>${file==="index.html"?shelfHead(list):""}</head>`
+<script defer src="${p}reading.js?v=${readerVersion}"></script>${file==="index.html"?pierStyle+"\n"+shelfHead(list):""}</head>`
   assert(!pages.has(file)); pages.set(file,{hidden:opt.hidden,description,html:head+`\n<body id="top" data-root="${p}">${nav(p,file,opt.nav)}\n${body}\n${file==='index.html'?farewell:footer(p)}<div id="note" role="status"></div></body></html>\n`})
 }
 const smallImg=f=>f.replace(/\.(webp|jpg)$/,'-sm.webp')
@@ -103,6 +103,7 @@ ${banner}
 <section id="books" aria-label="故事書櫃">${selector('故事書櫃',list.length+' 部作品　·　'+meta.length+' 篇')}
 <div class="book-grid">${list.map(bookcard).join('\n')}
 </div><aside class="pick" style="margin:42px auto 0;padding:8px 24px"><small>小鋼炮選讀</small><h2>老師說休息，誰還在出力？</h2><p>從下犬式的手掌，到三角式裡的磚，再看看躺下以後還在偷看的眼睛。</p><a href="explore.html#path8">讀這四篇　→</a></aside></section>
+${pier}
 ${about}</div></main>`
 page('index.html','瑜珈故事館','人生是一次渡河，我們竟在這麼小的一艘船上相遇。和林品翰（小鋼炮）一起讀瑜珈故事，從三角式、呼吸和師生對話，讀到《博伽梵歌》。',home,{sub:'一個瑜珈行者的 AI',type:'CollectionPage',art:'crossing.webp'})
 const explore=`<main class="wide"><div class="lead"><small>主題閱讀</small><h1>今天，想從哪個問題開始？</h1><p>每條路線選了幾篇不同系列的故事。從感興趣的那一篇讀起就好。</p><a class="go quick-find" href="#index">已有想讀的題目？搜尋全部故事 ↓</a></div>
