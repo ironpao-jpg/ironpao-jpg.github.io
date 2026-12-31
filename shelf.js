@@ -4,7 +4,7 @@
 const root = document.getElementById('books');
 if (!root || !window.HTMLDialogElement || !('showModal' in HTMLDialogElement.prototype) || root.dataset.enhanced) return;
 const source=document.getElementById('iy-books');
-if (!source) return;
+if (!source || !window.IYSearch) return;
 const catalog=JSON.parse(source.textContent);
 const grid = root.querySelector('.book-grid'), label = root.querySelector('.shelf-label');
 const pick = root.querySelector('.pick');
@@ -35,7 +35,6 @@ function control(name,key,fn){
  if(key)b.append(icon(key));b.addEventListener('click',fn);return b
 }
 const categories=['全部','師生必讀','剛入門','墊上練習','當老師','讀哲學'];
-const normalize=t=>t.normalize('NFKC').toLowerCase().replace(/瑜伽/g,'瑜珈').replace(/[\p{P}\p{Z}\s]/gu,'');
 const dataKey='iyShelfV2';
 let saved={};
 try{saved=history.state?.[dataKey]||{}}catch{}
@@ -49,8 +48,10 @@ const form=make('form','sh-find');form.setAttribute('role','search');form.hidden
 const query=make('input');query.type='search';query.placeholder='找書名、篇名或關鍵字';query.setAttribute('aria-label',query.placeholder);query.autocomplete='off';query.enterKeyHint='search';
 form.id='shelf-find';find.setAttribute('aria-controls',form.id);find.setAttribute('aria-expanded','false');
 form.append(icon('search'),query,closeFind);
-form.onsubmit=e=>{e.preventDefault();query.blur()};
-query.oninput=()=>{page=0;render()};query.onkeydown=e=>{if(e.key==='Escape'&&!e.isComposing){e.preventDefault();openSearch(false)}};
+let composing=false;
+form.onsubmit=e=>{e.preventDefault();if(!composing)query.blur()};
+query.oncompositionstart=()=>{composing=true};query.oncompositionend=()=>{composing=false;page=0;render()};
+query.oninput=e=>{if(!composing&&!e.isComposing){page=0;render()}};query.onkeydown=e=>{if(e.key==='Escape'&&!e.isComposing){e.preventDefault();openSearch(false)}};
 function openSearch(on){
  form.hidden=!on;find.hidden=on;find.setAttribute('aria-expanded',String(on));
  if(on){query.focus({preventScroll:true})}
@@ -81,13 +82,12 @@ root.append(panel);
 
 const bookCount=b=>b.chapters.length===1?'單篇':b.id==='time'?'13 回＋番外':b.chapters.length+' 回';
 const episodeName=(b,i)=>b.chapters.length===1?'單篇':b.id==='time'&&i===13?'番外':String(i+1).padStart(2,'0');
-const matches=(str,terms)=>terms.every(t=>str.includes(t));
 function storyRow(b,i,search){
  const [title,href,topic]=b.chapters[i],line=link(href,'sh-episode');
  const num=episodeName(b,i);
  line.append(make('span','sh-num',num));
  const text=make('span','sh-text');
- if(search)text.append(make('span','sh-context',b.short+'　·　'+topic));
+ if(search)text.append(make('span','sh-context',b.short+'　·　'+topic+'　／　'+search));
  text.append(make('span','sh-name',title));line.append(text,icon('next'));return line
 }
 function artCopy(node){
@@ -120,8 +120,6 @@ function showBook(b,node){
 }
 for(const [i,node] of nodes.entries()){
  const b=books[i];
- b.terms=normalize([b.title,b.short,b.topic,node.querySelector('strong').textContent,node.querySelector('img').alt,b.alias,b.categories.join(' ')].join(' '));
- b.index=b.chapters.map(([title,href,topic,summary])=>b.terms+'|'+normalize(title+' '+topic+' '+summary));
  const name=node.querySelector('strong');
  name.textContent=b.short;
  if(b.id==='wednesday')name.replaceChildren(make('span','sh-break','瑜珈老師'),make('span','sh-break','走出新手村'));
@@ -139,18 +137,12 @@ const cover=make('div','art sh-night');cover.setAttribute('aria-hidden','true');
 const badge=make('span','sh-ribbon','✦');cover.append(badge);
 const capText=make('div','caption');capText.append(make('strong','','小鋼炮選讀'),make('span','','精選 4 篇'));
 feature.append(cover,capText);grid.append(feature);
-function remember(){
- try{history.replaceState({...history.state,[dataKey]:{group,mode:list?'list':'grid',page,query:query.value}},'')}catch{}
+function remember(focus=''){
+ try{history.replaceState({...history.state,[dataKey]:{group,mode:list?'list':'grid',page,query:query.value,focus}},'')}catch{}
 }
 function render(){
- const terms=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
- const searching=terms.length>0;
- let results=[];
  const visible=books.filter(b=>group==='全部'||b.categories.includes(group));
- if(searching)for(const b of visible)b.chapters.forEach(([title],i)=>{
-   if(matches(b.index[i],terms))results.push({b,i,weight:matches(normalize(title),terms)?0:matches(b.terms,terms)?1:2})
- });
- results.sort((a,b)=>a.weight-b.weight);
+ const {results,active:searching,route}=window.IYSearch.search(query.value,group);
  const n=searching?results.length:visible.length;
  cap=searching?6:8;
  const end=Math.max(1,Math.ceil(n/cap));page=Math.max(0,Math.min(page,end-1));
@@ -164,7 +156,8 @@ function render(){
  pick.hidden=searching||group!=='全部'||list;
  grid.hidden=searching||!n;
  hits.hidden=!searching||!n;
- hits.replaceChildren(...results.slice(page*cap,(page+1)*cap).map(({b,i})=>storyRow(b,i,true)));
+ hits.replaceChildren(...results.slice(page*cap,(page+1)*cap).map(({b,i,why})=>storyRow(b,i,why)));
+ if(route)hits.prepend(link(route.href,'iy-route','主題路線　'+route.name+' →'));
  amount.textContent=searching?n+' 篇':n+' 部'+(known?' · '+visible.reduce((s,b)=>s+b.chapters.length,0)+' 篇':'');
  none.hidden=!!n;pager.hidden=end===1;
  count.textContent=(page+1)+' / '+end;prev.disabled=page===0;next.disabled=page===end-1;
@@ -178,6 +171,22 @@ function turn(dir){
  const first=(hits.hidden?grid:hits).querySelector('a:not([hidden])');first?.focus({preventScroll:true})
 }
 if(typeof saved.query==='string'&&saved.query){form.hidden=false;find.hidden=true;find.setAttribute('aria-expanded','true');query.value=saved.query}
+// Retain the last book or search hit in this history entry only.
+root.addEventListener('click',event=>{
+ const link=event.target.closest('a[href]');
+ if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const origin=panel.contains(link)?openBook:link;
+ if(origin)remember(origin.getAttribute('href'));
+},true);
+window.addEventListener('pageshow',e=>{
+ if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+ const href=history.state?.[dataKey]?.focus||saved.focus;
+ if(!href)return;
+ const target=[...grid.querySelectorAll('a'),...hits.querySelectorAll('a')].find(a=>!a.hidden&&a.getAttribute('href')===href);
+ if(panel.open)panel.close();
+ if(target)requestAnimationFrame(()=>target.focus({preventScroll:true}));
+});
+
 root.dataset.enhanced='true';
 render();
 })();

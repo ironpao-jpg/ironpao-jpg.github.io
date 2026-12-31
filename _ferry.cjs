@@ -4,8 +4,8 @@ const { registration } = require('./_classes.cjs')
 
 const banner = `<section class="crossing">
   <picture>
-    <source media="(max-width: 650px)" srcset="crossing-phone.webp" width="941" height="1672">
-    <img src="crossing.webp" srcset="crossing-md.webp 1240w, crossing.webp 1860w" sizes="100vw" fetchpriority="high" width="1860" height="845" alt="月光照著湖面，船夫在船頭撐篙，一盞燈亮在你身旁。">
+    <source media="(max-width: 650px)" srcset="crossing-phone.webp?v=iy-1231c" width="941" height="1672">
+    <img src="crossing.webp?v=iy-1231c" srcset="crossing-md.webp?v=iy-1231c 1240w, crossing.webp?v=iy-1231c 1860w" sizes="100vw" fetchpriority="high" width="1860" height="845" alt="月光照著湖面，船夫在船頭撐篙，一盞燈亮在你身旁。">
   </picture>
   <div class="poem">
     <small>一個瑜珈行者的 AI</small>
@@ -67,7 +67,7 @@ const pierStyle = `<style id="iy-time-play">
 const pier = `<section id="time-game" aria-label="船夫的互動故事">
   <a class="play-story" href="time/play/">
     <div class="play-art" aria-hidden="true">
-      <img class="play-water" src="crossing-md.webp" width="1240" height="563" loading="lazy" alt="">
+      <img class="play-water" src="crossing-md.webp?v=iy-1231c" width="1240" height="563" loading="lazy" alt="">
       <img class="play-owner" src="time/play/oar8-08.webp" width="607" height="607" loading="lazy" alt="">
     </div>
     <div class="play-copy">

@@ -7,11 +7,13 @@ let errors=[],refs=0
 for(const f of all){
  const data=get(f)
  const once=m=>a.equal((data.match(m)||[]).length,1,f+' '+m)
- once(/<title>/g);once(/name="description"/g);once(/rel="canonical"/g);once(/<h1>/g)
+ once(/<title>/g);once(/name="description"/g);once(/rel="canonical"/g);const game=f==='time/play/index.html'
+ if(game)once(/<main id="stage">/g);else once(/<h1>/g)
  once(/property="og:image"/g);once(/<meta property="og:title"/g)
- JSON.parse(data.match(/application\/ld\+json">(.+?)<\/script>/)[1])
+ if(!game)JSON.parse(data.match(/application\/ld\+json">(.+?)<\/script>/)[1])
  const img=data.match(/property="og:image" content="([^"]+)"/)[1];a(img.startsWith(root)&&fs.existsSync(new URL(img).pathname.slice(1)),img)
- for(const [,s] of (f==='about.html'?require('./_teacher.cjs').refs(data):data).matchAll(/(?:href|src)="([^"]+)"/g)){
+ const markup=game?data.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,''):data
+ for(const [,s] of (f==='about.html'?require('./_teacher.cjs').refs(data):markup).matchAll(/(?:href|src)="([^"]+)"/g)){
    const url=new URL(s,root+f); if(!url.href.startsWith(root))continue
    const tgt=url.pathname.slice(1).replace(/(^|\/)$/,'$1index.html')
    a(fs.existsSync(tgt),f+' '+s)
@@ -32,7 +34,7 @@ console.log(all.length,'pages',refs,'reciprocal links')
 const farewell=['船靠岸了。','每一次的相遇，都是久別重逢。','下一次，瑜珈墊上見。']
 for(const f of ['about.html','classes.html']){
  const html=get(f)
- for (const text of ['Funspace','舒緩瑜珈','7:40','每週二晚上','排滿']) a(html.includes(text),f+' '+text)
+ for (const text of (f==='about.html'?['Funspace','舒緩瑜珈','19:40','每週二','天下遠見文化','基礎瑜珈']:['Funspace','舒緩瑜珈','7:40','每週二晚上','排滿'])) a(html.includes(text),f+' '+text)
  a(!/樂齡正位|內湖瑜珈小班|課程與合作/.test(html),f)
 }
 ;(async()=>{
@@ -47,7 +49,7 @@ for(const f of ['about.html','classes.html']){
  await r.fulfill({path:path.resolve(f)})})
  const visit=async f=>{await p.goto(root+f);await p.waitForLoadState('domcontentloaded')}
  const shot=async f=>{if(process.env.QA_OUT)await p.screenshot({path:path.join(process.env.QA_OUT,'qa'+f+'.png')})}
- const check=async f=>{let v=await p.evaluate(()=>[document.body.scrollWidth,innerWidth,document.querySelector('header').offsetHeight]); if(v[0]>v[1]+1||v[2]>77)errors.push([f,v])}
+ const check=async f=>{let v=await p.evaluate(()=>[document.body.scrollWidth,innerWidth,document.querySelector('header')?.offsetHeight||0]); if(v[0]>v[1]+1||v[2]>77)errors.push([f,v])}
  for(let width of [390,1280,320,721,1024,375,650,651,1536]){
  await p.setViewportSize({width,height:880})
  for(const f of ['index.html','about.html','explore.html','classes.html','library.html','gita/index.html','triangle/01.html','simple/all.html#ep03','church/index.html']){
@@ -58,7 +60,7 @@ for(const f of ['about.html','classes.html']){
    a.equal(await p.locator('h1').innerText(),'瑜珈故事館')
    a.equal(await p.locator('.poem p').innerText(),'人生是一次渡河，\n我們竟在這麼小的一艘船上相遇。')
    a.equal(await p.locator('.brand').textContent(),'IronyogAI')
-   a(await p.locator('.crossing img').evaluate(i=>i.naturalWidth>0&&i.currentSrc.endsWith('phone.webp')===(innerWidth<=650)))
+   a(await p.locator('.crossing img').evaluate(i=>i.naturalWidth>0&&new URL(i.currentSrc).pathname.endsWith('phone.webp')===(innerWidth<=650)))
    a(await p.locator('footer p').evaluateAll(ps=>ps.every(el=>{
      const rect=el.getBoundingClientRect()
      return rect.left>=0&&rect.right<=innerWidth+1&&rect.height<=parseFloat(getComputedStyle(el).lineHeight)+1
@@ -104,6 +106,22 @@ for(const f of ['about.html','classes.html']){
  await visit('gita/all.html#ep09');await p.waitForFunction(()=>localStorage.getItem('iy:gita')==='09');await click('.to-post');a(await loc('#post09').isVisible());await click('button[data-mode="text"]');await p.waitForFunction(()=>localStorage.getItem('iy:gita')==='09')
  await visit('gita/index.html');a((await loc('[data-resume]').textContent()).includes('09'))
  for(const f of all){await visit(f);await check(f)}
+ await visit('time/play/')
+ a((await loc('#stage h1').innerText()).includes('這一程我送你'))
+ a.equal(await loc('#left a').getAttribute('href'),'../../index.html')
+ await click('#left a')
+ await p.waitForURL(/index\.html$/)
+ a.deepEqual(await p.locator('#books [data-volume]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.volume).slice(0,3)),['wednesday','first-class','time'])
+ await p.getByRole('button',{name:'剛入門',exact:true}).click()
+ a.deepEqual(await p.locator('#books [data-volume]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.volume).slice(0,3)),['wednesday','first-class','time'])
+ for(const f of ['index.html','explore.html']){
+   await visit(f)
+   const hits=q=>p.evaluate(q=>window.IYSearch.search(q).results.map(m=>m.file),q)
+   a.equal((await hits('初學者')).length,13)
+   a.deepEqual(await hits('晚到'),['first-class/02.html'])
+   a.deepEqual(await hits('手放到地上，三角式就做對了嗎？'),['triangle/03.html','triangle/06.html','triangle/07.html','gita/08.html'])
+ }
+
  console.log('errors',errors);a(!errors.length)
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

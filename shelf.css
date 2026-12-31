@@ -175,3 +175,20 @@ html.sh-lock{overflow:hidden}
  #books[data-mode=list] .caption strong{font-size:15px}
  #books .sh-actions a{font-size:14px}
 }
+
+#books .sh-btn{min-height:44px}
+#books .sh-tools .sh-btn,#books .sh-topline .sh-btn,#books .sh-pages .sh-btn{min-width:44px}
+#books .sh-tools .sh-btn:last-child{padding-right:4px}
+#books .sh-tabs .sh-btn{min-width:44px}
+#books .sh-context{white-space:normal;line-height:1.45}
+#books .iy-route{font-size:1rem;color:var(--sh-gold)}
+.iy-large #books .shelf-label,.iy-large #books .sh-tabs,.iy-large #books .sh-actions{flex-wrap:wrap}
+.iy-large #books .sh-tabs{justify-content:flex-start;gap:0 12px}
+.iy-large #books .sh-tabs .sh-btn{min-height:50px}
+.iy-large #books .sh-find input{min-width:0}
+@media(max-width:480px){
+ .iy-large #books .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .iy-large #books .caption strong{white-space:normal;overflow-wrap:anywhere}
+ .iy-large #books .sh-hero{grid-template-columns:1fr}
+ .iy-large #books .sh-hero>.art{display:none}
+}

@@ -25,7 +25,7 @@ exports.routes=[
 const topics = {
   wednesday:['師生必讀','剛入門','當老師'],
   'first-class':['師生必讀','剛入門'],
-  time:['師生必讀','當老師'],
+  time:['師生必讀','剛入門','當老師'],
   mat:['剛入門','墊上練習'], triangle:['墊上練習'], simple:['剛入門','墊上練習'],
   gita:['讀哲學'], church:['當老師','讀哲學']
 }
@@ -34,14 +34,21 @@ const aliases = {
   time:'接課 教課 跑課 瑜珈老師', mat:'墊子 課堂', triangle:'江湖 流派',
   simple:'體式 練習', gita:'經典 阿周那 奎師那', church:'規矩 師生'
 }
-exports.shelfHead = function (list) {
+function searchHead(list){
   const data=list.map(b=>({
     id:b.dir,title:b.name,short:b.short,topic:b.category,
     categories:topics[b.dir]||[],alias:aliases[b.dir]||'',
     chapters:b.items.map(x=>[x.title,x.file,x.tag,x.desc])
   }))
-  const json=JSON.stringify(data).replace(/</g,'\\u003c')
-  return '<link rel="stylesheet" href="shelf.css?v=20261231b">\n'+
-    '<script type="application/json" id="iy-books">'+json+'</script>\n'+
-    '<script defer src="shelf.js?v=20261231b"></script>\n'
+  const files=new Map(list.flatMap(b=>b.items.map(x=>[x.id,x.file])))
+  const trails=exports.routes.map(([title,,keys])=>[title,keys.split(' ').map(k=>{
+    if(!files.has(k))throw Error('Unknown story '+k)
+    return files.get(k)
+  })])
+  const json=(id,value)=>'<script type="application/json" id="'+id+'">'+JSON.stringify(value).replace(/</g,'\\u003c')+'</script>\n'
+  return json('iy-books',data)+json('iy-trails',trails)+'<script defer src="story-search.js?v=iy-1231c"></script>\n'
 }
+exports.searchHead=searchHead
+exports.shelfHead=list=>'<link rel="stylesheet" href="shelf.css?v=iy-1231c">\n'+searchHead(list)+
+  '<script defer src="shelf.js?v=iy-1231c"></script>\n'
+

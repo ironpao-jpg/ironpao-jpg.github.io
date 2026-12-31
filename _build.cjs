@@ -2,7 +2,7 @@
 // Run from the repository root. Only local files are produced.
 'use strict'
 const fs=require('fs'),assert=require('node:assert/strict'),sharp=require('sharp')
-const {books,routes,shelfHead}=require('./_shelf.cjs')
+const {books,routes,shelfHead,searchHead}=require('./_shelf.cjs')
 const read=f=>fs.readFileSync(f,'utf8').replace(/\r/g,'')
 const write=(f,s)=>fs.writeFileSync(f,s)
 const lines=f=>read(f).trim().split('\n').map(s=>s.split('|'))
@@ -60,7 +60,7 @@ function nav(p,file,reader){
   return `<header><nav class="${reader?'reader-nav':'main-nav'}" aria-label="主導覽"><a class="brand" aria-label="IronyogAI 首頁" href="${home||'#top'}">${brand(p)}</a>${reader||menu}</nav><i id="progress"></i></header>`
 }
 function page(file,title,description,body,opt={}){
-  const readerVersion=['index.html','classes.html','about.html'].includes(file)?'boat2':'boat1'
+  const readerVersion='iy-1231c'
   const p=file.includes('/')?'../':'', url=canonical(file), full=title+'｜IronyogAI'
   const image=root+(opt.image||social(file,opt.card||title,opt.sub||'瑜珈故事館',opt.art||'moonlake.svg'))
   const schema={'@context':'https://schema.org','@type':opt.type||'WebPage',headline:title,name:title,url,description,image,inLanguage:'zh-Hant-TW',author:{'@type':'Person',name:'林品翰',alternateName:'小鋼炮',url:root+'about.html'},isPartOf:{'@type':'WebSite',name:'IronyogAI 瑜珈故事館',url:root}}
@@ -75,8 +75,8 @@ ${file==="index.html"?teacher.redirect+"\n":""}<title>${esc(full)}</title><meta 
 <meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 <meta name="theme-color" content="#091e33"><link rel="icon" type="image/webp" href="${p}boatman.webp">
-<link rel="stylesheet" href="${p}site.css?v=boat1"><link rel="stylesheet" href="${p}reading.css?v=${file==="index.html"?"dock-9231a9d74ecd":readerVersion}">
-<script defer src="${p}reading.js?v=${readerVersion}"></script>${file==="index.html"?pierStyle+"\n"+shelfHead(list):file==="about.html"?teacher.head:""}</head>`
+<link rel="stylesheet" href="${p}site.css?v=boat1"><link rel="stylesheet" href="${p}reading.css?v=${readerVersion}">
+<script defer src="${p}reading.js?v=${readerVersion}"></script>${file==="index.html"?pierStyle+"\n"+shelfHead(list):file==="explore.html"?searchHead(list):file==="about.html"?teacher.head:""}</head>`
   assert(!pages.has(file)); pages.set(file,{hidden:opt.hidden,description,html:head+`\n<body id="top" data-root="${p}">${nav(p,file,opt.nav)}\n${body}\n${file==='index.html'?farewell:footer(p)}<div id="note" role="status"></div></body></html>\n`})
 }
 const smallImg=f=>f.replace(/\.(webp|jpg)$/,'-sm.webp')
@@ -169,6 +169,32 @@ for(const [file,{html}] of pages)for(const [,url] of (file==='about.html'?teache
   assert(pages.has(u)||fs.existsSync(u),'Missing '+file+' '+url)
 }
 
+// Validate protected data before starting the browser or writing any output.
+// Old story templates may drop original episode IDs, metadata or author edits.
+const risks=[]
+for(const [file,{html}] of pages){
+  if(!fs.existsSync(file))continue
+  const old=read(file)
+  const keep=(name,pattern)=>{
+    const orig=old.match(pattern)||[]
+    if(orig.length&&JSON.stringify(orig)!==JSON.stringify(html.match(pattern)||[]))risks.push(file+' '+name)
+  }
+  keep('article identity',/data-article-id="[^"]+"|"identifier":\s*"[^"]+"/g)
+  keep('article and references',/<details open id="post[^"]*"[\s\S]*?<\/details>/g)
+  keep('comic sequence',/<a href="[^"]+" aria-label="放大[^"]*"/g)
+  keep('ferry access',/href="(?:time\/)?play\/"/g)
+  if(file==='about.html'&&html.trim()!==old.trim())risks.push(file+' approved teacher page')
+  if(old.includes('番外')&&!html.includes('番外'))risks.push(file+' 番外')
+  if(file==='index.html'||file==='explore.html'){
+    const catalog=s=>JSON.parse(s.match(/id="iy-books">(.+?)<\/script>/)?.[1]||'[]')
+    const next=new Map(catalog(html).flatMap(b=>b.chapters.map(c=>[c[1],c])))
+    for(const b of catalog(old))for(const c of b.chapters)
+      if(JSON.stringify(next.get(c[1]))!==JSON.stringify(c))risks.push(file+' '+c[1]+' catalog')
+  }
+}
+if(risks.length)throw Error('No files written. Review protected content in an isolated build first.\n'+risks.join('\n'))
+
+
 async function render(){
   const {chromium}=require('playwright')
   const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'})
@@ -177,6 +203,7 @@ async function render(){
     await screen.route('**/*',r=>r.abort())
     const uri=f=>'data:image/'+(f.endsWith('.svg')?'svg+xml':f.endsWith('.jpg')?'jpeg':'webp')+';base64,'+fs.readFileSync(f).toString('base64')
     for(const {out,title,art,sub} of cards){
+      if(out==='index-og.jpg'&&fs.existsSync(out))continue
       if(process.env.ONLY_NEW_CARDS && fs.existsSync(out))continue
       const lake=art==='crossing.webp'||art==='moonlake.svg'
       const bg=uri(lake?art:'moonlake.svg')

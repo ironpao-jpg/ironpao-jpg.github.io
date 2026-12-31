@@ -36,19 +36,57 @@
    memory.stats[name]=(memory.stats[name]||0)+1
    save()
  }
+ // Respect larger default text sizes even when the viewport is unchanged.
+ const hero=$('.poem');
+ const readerBar=$('nav.reader-nav');
+ if(hero||readerBar){
+   const sample=el('span','水','iy-scale');
+   document.body.append(sample);
+   const adjust=()=>document.documentElement.classList.toggle('iy-large',sample.getBoundingClientRect().height>21);
+   adjust();
+   if('ResizeObserver' in window)new ResizeObserver(adjust).observe(sample)
+ }
+ document.querySelectorAll('.panel[aria-label]').forEach((link,i)=>{
+   const img=$('img[alt]',link);
+   if(img?.alt&&!link.hasAttribute('aria-describedby')){
+     if(!img.id)img.id='iy-panel-alt-'+(i+1);
+     link.setAttribute('aria-describedby',img.id)
+   }
+ })
  const find=$('#find')
  if(find){
-   const rows=$$('.catalog details'),norm=s=>s.toLowerCase().replaceAll('瑜伽','瑜珈').replace(/\s/g,'')
+   const container=$('.catalog'),rows=$$('details',container),count=$('#count');
+   const lookup=new Map(rows.map(r=>[$('a.go',r).getAttribute('href'),r]));
+   const route=el('a','','iy-route');
+   count.after(route);route.hidden=true;
+   let composing=false;
    function filter(){
-     let n=0
-     for(const row of rows){
-       row.hidden=!norm(row.querySelector('summary').textContent+row.querySelector('p').textContent+(row.dataset.series==='wednesday'?' 星期三晚上七點 瑜珈新手村':'')).includes(norm(find.value))
-       if(!row.hidden)n++
+     if(!window.IYSearch){
+       const norm=s=>s.normalize('NFKC').toLowerCase().replaceAll('瑜伽','瑜珈').replace(/\s/g,'');
+       for(const row of rows)row.hidden=!norm($('summary',row).textContent+$('p',row).textContent).includes(norm(find.value))
+       count.textContent='顯示 '+rows.filter(r=>!r.hidden).length+' 篇';
+       return
      }
-     $('#count').textContent=n?'找到 '+n+' 篇，展開可看推薦理由。':'換個詞試試，例如「老師」或「呼吸」。'
+     const hit=window.IYSearch.search(find.value);
+     const visible=hit.active?hit.results.map(r=>lookup.get(r.file)).filter(Boolean):rows;
+     const set=new Set(visible);
+     for(const row of rows)row.hidden=!set.has(row);
+     for(const row of visible)container.append(row);
+     route.hidden=!hit.route;
+     if(hit.route){
+       route.textContent='主題路線　'+hit.route.name+' →';
+       route.href=hit.route.href
+     }
+     count.textContent=visible.length?'找到 '+visible.length+' 篇，展開可看推薦理由。':'書名、篇名與摘要裡沒找到，試試「老師」或「呼吸」。'
    }
-   find.addEventListener('input',filter); filter()
+   find.oncompositionstart=()=>{composing=true};
+   find.oncompositionend=()=>{composing=false;filter()};
+   find.addEventListener('input',e=>{if(!composing&&!e.isComposing)filter()});
+   window.addEventListener('pageshow',filter);
+   filter()
  }
+
+
  const read=$('.read'),episodes=$$('.episode'),valid=file=>/^[a-z0-9-]+\/(?:\d\d|index)\.html$/.test(file)
  const saved=()=>Object.values(memory.items).filter(m=>valid(m.file)).sort((a,b)=>b.time-a.time)
  const savedURL=m=>prefix+m.file+(m.pos&&!m.end?'#resume':'')

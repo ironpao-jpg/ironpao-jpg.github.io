@@ -254,3 +254,40 @@ footer.landing{width:100%;margin:0;padding:0;border:none;display:grid;position:r
 @media(min-width:481px) and (max-width:650px){
  .crossing picture{mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(#000 92%,transparent);mask-composite:intersect}
 }
+
+/* Story navigation, related reading and large type. */
+.iy-route,.ferry-invite{display:block;margin:1em auto;padding:.75em 1em;text-align:center;color:var(--gold);line-height:1.65;border-block:1px solid var(--line)}
+.iy-route[hidden]{display:none}
+.ferry-invite{max-width:34rem}
+.ferry-next{display:inline-flex;align-items:center;min-height:44px}
+.starts{flex-wrap:wrap}
+nav.reader-nav>a{min-width:44px;justify-content:center}
+.reading-tools button{min-height:44px}
+.reading-tools,.reading-tools [role=group]{flex-wrap:wrap}
+.iy-scale{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;font:16px/1 sans-serif}
+@media(max-width:480px){
+ nav.reader-nav{gap:clamp(2px,1.2vw,6px);justify-content:space-between}
+ nav.reader-nav>a{flex:none}
+ nav.reader-nav .brand{margin-right:auto}
+}
+@media(max-width:370px){
+ nav.reader-nav .wordmark{display:none}
+ .crossing .poem{margin-top:25.8vw}
+}
+.iy-large .crossing{display:flex;flex-direction:column;align-items:center}
+.iy-large .crossing .poem{order:-1;margin:0;padding:1.25rem .65rem .2rem;max-width:100%;overflow-wrap:anywhere}
+.iy-large .crossing .poem .play-pair{flex-wrap:wrap;justify-content:center}
+.iy-large .crossing .poem .play-pair a{white-space:normal}
+.iy-large .crossing picture{position:relative;display:block;aspect-ratio:1860/845;margin:0;mask-image:linear-gradient(transparent,#000 17% 88%,transparent)}
+.iy-large .crossing picture img{object-position:center bottom}
+.iy-large .reader-nav{gap:4px;flex-wrap:wrap;height:auto;justify-content:space-between}
+.iy-large .reader-nav .brand{margin:0}
+.iy-large .reader-nav .wordmark{display:none}
+.iy-large .reading-tools{position:static}
+@media(max-width:650px){
+ .iy-large .crossing picture{aspect-ratio:941/1050}
+ .iy-large header:has(.reader-nav){position:relative;height:auto}
+ .iy-large .reader-nav{padding-inline:5px}
+ .iy-large .reader-nav>a{flex:auto}
+ .iy-large nav.main-nav .wordmark{display:none}
+}
