@@ -42,7 +42,7 @@
    function filter(){
      let n=0
      for(const row of rows){
-       row.hidden=!norm(row.querySelector('summary').textContent+row.querySelector('p').textContent).includes(norm(find.value))
+       row.hidden=!norm(row.querySelector('summary').textContent+row.querySelector('p').textContent+(row.dataset.series==='wednesday'?' 星期三晚上七點 瑜珈新手村':'')).includes(norm(find.value))
        if(!row.hidden)n++
      }
      $('#count').textContent=n?'找到 '+n+' 篇，展開可看推薦理由。':'換個詞試試，例如「老師」或「呼吸」。'
@@ -53,7 +53,8 @@
  const saved=()=>Object.values(memory.items).filter(m=>valid(m.file)).sort((a,b)=>b.time-a.time)
  const savedURL=m=>prefix+m.file+(m.pos&&!m.end?'#resume':'')
  function go(m,cls){
-   const a=el('a',m.short+'　·　'+m.title,cls);a.href=savedURL(m);return a
+   const short=m.file?.startsWith('wednesday/')&&m.short==='瑜珈新手村'?'瑜珈老師走出新手村':m.short
+   const a=el('a',short+'　·　'+m.title,cls);a.href=savedURL(m);return a
  }
  function history(){
    const last=saved()[0],resume=$('#continue')

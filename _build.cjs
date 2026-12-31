@@ -2,7 +2,7 @@
 // Run from the repository root. Only local files are produced.
 'use strict'
 const fs=require('fs'),assert=require('node:assert/strict'),sharp=require('sharp')
-const {books,routes}=require('./_shelf.cjs')
+const {books,routes,shelfHead}=require('./_shelf.cjs')
 const read=f=>fs.readFileSync(f,'utf8').replace(/\r/g,'')
 const write=(f,s)=>fs.writeFileSync(f,s)
 const lines=f=>read(f).trim().split('\n').map(s=>s.split('|'))
@@ -75,7 +75,7 @@ function page(file,title,description,body,opt={}){
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 <meta name="theme-color" content="#091e33"><link rel="icon" type="image/webp" href="${p}boatman.webp">
 <link rel="stylesheet" href="${p}site.css?v=boat1"><link rel="stylesheet" href="${p}reading.css?v=${file==="index.html"?"dock-9231a9d74ecd":readerVersion}">
-<script defer src="${p}reading.js?v=${readerVersion}"></script></head>`
+<script defer src="${p}reading.js?v=${readerVersion}"></script>${file==="index.html"?shelfHead(list):""}</head>`
   assert(!pages.has(file)); pages.set(file,{hidden:opt.hidden,description,html:head+`\n<body id="top" data-root="${p}">${nav(p,file,opt.nav)}\n${body}\n${file==='index.html'?farewell:footer(p)}<div id="note" role="status"></div></body></html>\n`})
 }
 const smallImg=f=>f.replace(/\.(webp|jpg)$/,'-sm.webp')
