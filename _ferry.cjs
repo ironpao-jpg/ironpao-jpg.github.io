@@ -34,9 +34,9 @@ const pierStyle = `<style id="iy-time-play">
 #time-game small i{border-left:1px solid #ffdf9e88;height:.94em;transform:skew(-24deg)}
 #time-game svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #time-game small svg{width:32px;height:17px;stroke-width:1.35}
-#time-game h2,#time-game .invitation{font:600 30px/1.45 var(--serif);font-size:clamp(25px,3.4cqw,44px);margin:0 0 0 -.5em;letter-spacing:.052em;text-wrap:balance}
-#time-game .invitation{color:#ffedc9}
-#time-game .direction{margin:9px 0;color:#d6e6f2;font:400 17px/1.75 var(--serif);font-size:clamp(15px,1.68cqw,21px);letter-spacing:.06em}
+#time-game h2,#time-game .play-reply{font:600 30px/1.45 var(--serif);font-size:clamp(25px,3.4cqw,44px);margin:0 0 0 -.5em;letter-spacing:.052em;text-wrap:balance}
+#time-game .play-reply{color:#ffedc9}
+#time-game .play-direction{margin:9px 0;color:#d6e6f2;font:400 17px/1.75 var(--serif);font-size:clamp(15px,1.68cqw,21px);letter-spacing:.06em}
 #time-game .play-go{display:inline-flex;align-items:center;justify-content:center;gap:21px;margin-top:26px;margin-top:clamp(23px,3.2cqw,37px);min-height:50px;border-radius:40px;padding:12px 25px 12px 28px;text-shadow:none;color:#09243b;background:linear-gradient(119deg,#ffebbe,#ffd389);font-size:clamp(16px,1.6cqw,19px);line-height:1.45;font-weight:700;letter-spacing:.075em;box-shadow:0 6px 20px #030f2154}
 #time-game .play-go svg{height:20px;width:26px;stroke-width:1.65}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -51,8 +51,8 @@ const pierStyle = `<style id="iy-time-play">
   #time-game .play-art:before{background:linear-gradient(#05233b44,#05233bf5 50%,#06213acc 75%,#031a2bd6)}
   #time-game small{font-size:clamp(12px,3.35vw,15px);margin-bottom:14px;letter-spacing:.1em;gap:9px}
   #time-game small svg{width:25px}
-  #time-game h2,#time-game .invitation{font-size:clamp(20px,6.05vw,29px);letter-spacing:.02em}
-  #time-game .direction{font-size:clamp(14px,3.85vw,17px);letter-spacing:.01em;line-height:1.7;margin:5px 0}
+  #time-game h2,#time-game .play-reply{font-size:clamp(20px,6.05vw,29px);letter-spacing:.02em}
+  #time-game .play-direction{font-size:clamp(14px,3.85vw,17px);letter-spacing:.01em;line-height:1.7;margin:5px 0}
   #time-game .play-go{margin-top:21px;font-size:16px;min-height:46px;gap:16px;padding:10px 21px}
 }
 @media(max-width:360px){
@@ -73,8 +73,8 @@ const pier = `<section id="time-game" aria-label="船夫的互動故事">
     <div class="play-copy">
       <small><svg viewBox="0 0 36 16" aria-hidden="true"><path d="M1 9Q5 5 10 9T19 9T28 9T35 9 M8 7Q18 0 27 7 M9 11Q18 17 27 11"/></svg>瑜珈老師的惡性循環<i aria-hidden="true"></i>互動故事</small>
       <h2>「你要渡河嗎？」</h2>
-      <p class="direction">船夫把槳往旁邊挪了挪。</p>
-      <p class="invitation">「上船吧，我送你。」</p>
+      <p class="play-direction">船夫把槳往旁邊挪了挪。</p>
+      <p class="play-reply">「上船吧，我送你。」</p>
       <span class="play-go">跟船夫聊聊<svg aria-hidden="true" viewBox="0 0 30 22"><path d="M2 11h25m-7-7 7 7-7 7"/></svg></span>
     </div>
   </a>
