@@ -622,32 +622,32 @@ const tuesdayTales = (function(){
  // v09. One editorial choice per story, with an optional second one at shore.
  // Story text and attribution stay in stories; only IDs and the boatman's lines live here.
  const related9 = {
-   p12:[["p1","還是去基隆。那回上了客運，他才想起，自己今天也有一堂課。"],["p8","這回想去。下個星期天呢？"]],
+   p12:[["p1","還是去基隆。那回上了客運，他才想起，自己今天也有一堂課。"],["p8","換成協會找他當志工，這個星期天答應了，下回呢？"]],
    p1:[["sub5","要是那堂代課，剛好也排在你練習的五點呢？"]],
    sub5:[["lin2","有位老師去會館的頭兩個月，倒是很忙。忙著上別人的課。"]],
    p8:[["p12","以前只要聽見地名，他就想出門。現在得看是去做什麼。"]],
    cover:[["jo","半天有人接手了。下課後的那幾分鐘，要怎麼留給自己？"]],
-   cathy:[["marque","Cathy 教完課，總算輪到自己。也有人等到下課，那兩個鐘頭就不見了。"],["ruth","有人的早晨，從地鐵站就有人陪她一起走。"]],
-   marque:[["night","要早一點睡，他先替手機找了個過夜的地方。"]],
+   cathy:[["marque","Cathy 下了課，總算輪到自己練。Marque 也試過。怎麼一下課，想做的事就變多了？"],["ruth","有人的早晨，從地鐵站就有人陪她一起走。"]],
+   marque:[["night","半夜一醒，手就往手機那邊伸。這件事，Marque 後來怎麼辦？"]],
    ruth:[["cathy","Ruth 趕在上班以前。換成家裡有三個孩子的早晨呢？"]],
    lin2:[["ruth","還不熟動作的時候，往旁邊看一眼，老師就在隔壁那張墊子上。"],["p7","有一間教室，他先坐在下面。後來，換他站到前面。"]],
    night:[["marque","手機搬到隔壁了。那，早上的練習能不能也往後挪一點？"],["p13","要是那個沒睡飽的人，今天剛好來上你的課呢？"]],
    adam:[["clay","早上六點就要開口教課。前面那段練習，練到哪裡好？"]],
    jo:[["p8","今天這句「我得走了」就夠難說了。換成「下個星期天，我想休息」呢？"]],
-   p13:[["cover","你肯讓他躺下。那你累了，誰來替你帶這半天？"]],
-   jivana:[["lin","好，總算知道什麼時候開始了。那，老師說的「五個呼吸」，到底有多長？"],["vah","老師心裡還有好多話，學生已經想回家吃飯了。"]],
+   p13:[["cover","要是今天想歇半天的人是你，這堂課可以交給誰？"]],
+   jivana:[["lin","Jivana 還在猜什麼時候開始。林欣諭班上的同學，倒是希望再多停一會兒。"],["vah","老師心裡還有好多話，學生已經想回家吃飯了。"]],
    vah:[["shan","下課以後能慢慢寫。一週教八堂課，也得從頭寫八遍嗎？"]],
    shan:[["vah","要是今晚只寫一行，你會記下明天要說的，還是今天沒說完的？"]],
    lin:[["p9","如果能把剛才那一段倒回去，你想先看哪一位同學？"]],
-   p9:[["jivana","這回，讓坐在下面的人說說看。他連什麼時候開始都還在猜。"]],
+   p9:[["jivana","小鋼炮想知道，學生聽懂了嗎？在另一堂課裡，坐在墊子上的 Jivana 也有個問號。"]],
    clay:[["adam","要是你的第一堂課，早上六點就開始呢？"]],
-   kino:[["van","朋友想去喝咖啡。那幾張空著的墊子呢？我想起溫哥華的春天。"],["cafe","這回咖啡先別點。跟我上樓，聽聽那塊木地板。"]],
+   kino:[["van","朋友約 Kino 去吃點東西。那，溫哥華的老同學，天氣一好都上哪兒去了？"],["cafe","這回咖啡先別點。跟我上樓，聽聽那塊木地板。"]],
    van:[["insta","溫哥華有人去爬山。Adam 看著空下來的教室，也在猜。"]],
    insta:[["cafe","再早些年，Adam 想讓人知道他在哪裡教課，得一張一張貼上去。"]],
    jb:[["job","要是這一期來了二十個人，下一期只來六個，帳單怎麼辦？"]],
    job:[["cook","Shannon 後來多找了一份工作。Adam 開始教瑜珈時，圍裙還穿在身上。"],["dawn","下了班再去自己的教室，Dawn 倒覺得又有電了。"]],
    cook:[["dawn","也有人下了班才去教課。推開門，那間教室是她自己開的。"]],
-   dawn:[["jb","教室裡的事，自己能作主。那堂九十分鐘的課，要不要縮短呢？"]],
+   dawn:[["jb","自己開教室，一堂課上多久也得拿主意。來聽聽布魯克林的 J. Brown 怎麼決定。"]],
    cafe:[["kino","Adam 去貼海報。Kino 呢？她把平常沒在練的朋友也找來了。"]],
    me:[["p10","以前，外頭有人找他教課，他還在等協會多排幾堂給他。"]],
    p10:[["me","後來有人替他牽了線。時間、費用，接下來要跟誰談？"]],
@@ -762,10 +762,17 @@ const tuesdayTales = (function(){
    if(b.hasAttribute('data-cat7'))shelfScroll7=inside.scrollTop;
    showOne(valid(b.dataset.tyKeys||key),key,{fromBox:b.hasAttribute('data-ty-collection'),cat:b.getAttribute('data-cat7'),mode:b.dataset.shore9?'shore':'main'});
  });
- return {open,collection,seen:k=>opened.has(k),newTrip,shoreBook};
+ // Snapshot the previous scene so Back and object flips keep the same suggestions.
+ function skipNext10(){
+   const offered=Array.from(stage.querySelectorAll('.tyStrip [data-story]'),b=>b.dataset.story);
+   return [...new Set([...offered,...(s.read7||[]),...shared9])];
+ }
+ return {open,collection,seen:k=>opened.has(k),newTrip,shoreBook,skipNext10};
 })();
 // Keep the student's answer and the membership card's reverse side a surprise.
 function eventBooks9(keys){
+ // Only quiet single suggestions. Deliberate comparisons, the shelf and shore remain accessible.
+ if(keys.length===1 && s.at!=='welcome' && s.skipBooks10?.includes(keys[0]))return [];
  return keys.filter(k=>stories[k] &&
    (k!=='p13'||s.at==='restStay8') &&
    (k!=='p7'||s.theme!=='income'||s.memberBack8));
@@ -1341,7 +1348,7 @@ income:{
  a:[
  ['這樣下個月又少一筆收入。','少了一筆','你打開代課群組。最上面那堂，得換兩趟車。','b0','job'],
  ['我還敢留一天不排課嗎？','空著就慌','原本留給自己的一整天，現在看起來，哪一格都可以拿去教。','a4','p10'],
- ['這班跟我練了兩年，以後還見得到嗎？','少了一班','你想起靠窗那位，說好下一次要教他怎麼用椅子。','n08','me'],
+ ['這班跟我練了兩年，以後還見得到嗎？','少了一班','你想起靠窗那位，說好下一次要教他怎麼用椅子。','n08','van'],
  ['我想先找開班的人談談。','先去問問','你把手機裡那句「等通知」擦掉，打開了對話框。','n09','me',0]],
  mid:['群組　新增三則訊息','剛好有人在找老師','眼前有幾種安排，你想先試哪一個？'],
  b:[
@@ -1425,16 +1432,17 @@ function memory7(line){
  const keys=s.read7||[],t=s.theme;
  if(t==='practice'&&(s.cue===1||s.sent))return line;
  const pair=arcs[t]?.pair||['cathy','marque'];
- if(pair.every(k=>keys.includes(k)))return ({
+ if(pair.every(k=>keys.slice(-2).includes(k)))return ({
   sub:'有人幫了一回忙，有人先找好能接手的夥伴。下次手機一響，你想怎麼回？',
   rest:'一個先安頓好手機，一個得在兩堂課中間找時間休息。你想把哪段時間留下來？',
   teach:'你剛剛也去後排坐了一下。換你站回前面，想從哪一句開始？',
   class:'溫哥華有人去爬山。Kino 在邁阿密那堂，只來了一位老朋友。換作你，這堂課怎麼上？',
   income:'兩位老師都留著白天的工作。換成你，最想先替自己留住什麼？',
-  practice:'Cathy 下課才練，Marque 下課反而練不成。換成你的星期二，想把時間留在哪裡？'
+  practice:'Cathy 下課才練，Marque 卻覺得下課後更難空出兩個鐘頭。換成你的星期二，想把時間留在哪裡？'
  })[t];
- const book=keys.filter(k=>(groups7[t]||[]).includes(k)).at(-1);
- return book?'剛才那篇〈'+stories[book].title+'〉，有沒有哪一小段，讓你也想試試看？':line
+ // A scene can offer a story from another shelf. Follow the last main card actually read.
+ const book=keys.at(-1);
+ return book?'你讀的那篇〈'+stories[book].title+'〉裡，有沒有哪一小段，你也想試試看？':line
 }
 function matchingBook7(theme,index){
  return ({sub:['p1','sub5','cover'],rest:['night','shan','jo'],teach:['p9','vah','clay'],class:['kino','lin','jb'],income:['me','p7','job']})[theme][index]
@@ -1530,7 +1538,8 @@ try{history.replaceState({key,pos},'');history.scrollRestoration='manual'}catch{
 function go(to,extra={}){
  if(layer.open){closeLayer(()=>go(to,extra));return}
  if(to==='welcome')tuesdayTales.newTrip();
- s={...(['welcome','first7','last'].includes(to)?boot:s),...extra,at:to};stack.splice(++pos);stack.push(s);
+ const skipBooks10=to==='welcome'?[]:to===s.at?s.skipBooks10:tuesdayTales.skipNext10();
+ s={...(['welcome','first7','last'].includes(to)?boot:s),...extra,at:to,skipBooks10};stack.splice(++pos);stack.push(s);
  try{history.pushState({key,pos},'')}catch{}render();
 }
 function restart(){if(layer.open){closeLayer(restart);return}tuesdayTales.newTrip();key='tue'+Date.now();s={...boot};pos=0;stack=[s];try{history.replaceState({key,pos},'')}catch{}render()}
@@ -1850,7 +1859,7 @@ const otherDay8=(()=>{
     return page(a.mid[0],'明天的十五分鐘',blank8('備課本　·　第三頁',notes[i],'明天，最後一段', '<i></i><i></i>'),
      me(z[0][0])+scene(z[0][2])+talk('這十五分鐘，你想怎麼帶？')+rows8(a.b,'third7'),'act7 oa8')
    }
-   case 'third7':return page(a.turn[0],'後排有個人，還沒動',pic('tired8','教室的最後一排'),scene(j===2?'昨晚整套都練過一遍。今天，你正想把第一頁口令一口氣念完。':z[1][2],'一隻手舉了起來。「老師，剛剛那個……我們現在要開始做了嗎？」')+talk('Jivana 去上課時，也曾經分不清老師在介紹動作，還是已經要跟著做了。','欸，老師。後面那位在等你耶。')+rows8(teacher,'again7'),'act7 oa8');
+   case 'third7':return page(a.turn[0],'後排有個人，還沒動',pic('tired8','教室的最後一排'),scene(j===2?'昨晚整套都練過一遍。今天，你正想把第一頁口令一口氣念完。':z[1][2],'一隻手舉了起來。「老師，剛剛那個……我們現在要開始做了嗎？」')+talk(s.read7?.includes('jivana')?'還記得 Jivana 在猜什麼嗎？這一回，有人問出口了。':'Jivana 去上課時，也曾經分不清老師在介紹動作，還是已經要跟著做了。','欸，老師。後面那位在等你耶。')+rows8(teacher,'again7'),'act7 oa8');
    case 'again7':{
     const prepared=['試個新變化。','每個細節都講到。','我自己先走過一遍。'][j];
     const pages=flip8('notebook8',record8('備課本　·　第一頁','「'+reply[5]+'」','今天，課後多了這一行。'),record8('昨晚　·　第三頁',prepared,'原來昨晚的我，是這樣打算的。'),['翻到昨天那一頁','翻回第一頁']);
@@ -2046,7 +2055,7 @@ const night8=(()=>{
      const detail=[
        'Adam 早上六點教課。到了傍晚，還得開車穿過大半座城市，再教兩個鐘頭。',
        'Shannon 備課，會先排一堂，再看看每一班要改哪裡。你呢？',
-       'Marque 怕半夜醒來又滑手機，乾脆把手機拿去隔壁房間充電。'
+       s.read7?.includes('night')?'Marque 的手機睡隔壁。你這支，好像還不想睡耶。':'Marque 怕半夜醒來又滑手機，乾脆把手機拿去隔壁房間充電。'
      ][door];
      return page('週四　00:23','明天已經來了',pic(acts[door][3]),scene(acts[door][2])+talk(detail)+storyLinks([acts[door][4]])+switches(later,['play','mat','alarm','lamp'],'nightAct8','third7'),'act7 night8')
     }
@@ -2259,7 +2268,7 @@ const openChest8=(()=>{
    ['咖啡館收據','樓上的木地板，一踩就響。','cafe','kino',
     '<g transform="rotate(9 23 24)"><path d="M9 4l4 3 4-3 4 3 4-3 4 3 4-3 5 3-2 36-4-3-4 3-4-3-4 3-4-3-4 3-4-3z" fill="#fff3d2"/><path fill="#cb8860" d="M15 13h13v4q0 6-7 6t-6-6z"/><path d="M28 14q7-1 3 4l-3 1M14 25h16m-16 4h9m4 0h4m-17 5h5m5 0h6" fill="none"/></g>']
  ];
- const secondLead=['他替朋友代了兩堂課。自己的那堂，誰准的假？','同一間教室，後來換他站在前面。','他早上六點就得教課。那，他自己幾點練？','一週八堂課，就得從頭想八次嗎？','老師是在介紹動作，還是大家已經開始做了？','那間教室，他開了十年。','那堂課只來了一位朋友。上到一半，朋友想去吃飯了。'];
+ const secondLead=['他替朋友代了兩堂課。自己的那堂，誰准的假？','小鋼炮也當過學生。後來，在瑜珈境的那間教室，換他站到前面。','他早上六點就得教課。那，他自己幾點練？','一週八堂課，就得從頭想八次嗎？','老師是在介紹動作，還是大家已經開始做了？','換一把鑰匙。這回，來到 J. Brown 在布魯克林的教室。','那堂課只來了一位朋友。上到一半，朋友想去吃飯了。'];
  const icons=(drawing)=>'<svg class="ch8-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#71472b" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
  const themes={sub:0,practice:2,rest:2,teach:3,class:4,income:5};
  let here=0,boxY=0,boxFocus='',lastBook='';
