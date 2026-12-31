@@ -31,7 +31,7 @@ function classes() {
     <a class="go" data-enroll href="${registration}" rel="noopener noreferrer">私訊 @funspace202009 ↗</a>
     <h2>關於合作邀請</h2>
     <p>謝謝你想到我。目前的時間都排滿了，暫時無法接下新的合作，還請見諒。</p>
-    <p><a href="index.html#about">回首頁認識小鋼炮 →</a></p>
+    <p><a href="about.html">認識小鋼炮 →</a></p>
   </section>
 </main>`
 }

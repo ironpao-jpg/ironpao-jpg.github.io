@@ -1,0 +1,106 @@
+/* Moonlight — teacher profile */
+#site-links a[aria-current=page]{color:#ffda96}
+#teacher{--cream:#fff0ce;--honey:#f2cb8f;--dim:#bfd0df;--sep:#96b8d342;--display:"Songti TC","Noto Serif TC","PMingLiU",serif;background:linear-gradient(#0c2339,#0a2238 50%,#071c30);font-size:clamp(17px,1.3vw,19px);text-wrap:pretty}
+#teacher h1,#teacher h2{font-family:var(--display);font-weight:600;color:#fff9ed}
+#teacher h2{font-size:clamp(30px,3.1vw,46px);letter-spacing:.065em;line-height:1.48}
+.iy-wrap{width:min(87%,1112px);margin:auto}
+.iy-intro{position:relative;isolation:isolate;background:#07192c url("andy-night.webp") center 43%/cover no-repeat}
+.iy-intro:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#05182e33,transparent 45%,#02183012 76%,#0c2339),linear-gradient(105deg,#0317317d 2%,transparent 72%)}
+.iy-deck{display:grid;grid-template-columns:1.17fr 1fr;grid-template-rows:1fr auto auto 1fr;align-items:center;gap:0 6%;padding:clamp(54px,5.7vw,94px) 0}
+.iy-card{align-self:center;justify-self:center;grid-area:1/2/5/3;display:block;width:min(94%,410px);cursor:zoom-in;border-radius:10px;box-shadow:0 24px 55px #010b1c80,0 0 0 1px #eaca8b88,0 0 0 5px #07192c,0 0 0 6px #eaca8b6b}
+.iy-card img{display:block;border-radius:inherit;width:100%;height:auto}
+.iy-hello{grid-area:2/1}
+.iy-kicker{display:flex;align-items:center;gap:14px;color:var(--honey);font-size:15px;font-weight:600;letter-spacing:.22em;line-height:1.4;margin-bottom:19px}
+.iy-age,.iy-writing blockquote span{display:inline-block}
+.iy-invite,.iy-writing p,.iy-cv dd{line-break:strict}
+.iy-kicker:before{content:"";width:54px;height:14px;background:linear-gradient(currentColor,currentColor) center left/43px 1px no-repeat,url("data:image/svg+xml,%3Csvg viewBox='0 0 12 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23efcd95' d='M6 0Q6 8 12 8Q6 8 6 16Q6 8 0 8Q6 8 6 0'/%3E%3C/svg%3E") center right/12px 14px no-repeat}
+#teacher h1{font-size:clamp(38px,4vw,59px);letter-spacing:.04em;line-height:1.52}
+#hello span{color:var(--cream)}
+.iy-lede{text-wrap:balance;color:#e3ecf2;margin-top:21px;max-width:24em;line-height:1.95}
+.iy-actions{grid-area:3/1;position:relative;margin-top:36px}
+.iy-tools,.iy-social{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.iy-tools>a,.iy-tools>button{border-radius:30px;display:inline-flex;align-items:center;justify-content:center;column-gap:9px;font-weight:600;letter-spacing:.025em;min-height:50px;font-size:16px;padding:11px 23px;line-height:1.45}
+.iy-tools .iy-dl{color:#102641;background:var(--cream);box-shadow:0 3px 15px #03112644}
+.iy-dl:hover{background:white}
+.iy-dl span{font:600 12px Arial;letter-spacing:.07em;border:1px solid #0e2a4266;padding:2px 4px;border-radius:4px}
+.iy-tools svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.iy-social{gap:clamp(15px,2vw,30px);font-size:15px;color:#e0edfa;margin-top:12px}
+.iy-social a{padding:9px 0;min-height:44px}
+.iy-tools button{background:#061b33a6;border-color:#dbe7f48a}
+.iy-tools button:hover{border-color:var(--honey)}
+#iy-status{position:absolute;top:100%;left:0;color:#ffe0a0;font-size:14px}
+.iy-story,.iy-record,.iy-moments,.iy-next{padding-block:clamp(65px,7vw,110px)}
+.iy-story,.iy-record{display:grid;align-items:center;grid-template-columns:1.1fr 1fr;gap:8%}
+.iy-writing>p:not(.iy-kicker){color:#e1ecf9;line-height:2.02;margin-top:1.05em}
+.iy-writing blockquote{text-wrap:balance;color:var(--cream);font:600 clamp(20px,1.6vw,24px)/1.8 var(--display);margin:1.2em 0 1.2em -.38em}
+#teacher figure{margin:0}
+#teacher figure a{display:block;cursor:zoom-in;border-radius:6px;overflow:hidden}
+#teacher figure img{display:block;width:100%;height:auto;object-fit:cover}
+#teacher figcaption{font:500 16px/1.85 var(--display);margin:14px 0 0;letter-spacing:.06em;color:var(--dim)}
+.iy-moments,.iy-next,.iy-record{border-top:1px solid var(--sep)}
+.iy-record{align-items:start;grid-template-columns:.82fr 2fr}
+#iy-toggle{display:inline-block;margin-top:22px;color:#ffdfa5;font-size:15px}
+.iy-cv details{border-bottom:1px solid var(--sep)}
+.iy-cv summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:21px 0;font:600 clamp(20px,1.64vw,25px)/1.5 var(--display);letter-spacing:.09em}
+.iy-cv summary::-webkit-details-marker{display:none}
+.iy-cv summary:after{content:"";height:16px;width:16px;background:linear-gradient(var(--honey),var(--honey)) center/100% 1.5px no-repeat,linear-gradient(var(--honey),var(--honey)) center/1.5px 100% no-repeat}
+.iy-cv [open] summary:after{background-size:100% 1.5px,0 0}
+.iy-cv [open] summary{color:var(--cream)}
+.iy-cv dl{margin:0 0 24px}
+.iy-cv dl div{display:grid;grid-template-columns:6.45em 1fr;gap:7px 16px;line-height:1.88;margin-bottom:16px}
+.iy-cv dt{color:#e7c493;font-variant-numeric:tabular-nums}
+.iy-cv dd{margin:0;grid-column:2;color:#e1ebf5}
+.iy-photos{display:grid;grid-template-columns:1fr 1.125fr;gap:4%;margin-top:36px}
+.iy-photos figure a{aspect-ratio:4/3}
+.iy-photos figure+figure a{aspect-ratio:3/2}
+#teacher .iy-photos img{height:100%}
+.iy-next{text-align:center}
+.iy-next .iy-kicker,.iy-next .iy-tools{justify-content:center}
+.iy-next .iy-kicker:after{content:"";width:54px;height:1px;background:#c8ac77}
+.iy-next h2{margin:0 0 20px}
+.iy-next strong{color:var(--gold);display:inline-block;margin:6px auto}
+.iy-next .iy-tools{margin:23px 0}
+.iy-invite{font-size:15px;line-height:1.9;color:var(--dim)}
+#iy-viewer{background:#041426f7;max-height:100dvh;overflow:hidden;padding:12px 0 22px}
+#iy-viewer button{align-self:flex-end;font-size:18px;min-height:48px}
+body:has(#iy-viewer[open]){overflow:hidden}
+@media (max-width:1010px){
+ .iy-deck{gap:0 3%;grid-template-columns:1.12fr 1fr}.iy-wrap{width:90%}
+ .iy-tools>a,.iy-tools>button{padding-inline:16px;font-size:15px}
+ .iy-tools{gap:10px}.iy-story,.iy-record{gap:5%}.iy-story{grid-template-columns:1.28fr 1fr}
+ .iy-cv dl div{grid-template-columns:5.95em 1fr}
+}
+@media (max-width:780px){
+ .iy-wrap{width:min(89%,570px)}
+ .iy-deck{grid-template-columns:1fr;grid-template-rows:auto;gap:0;justify-items:center;padding-block:34px 57px}
+ .iy-intro{background-position:center 70%}
+ .iy-hello{display:contents}
+ .iy-hello .iy-kicker{grid-area:1/1;justify-content:center;margin:0 0 24px;font-size:14px}
+ .iy-hello .iy-kicker:after{content:"";height:1px;width:54px;background:currentColor}
+ .iy-card{grid-area:2/1;width:min(72vw,38svh,328px)}
+ .iy-actions{grid-area:3/1;margin-top:30px}
+ .iy-actions .iy-tools,.iy-social{justify-content:center}
+ .iy-social{margin-top:8px;gap:18px;font-size:14px}
+ #iy-status{width:100%;text-align:center}
+ #teacher h1{grid-area:4/1;font-size:clamp(31px,7.5vw,41px);text-align:center;margin-top:33px}
+ .iy-lede{grid-area:5/1;text-align:center;margin-top:12px;max-width:19em;text-wrap:balance}
+ .iy-story,.iy-record,.iy-photos{display:block}
+ .iy-story,.iy-record,.iy-next,.iy-moments{padding-block:52px}
+ .iy-story figure,.iy-photos figure+figure{margin-top:30px!important}
+ .iy-photos{margin-top:25px}
+ .iy-record>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:center;margin-bottom:10px}
+ .iy-record .iy-kicker{grid-column:1/-1}
+ #iy-toggle{margin-top:0}
+ .iy-cv dl div{grid-template-columns:3em 1fr;gap:6px 14px}
+ #education dl div{display:block}
+ #education dt{margin-bottom:4px}
+ .iy-photos figure a{aspect-ratio:auto}
+ #teacher figcaption{font-size:15px;margin-top:10px}
+ .iy-tools>a,.iy-tools>button{min-height:46px;padding-inline:14px;gap:7px}
+ .iy-next .iy-tools{flex-direction:column}
+ .iy-next .iy-dl{min-width:180px}
+ #teacher .iy-next h2{font-size:clamp(24px,6.85vw,34px)}
+}
+@media(max-width:365px){.iy-tools>a,.iy-tools>button{font-size:14px;padding-inline:10px;gap:5px}.iy-social{gap:13px}.iy-tools svg{width:18px}.iy-dl span{font-size:10px}}
+@media(orientation:landscape) and (max-width:780px){.iy-card{width:min(64vw,310px)}}
+@media(prefers-reduced-motion:no-preference){#teacher figure img{transition:transform .5s ease}#teacher figure a:hover img{transform:scale(1.035)}}

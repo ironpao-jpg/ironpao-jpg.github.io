@@ -30,7 +30,7 @@ for(const f of all){
 }
 console.log(all.length,'pages',refs,'reciprocal links')
 const farewell=['船靠岸了。','每一次的相遇，都是久別重逢。','下一次，瑜珈墊上見。']
-for(const f of ['index.html','classes.html']){
+for(const f of ['about.html','classes.html']){
  const html=get(f)
  for (const text of ['Funspace','舒緩瑜珈','7:40','每週二晚上','排滿']) a(html.includes(text),f+' '+text)
  a(!/樂齡正位|內湖瑜珈小班|課程與合作/.test(html),f)
@@ -50,7 +50,7 @@ for(const f of ['index.html','classes.html']){
  const check=async f=>{let v=await p.evaluate(()=>[document.body.scrollWidth,innerWidth,document.querySelector('header').offsetHeight]); if(v[0]>v[1]+1||v[2]>77)errors.push([f,v])}
  for(let width of [390,1280,320,721,1024,375,650,651,1536]){
  await p.setViewportSize({width,height:880})
- for(const f of ['index.html','explore.html','classes.html','library.html','gita/index.html','triangle/01.html','simple/all.html#ep03','church/index.html']){
+ for(const f of ['index.html','about.html','explore.html','classes.html','library.html','gita/index.html','triangle/01.html','simple/all.html#ep03','church/index.html']){
   await visit(f);await check(f)
   if(f==='index.html'){
    a.deepEqual(await p.locator('footer p').allTextContents(),farewell)
@@ -66,9 +66,9 @@ for(const f of ['index.html','classes.html']){
    if(width<=720){
     await p.locator('.menu').click();a(await p.locator('#site-links').isVisible())
     await p.keyboard.press('Escape');a(!await p.locator('#site-links').isVisible())
-    await p.locator('.menu').click();await p.locator('#site-links a[href="#about"]').click()
-    await p.waitForURL(/#about$/);a(!await p.locator('#site-links').isVisible())
-    await p.locator('.brand').click();await p.waitForURL(/#top$/)
+    await p.locator('.menu').click();await p.locator('#site-links a[href="about.html"]').click()
+    await p.waitForURL(/about\.html$/);a(!await p.locator('#site-links').isVisible())
+    await p.locator('.brand').click();await p.waitForURL(/index\.html$/)
    }
   }
   if([1280,390].includes(width)&&f!=='library.html'&&!f.startsWith('church')&&!f.startsWith('simple'))await shot(width+f.split('.')[0].replace('/',''))
@@ -85,9 +85,9 @@ for(const f of ['index.html','classes.html']){
  await click('.clip-quote');await visit('library.html');a.equal(await p.locator('.entry blockquote').count(),1);await shot('shelf')
  await click('.entry blockquote');await p.waitForURL(/triangle\/06/);a(await loc('#post').isVisible())
  const funspace='https://www.instagram.com/funspace202009/'
- await visit('index.html')
- a.equal(await loc('#about [data-enroll]').getAttribute('href'),funspace)
- a.equal(await loc('#about .reach a').getAttribute('href'),'https://www.instagram.com/ironpao1224/')
+ await visit('index.html#about');await p.waitForURL(/about\.html$/)
+ a.equal(await loc('#teacher [data-enroll]').getAttribute('href'),funspace)
+ a.equal(await loc('.iy-social a').getAttribute('href'),'https://www.instagram.com/ironpao1224/')
  await visit('classes.html')
  a.deepEqual(await p.locator('main a[href*="instagram.com"]').evaluateAll(links=>links.map(a=>a.href)),[funspace,funspace])
  a.equal(await loc('.start').getAttribute('href'),funspace)

@@ -9,7 +9,8 @@ const lines=f=>read(f).trim().split('\n').map(s=>s.split('|'))
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const root='https://ironpao-jpg.github.io/', canonical=f=>root+f.replace(/index\.html$/,'')
 const pad=n=>String(n).padStart(2,'0'), clean=s=>s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()
-const {banner,pierStyle,pier,about,farewell,brand}=require('./_ferry.cjs')
+const teacher=require('./_teacher.cjs')
+const {banner,pierStyle,pier,farewell,brand}=require('./_ferry.cjs')
 const meta=lines('_stories.txt'),edges=lines('_links.txt'),story={},list=[],pages=new Map(),cards=[]
 for(const [letter,dir,name,short,cover,category,blurb,last,invite] of books){
   assert(/^[A-Z]$/.test(letter)&&/^[a-z0-9-]+$/.test(dir))
@@ -54,18 +55,18 @@ const footer=p=>`<footer><span>© IronyogAI　小鋼炮</span><a href="${p}libra
 function nav(p,file,reader){
   const home=file==='index.html'?'':p+'index.html'
   const menu=`<button class="menu" hidden aria-label="選單" aria-expanded="false" aria-controls="site-links"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
-    <div id="site-links"><a href="${home}#books">故事書櫃</a><a href="${p}explore.html">探索主題</a><a href="${home}#about">認識老師</a><a href="${p}classes.html">一起練習</a></div>
+    <div id="site-links"><a href="${home}#books">故事書櫃</a><a href="${p}about.html"${file==="about.html"?' aria-current="page"':""}>認識老師</a><a href="${p}classes.html">一起練習</a></div>
     <a href="${p}library.html" class="saves" aria-label="我的書籤"><svg width="19" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 2h14v19l-7-5-7 5z"/></svg></a>`
   return `<header><nav class="${reader?'reader-nav':'main-nav'}" aria-label="主導覽"><a class="brand" aria-label="IronyogAI 首頁" href="${home||'#top'}">${brand(p)}</a>${reader||menu}</nav><i id="progress"></i></header>`
 }
 function page(file,title,description,body,opt={}){
-  const readerVersion=['index.html','classes.html'].includes(file)?'boat2':'boat1'
+  const readerVersion=['index.html','classes.html','about.html'].includes(file)?'boat2':'boat1'
   const p=file.includes('/')?'../':'', url=canonical(file), full=title+'｜IronyogAI'
   const image=root+(opt.image||social(file,opt.card||title,opt.sub||'瑜珈故事館',opt.art||'moonlake.svg'))
-  const schema={'@context':'https://schema.org','@type':opt.type||'WebPage',headline:title,name:title,url,description,image,inLanguage:'zh-Hant-TW',author:{'@type':'Person',name:'林品翰',alternateName:'小鋼炮',url:root+'#about'},isPartOf:{'@type':'WebSite',name:'IronyogAI 瑜珈故事館',url:root}}
+  const schema={'@context':'https://schema.org','@type':opt.type||'WebPage',headline:title,name:title,url,description,image,inLanguage:'zh-Hant-TW',author:{'@type':'Person',name:'林品翰',alternateName:'小鋼炮',url:root+'about.html'},isPartOf:{'@type':'WebSite',name:'IronyogAI 瑜珈故事館',url:root}}
   const head=`<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(full)}</title><meta name="description" content="${esc(description)}">
+${file==="index.html"?teacher.redirect+"\n":""}<title>${esc(full)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">${opt.hidden?'<meta name="robots" content="noindex,follow">':''}
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${opt.type==='Article'?'article':'website'}"><meta property="og:locale" content="zh_TW">
@@ -75,7 +76,7 @@ function page(file,title,description,body,opt={}){
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 <meta name="theme-color" content="#091e33"><link rel="icon" type="image/webp" href="${p}boatman.webp">
 <link rel="stylesheet" href="${p}site.css?v=boat1"><link rel="stylesheet" href="${p}reading.css?v=${file==="index.html"?"dock-9231a9d74ecd":readerVersion}">
-<script defer src="${p}reading.js?v=${readerVersion}"></script>${file==="index.html"?pierStyle+"\n"+shelfHead(list):""}</head>`
+<script defer src="${p}reading.js?v=${readerVersion}"></script>${file==="index.html"?pierStyle+"\n"+shelfHead(list):file==="about.html"?teacher.head:""}</head>`
   assert(!pages.has(file)); pages.set(file,{hidden:opt.hidden,description,html:head+`\n<body id="top" data-root="${p}">${nav(p,file,opt.nav)}\n${body}\n${file==='index.html'?farewell:footer(p)}<div id="note" role="status"></div></body></html>\n`})
 }
 const smallImg=f=>f.replace(/\.(webp|jpg)$/,'-sm.webp')
@@ -104,11 +105,12 @@ ${banner}
 <div class="book-grid">${list.map(bookcard).join('\n')}
 </div><aside class="pick" style="margin:42px auto 0;padding:8px 24px"><small>小鋼炮選讀</small><h2>老師說休息，誰還在出力？</h2><p>從下犬式的手掌，到三角式裡的磚，再看看躺下以後還在偷看的眼睛。</p><a href="explore.html#path8">讀這四篇　→</a></aside></section>
 ${pier}
-${about}</div></main>`
+${teacher.legacy}</div></main>`
 page('index.html','瑜珈故事館','人生是一次渡河，我們竟在這麼小的一艘船上相遇。和林品翰（小鋼炮）一起讀瑜珈故事，從三角式、呼吸和師生對話，讀到《博伽梵歌》。',home,{sub:'一個瑜珈行者的 AI',type:'CollectionPage',art:'crossing.webp'})
 const explore=`<main class="wide"><div class="lead"><small>主題閱讀</small><h1>今天，想從哪個問題開始？</h1><p>每條路線選了幾篇不同系列的故事。從感興趣的那一篇讀起就好。</p><a class="go quick-find" href="#index">已有想讀的題目？搜尋全部故事 ↓</a></div>
 <div class="trails">${routes.map(([q,desc,ids],i)=>`<section id="path${i+1}"><div><small>選讀　${pad(i+1)}</small><h2>${q}</h2><p>${desc}</p></div><div class="stops">${ids.split(' ').map(id=>shelfLink(story[id])).join('')}</div></section>`).join('')}</div>
 <section id="index">${selector('找一篇故事',meta.length+' 篇')}<label for="find">搜尋主題、篇名或故事摘要</label><input type="search" id="find" placeholder="例如　前彎、倒立、呼吸、師資班"><p id="count" role="status"></p><div class="catalog">${Object.values(story).map(x=>`<details data-series="${x.b.dir}"><summary><small>${label(x)}　／　${x.tag}</small>${x.title}</summary><p>${x.desc}</p>${link(x.file,'閱讀這篇 →','go')}<h3>換個角度讀</h3>${x.related.map(([y,why])=>`<a href="${y.file}">${label(y)}　${y.title}<span>${why}</span></a>`).join('')}</details>`).join('')}</div></section></main>`
+page('about.html',teacher.title,teacher.description,teacher.body,{type:'AboutPage',image:'about-og.jpg'})
 page('explore.html','探索主題','想練倒立、剛開始教課，還是想讓心安靜一點？用問題找瑜珈漫畫，沿著課堂故事與經典之間的連結閱讀。',explore,{art:'triangle/cover.jpg',type:'CollectionPage'})
 
 const {classes}=require('./_classes.cjs')
