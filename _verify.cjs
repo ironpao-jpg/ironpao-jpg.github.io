@@ -11,7 +11,7 @@ for(const f of all){
  once(/property="og:image"/g);once(/<meta property="og:title"/g)
  JSON.parse(data.match(/application\/ld\+json">(.+?)<\/script>/)[1])
  const img=data.match(/property="og:image" content="([^"]+)"/)[1];a(fs.existsSync(img.slice(root.length)),img)
- for(const [,s] of data.matchAll(/(?:href|src)="([^"]+)"/g)){
+ for(const [,s] of (f==='about.html'?data.split('<script>')[0]:data).matchAll(/(?:href|src)="([^"]+)"/g)){
    const url=new URL(s,root+f); if(!url.href.startsWith(root))continue
    const tgt=url.pathname.slice(1).replace(/(^|\/)$/,'$1index.html')
    a(fs.existsSync(tgt),f+' '+s)
@@ -86,8 +86,10 @@ for(const f of ['about.html','classes.html']){
  await click('.entry blockquote');await p.waitForURL(/triangle\/06/);a(await loc('#post').isVisible())
  const funspace='https://www.instagram.com/funspace202009/'
  await visit('index.html#about');await p.waitForURL(/about\.html$/)
- a.equal(await loc('#teacher [data-enroll]').getAttribute('href'),funspace)
- a.equal(await loc('.iy-social a').getAttribute('href'),'https://www.instagram.com/ironpao1224/')
+ a.equal(await loc('.port a').getAttribute('href'),funspace)
+ a.equal(await loc('.dock a[href*="instagram.com"]').getAttribute('href'),'https://www.instagram.com/ironpao1224/')
+ a.equal(await p.locator('.unit dd').count(),32)
+ a((await p.locator('#part3').textContent()).includes('瑜珈四大經典結業'))
  await visit('classes.html')
  a.deepEqual(await p.locator('main a[href*="instagram.com"]').evaluateAll(links=>links.map(a=>a.href)),[funspace,funspace])
  a.equal(await loc('.start').getAttribute('href'),funspace)

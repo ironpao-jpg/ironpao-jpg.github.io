@@ -110,7 +110,7 @@ page('index.html','瑜珈故事館','人生是一次渡河，我們竟在這麼�
 const explore=`<main class="wide"><div class="lead"><small>主題閱讀</small><h1>今天，想從哪個問題開始？</h1><p>每條路線選了幾篇不同系列的故事。從感興趣的那一篇讀起就好。</p><a class="go quick-find" href="#index">已有想讀的題目？搜尋全部故事 ↓</a></div>
 <div class="trails">${routes.map(([q,desc,ids],i)=>`<section id="path${i+1}"><div><small>選讀　${pad(i+1)}</small><h2>${q}</h2><p>${desc}</p></div><div class="stops">${ids.split(' ').map(id=>shelfLink(story[id])).join('')}</div></section>`).join('')}</div>
 <section id="index">${selector('找一篇故事',meta.length+' 篇')}<label for="find">搜尋主題、篇名或故事摘要</label><input type="search" id="find" placeholder="例如　前彎、倒立、呼吸、師資班"><p id="count" role="status"></p><div class="catalog">${Object.values(story).map(x=>`<details data-series="${x.b.dir}"><summary><small>${label(x)}　／　${x.tag}</small>${x.title}</summary><p>${x.desc}</p>${link(x.file,'閱讀這篇 →','go')}<h3>換個角度讀</h3>${x.related.map(([y,why])=>`<a href="${y.file}">${label(y)}　${y.title}<span>${why}</span></a>`).join('')}</details>`).join('')}</div></section></main>`
-page('about.html',teacher.title,teacher.description,teacher.body,{type:'AboutPage',image:'about-og.jpg'})
+pages.set('about.html',{description:teacher.description,html:teacher.html})
 page('explore.html','探索主題','想練倒立、剛開始教課，還是想讓心安靜一點？用問題找瑜珈漫畫，沿著課堂故事與經典之間的連結閱讀。',explore,{art:'triangle/cover.jpg',type:'CollectionPage'})
 
 const {classes}=require('./_classes.cjs')
@@ -163,8 +163,8 @@ ${all?items.map(q=>chapter(q,true)).join('\n'):chapter(x,false)}</main>${modal}`
 }
 const publicPages=[...pages].filter(([,p])=>!p.hidden)
 assert.equal(new Set(publicPages.map(([,p])=>p.description)).size,publicPages.length)
-for(const [file,{html}] of pages)for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
-  if(/^(?:https?:|#)/.test(url)) continue
+for(const [file,{html}] of pages)for(const [,url] of (file==='about.html'?html.split('<script>')[0]:html).matchAll(/(?:href|src)="([^"]+)"/g)){
+  if(/^(?:https?:|#)/.test(url)||file==='about.html'&&url.startsWith('data:text/vcard;')) continue
   const u=new URL(url,root+file).pathname.slice(1)
   assert(pages.has(u)||fs.existsSync(u),'Missing '+file+' '+url)
 }
