@@ -10,8 +10,8 @@ for(const f of all){
  once(/<title>/g);once(/name="description"/g);once(/rel="canonical"/g);once(/<h1>/g)
  once(/property="og:image"/g);once(/<meta property="og:title"/g)
  JSON.parse(data.match(/application\/ld\+json">(.+?)<\/script>/)[1])
- const img=data.match(/property="og:image" content="([^"]+)"/)[1];a(fs.existsSync(img.slice(root.length)),img)
- for(const [,s] of (f==='about.html'?data.split('<script>')[0]:data).matchAll(/(?:href|src)="([^"]+)"/g)){
+ const img=data.match(/property="og:image" content="([^"]+)"/)[1];a(img.startsWith(root)&&fs.existsSync(new URL(img).pathname.slice(1)),img)
+ for(const [,s] of (f==='about.html'?require('./_teacher.cjs').refs(data):data).matchAll(/(?:href|src)="([^"]+)"/g)){
    const url=new URL(s,root+f); if(!url.href.startsWith(root))continue
    const tgt=url.pathname.slice(1).replace(/(^|\/)$/,'$1index.html')
    a(fs.existsSync(tgt),f+' '+s)
@@ -88,7 +88,7 @@ for(const f of ['about.html','classes.html']){
  await visit('index.html#about');await p.waitForURL(/about\.html$/)
  a.equal(await loc('.port a').getAttribute('href'),funspace)
  a.equal(await loc('.dock a[href*="instagram.com"]').getAttribute('href'),'https://www.instagram.com/ironpao1224/')
- a.equal(await p.locator('.unit dd').count(),32)
+ await require('./_teacher.cjs').verify(p)
  a((await p.locator('#part3').textContent()).includes('瑜珈四大經典結業'))
  await visit('classes.html')
  a.deepEqual(await p.locator('main a[href*="instagram.com"]').evaluateAll(links=>links.map(a=>a.href)),[funspace,funspace])

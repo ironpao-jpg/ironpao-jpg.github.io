@@ -571,7 +571,7 @@ dialog.card9{width:min(516px,calc(100% - 26px));max-height:94vh;max-height:min(9
 @media(hover:hover){.leaf9:hover .link9>span:first-of-type{text-decoration:underline;text-underline-offset:4px}}
 @media(max-width:455px){.card9 .tyControls .parent9{flex-basis:100%;min-height:38px}.card9 .tyControls:has(.parent9){padding-top:3px}.card9 #layerBody:has(.parent9){scroll-padding-bottom:106px}}
 @media(max-height:480px){.card9 .tyPostcard .tyControls{position:static}.card9 #layerBody{scroll-padding-bottom:0}}
-</style></head>
+.top a.brand{text-decoration:none;min-width:44px;border-radius:6px}.top a.brand:focus-visible{outline:2px solid var(--gold);outline-offset:1px}.top a.brand:hover span{text-decoration:underline;text-underline-offset:5px}@media(max-width:540px){#left .home-icon~.sub{display:none}#left{gap:2px}} </style></head>
 <body class="start">
 <div id="backdrop" aria-hidden="true"></div>
 <nav class="top" aria-label="船上的選單"><div id="left"></div>
@@ -1766,7 +1766,7 @@ async function shareTicket(){
 }
 function render(stay=false){
  events=[];document.body.className=s.at==='start'?'start':s.at==='again'?'return':['dock','note','edit','end','reveal','write7','gift7'].includes(s.at)?'shore':'';
- $('#left').innerHTML=s.at==='start'?'<div class="brand"><img src="../../boatman.webp" alt=""><span>Ironyog<em>AI</em></span></div>':'<button data-fn="undo">'+back+'上一句</button><span class="sub">'+(titles7[s.theme]||'')+'</span>';
+ $('#left').innerHTML=s.at==='start'?'<a class="brand" href="../../index.html" title="回到瑜珈故事館首頁" aria-label="IronyogAI，回到瑜珈故事館首頁"><img src="../../boatman.webp" alt=""><span>Ironyog<em>AI</em></span></a>':'<a class="brand home-icon" href="../../index.html" title="回到瑜珈故事館首頁" aria-label="IronyogAI，回到瑜珈故事館首頁"><img src="../../boatman.webp" alt=""></a><button data-fn="undo">'+back+'上一句</button><span class="sub">'+(titles7[s.theme]||'')+'</span>';
  stage.dataset.part=s.at;stage.innerHTML=screen();finish8();
  if(s.at==='flip'&&s.show){seen=true;s.show=false;try{localStorage.setItem(memo,'ashore')}catch{}}
  if(s.at==='end'){paintTicket($('#ticket'),ticketInfo());$('#ticket').setAttribute('aria-label',ticketInfo().blank?'放大留白的船票':ticketInfo().time+'、'+ticketInfo().note+'。'+ticketInfo().line)}

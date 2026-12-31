@@ -163,7 +163,7 @@ ${all?items.map(q=>chapter(q,true)).join('\n'):chapter(x,false)}</main>${modal}`
 }
 const publicPages=[...pages].filter(([,p])=>!p.hidden)
 assert.equal(new Set(publicPages.map(([,p])=>p.description)).size,publicPages.length)
-for(const [file,{html}] of pages)for(const [,url] of (file==='about.html'?html.split('<script>')[0]:html).matchAll(/(?:href|src)="([^"]+)"/g)){
+for(const [file,{html}] of pages)for(const [,url] of (file==='about.html'?teacher.refs(html):html).matchAll(/(?:href|src)="([^"]+)"/g)){
   if(/^(?:https?:|#)/.test(url)||file==='about.html'&&url.startsWith('data:text/vcard;')) continue
   const u=new URL(url,root+file).pathname.slice(1)
   assert(pages.has(u)||fs.existsSync(u),'Missing '+file+' '+url)
