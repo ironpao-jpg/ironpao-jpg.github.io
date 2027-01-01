@@ -177,11 +177,13 @@ function render(){
  hits.hidden=!searching||!n;
  hits.replaceChildren(...results.slice(page*cap,(page+1)*cap).map(({b,i,why})=>storyRow(b,i,why==='相關段落'?'相近篇目，請核對原文':why)));
  if(route)hits.prepend(link(route.href,'iy-route','主題路線　'+route.name+' →'));
- amount.textContent=searching?n+' 篇':n+' 部'+(known?' · '+visible.reduce((s,b)=>s+b.chapters.length,0)+' 篇':'');
- none.firstElementChild.textContent=unavailable?'暫時無法補查，仍可用篇名或關鍵字搜尋。':'沒找到故事，換個詞試試看。';
+ const choosing=hit.hint==='multiple'&&results.terms?.length===2;
+ amount.textContent=choosing?'選個線索':searching?n+' 篇':n+' 部'+(known?' · '+visible.reduce((s,b)=>s+b.chapters.length,0)+' 篇':'');
+ none.firstElementChild.hidden=choosing;
+ none.firstElementChild.textContent=choosing?'':unavailable?'暫時無法補查，仍可用篇名或關鍵字搜尋。':'沒找到故事，換個詞試試看。';
  none.hidden=!!n||!!pending;pager.hidden=end===1;
  count.textContent=(page+1)+' / '+end;prev.disabled=page===0;next.disabled=page===end-1;
- live.textContent=hit.expanded&&results.length?'找到一篇相近的故事，請核對原文。':unavailable?'暫時無法補查，仍可用篇名或關鍵字搜尋。':pending?'正在找相關段落…':(searching?'找到 ':'')+amount.textContent+(end>1?'，第 '+(page+1)+' 頁，共 '+end+' 頁':'');
+ live.textContent=choosing?'還有兩個線索可以選。':hit.expanded&&results.length?'找到一篇相近的故事，請核對原文。':unavailable?'暫時無法補查，仍可用篇名或關鍵字搜尋。':pending?'正在找相關段落…':(searching?'找到 ':'')+amount.textContent+(end>1?'，第 '+(page+1)+' 頁，共 '+end+' 頁':'');
  remember()
 }
 function turn(dir){

@@ -71,7 +71,7 @@ function nav(p,file,reader){
 }
 function page(file,title,description,body,opt={}){
   const readerVersion='iy-1231c'
-  const uiVersion=['index.html','explore.html','library.html'].includes(file)?'iy-r35':readerVersion
+  const uiVersion=['index.html','explore.html','library.html'].includes(file)?'iy-r35b':readerVersion
   const p=file.includes('/')?'../':'', url=canonical(file), full=title+'｜IronyogAI'
   const time=file.startsWith('time/')
   let image=root+(time?opt.art:opt.image||social(file,opt.card||title,opt.sub||'瑜珈故事館',opt.art||'moonlake.svg'))

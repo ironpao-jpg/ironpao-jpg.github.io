@@ -92,7 +92,7 @@
        route.textContent='主題路線　'+hit.route.name+' →';
        route.href=hit.route.href
      }
-     count.textContent=hit.unavailable?'暫時無法補查，仍可用篇名或關鍵字搜尋。':hit.pending?'正在找相關段落…':expand&&visible.length?'這篇有相似線索，請確認是不是你找的故事。':visible.length?'找到 '+visible.length+' 篇，展開可看推薦理由。':'沒有找到貼切的故事。試試換個說法，或回到上方的閱讀路線。'
+     count.textContent=hit.hint==='multiple'&&hit.results.terms?.length===2?'還有兩個線索可以選。':hit.unavailable?'暫時無法補查，仍可用篇名或關鍵字搜尋。':hit.pending?'正在找相關段落…':expand&&visible.length?'這篇有相似線索，請確認是不是你找的故事。':visible.length?'找到 '+visible.length+' 篇，展開可看推薦理由。':'沒有找到貼切的故事。試試換個說法，或回到上方的閱讀路線。'
    }
    window.addEventListener('iy-context-ready',()=>{
      if(!waiting)return
