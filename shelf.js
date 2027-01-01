@@ -48,18 +48,25 @@ const form=make('form','sh-find');form.setAttribute('role','search');form.hidden
 const query=make('input');query.type='search';query.placeholder='找書名、篇名或關鍵字';query.setAttribute('aria-label',query.placeholder);query.autocomplete='off';query.enterKeyHint='search';
 form.id='shelf-find';find.setAttribute('aria-controls',form.id);find.setAttribute('aria-expanded','false');
 form.append(icon('search'),query,closeFind);
-let composing=false;
+const edition=document.querySelector('meta[name="iy-context"]')?.content;
+let expand=!!edition&&saved.context===edition&&!!saved.query&&performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+let composing=false,rendered='',loadingContext=false;
+function commit(){
+ if(!form.hidden&&query.value!==rendered){expand=false;page=0;render()}
+}
 form.onsubmit=e=>{e.preventDefault();if(!composing)query.blur()};
-query.oncompositionstart=()=>{composing=true};query.oncompositionend=()=>{composing=false;page=0;render()};
-query.oninput=e=>{if(!composing&&!e.isComposing){page=0;render()}};query.onkeydown=e=>{if(e.key==='Escape'&&!e.isComposing){e.preventDefault();openSearch(false)}};
+query.addEventListener('compositionstart',()=>{composing=true;expand=false;rendered=null});
+query.addEventListener('compositionend',()=>{composing=false;commit()});
+query.oninput=e=>{if(!composing&&!e.isComposing)commit()};
+query.onkeydown=e=>{if(e.key==='Escape'&&!composing&&!e.isComposing&&e.keyCode!==229){e.preventDefault();openSearch(false)}};
 function openSearch(on){
  form.hidden=!on;find.hidden=on;find.setAttribute('aria-expanded',String(on));
  if(on){query.focus({preventScroll:true})}
- else{query.value='';page=0;render();find.focus({preventScroll:true})}
+ else{composing=false;expand=false;query.value='';page=0;render();find.focus({preventScroll:true})}
 }
 const tabs=make('div','sh-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','依主題找書');
 for(const c of categories){
- const b=control(c,null,()=>{group=c;page=0;render()});b.textContent=c;tabs.append(b)
+ const b=control(c,null,()=>{expand=false;group=c;page=0;render()});b.textContent=c;tabs.append(b)
 }
 const amount=make('span','sh-count'), live=make('div','sh-live');live.setAttribute('role','status');live.setAttribute('aria-atomic','true');
 const hits=make('div','sh-results');const none=make('div','sh-none');none.append(make('p','','沒找到故事，換個詞試試看。'));
@@ -77,7 +84,10 @@ const labelText=label.querySelector('h2');
 tools.append(find,switcher);
 label.replaceChildren(labelText,amount,tools);
 label.after(form,tabs,live);
-grid.after(hits,none,pager);
+const more=make('button','iy-similar','試找相近情節');more.type='button';more.hidden=true;
+more.onclick=()=>{if(!composing){expand=!expand;page=0;render()}};
+const proof=make('p','iy-proof');proof.hidden=true;proof.setAttribute('aria-live','polite');
+grid.after(more,proof,hits,none,pager);
 root.append(panel);
 
 const bookCount=b=>b.chapters.length===1?'單篇':b.id==='time'?'13 回＋番外':b.chapters.length+' 回';
@@ -105,7 +115,8 @@ function showBook(b,node){
  const actions=make('div','sh-actions');
  let recent=null;
  try{
-  const items=Object.values(JSON.parse(localStorage.getItem('iy:reader:2')||'{}').items||{});
+  const items=Object.entries(JSON.parse(localStorage.getItem('iy:reader:2')||'{}').items||{})
+    .filter(([id,m])=>window.IYCurrentStory?.(id,m)).map(([,m])=>m);
   recent=items.filter(it=>it?.pos>0&&!it.end&&b.chapters.some(ch=>ch[1]===it.file)).sort((a,b)=>b.time-a.time)[0]
  }catch{}
  const start=link(recent?recent.file+'#resume':b.chapters[0][1],'sh-start',recent?'繼續閱讀':b.chapters.length===1?'閱讀這篇':'從第一回開始');
@@ -138,11 +149,19 @@ const badge=make('span','sh-ribbon','✦');cover.append(badge);
 const capText=make('div','caption');capText.append(make('strong','','小鋼炮選讀'),make('span','','精選 4 篇'));
 feature.append(cover,capText);grid.append(feature);
 function remember(focus=''){
- try{history.replaceState({...history.state,[dataKey]:{group,mode:list?'list':'grid',page,query:query.value,focus}},'')}catch{}
+ try{history.replaceState({...history.state,[dataKey]:{group,mode:list?'list':'grid',page,query:query.value,context:expand?edition:null,focus}},'')}catch{}
 }
 function render(){
+ rendered=query.value;
  const visible=books.filter(b=>group==='全部'||b.categories.includes(group));
- const {results,active:searching,route}=window.IYSearch.search(query.value,group);
+ const hit=window.IYSearch.search(query.value,group,expand);
+ const {results,active:searching,route,pending,offer,unavailable}=hit;
+ proof.textContent=window.IYSearch.contextText?.(hit)||'';proof.hidden=!proof.textContent;
+ window.IYSearch.hintButtons?.(hit,proof,query,value=>{if(composing)return false;query.value=value;page=0;render();return true});
+ more.hidden=!offer;
+ more.textContent=expand?'回到原版搜尋':'試找相近情節';
+ more.setAttribute('aria-pressed',String(expand));
+ loadingContext=!!pending
  const n=searching?results.length:visible.length;
  cap=searching?6:8;
  const end=Math.max(1,Math.ceil(n/cap));page=Math.max(0,Math.min(page,end-1));
@@ -156,12 +175,13 @@ function render(){
  pick.hidden=searching||group!=='全部'||list;
  grid.hidden=searching||!n;
  hits.hidden=!searching||!n;
- hits.replaceChildren(...results.slice(page*cap,(page+1)*cap).map(({b,i,why})=>storyRow(b,i,why)));
+ hits.replaceChildren(...results.slice(page*cap,(page+1)*cap).map(({b,i,why})=>storyRow(b,i,why==='相關段落'?'相近篇目，請核對原文':why)));
  if(route)hits.prepend(link(route.href,'iy-route','主題路線　'+route.name+' →'));
  amount.textContent=searching?n+' 篇':n+' 部'+(known?' · '+visible.reduce((s,b)=>s+b.chapters.length,0)+' 篇':'');
- none.hidden=!!n;pager.hidden=end===1;
+ none.firstElementChild.textContent=unavailable?'暫時無法補查，仍可用篇名或關鍵字搜尋。':'沒找到故事，換個詞試試看。';
+ none.hidden=!!n||!!pending;pager.hidden=end===1;
  count.textContent=(page+1)+' / '+end;prev.disabled=page===0;next.disabled=page===end-1;
- live.textContent=(searching?'找到 ':'')+amount.textContent+(end>1?'，第 '+(page+1)+' 頁，共 '+end+' 頁':'');
+ live.textContent=hit.expanded&&results.length?'找到一篇相近的故事，請核對原文。':unavailable?'暫時無法補查，仍可用篇名或關鍵字搜尋。':pending?'正在找相關段落…':(searching?'找到 ':'')+amount.textContent+(end>1?'，第 '+(page+1)+' 頁，共 '+end+' 頁':'');
  remember()
 }
 function turn(dir){
@@ -178,13 +198,27 @@ root.addEventListener('click',event=>{
  const origin=panel.contains(link)?openBook:link;
  if(origin)remember(origin.getAttribute('href'));
 },true);
-window.addEventListener('pageshow',e=>{
- if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+function restoreFocus(){
+ const waiting=window.IYSearch.ready?.();
+ if(loadingContext&&waiting){const value=query.value;waiting.then(()=>{if(query.value===value&&!composing)restoreTarget()});return}
+ restoreTarget()
+}
+function restoreTarget(){
  const href=history.state?.[dataKey]?.focus||saved.focus;
  if(!href)return;
  const target=[...grid.querySelectorAll('a'),...hits.querySelectorAll('a')].find(a=>!a.hidden&&a.getAttribute('href')===href);
  if(panel.open)panel.close();
- if(target)requestAnimationFrame(()=>target.focus({preventScroll:true}));
+ if(target)requestAnimationFrame(()=>{
+  if(document.activeElement===document.body&&target.isConnected&&!target.closest('[hidden]'))target.focus({preventScroll:true})
+ });
+}
+window.addEventListener('pageshow',e=>{
+ if(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')restoreFocus()
+});
+window.addEventListener('iy-context-ready',()=>{
+ if(!loadingContext)return
+ if(composing){rendered=null;return}
+ if(!form.hidden&&query.value&&rendered===query.value)render()
 });
 
 root.dataset.enhanced='true';

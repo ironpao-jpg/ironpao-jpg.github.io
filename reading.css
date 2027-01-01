@@ -291,3 +291,7 @@ nav.reader-nav>a{min-width:44px;justify-content:center}
  .iy-large .reader-nav>a{flex:auto}
  .iy-large nav.main-nav .wordmark{display:none}
 }
+.iy-similar:not([hidden]){display:block;min-height:46px;max-width:100%;margin:.75rem auto;padding:.55em 1.3em;border:1px solid #e7c483;border-radius:1.6em;background:#0b2c42;color:#ffe2ad;font:inherit;line-height:1.5;cursor:pointer}
+.iy-similar[aria-pressed=true]{color:#142a3c;background:#ffe2ad}
+.iy-similar:focus-visible{outline:3px solid #8bd9ff;outline-offset:3px}
+.iy-proof:not([hidden]){box-sizing:border-box;max-width:min(100%,40em);margin:.7em auto 1.2em;padding:.7em 1em;background:#0b2c42;color:#f5eacf;border-inline-start:2px solid #e7c483;text-align:left;line-height:1.8;overflow-wrap:anywhere}

@@ -25,10 +25,12 @@
  function load(){
    try{memory=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{local=false}
    if(typeof memory!=='object'||Array.isArray(memory))memory={}
+   if([memory.items,memory.stats,memory.books].some(x=>x!=null&&(typeof x!=='object'||Array.isArray(x)))||memory.quotes!=null&&!Array.isArray(memory.quotes)){memory={};local=false}
    memory.items ||= {};memory.quotes ||= [];memory.stats ||= {};memory.books ||= {}
  }
  load()
  function save(){
+   if(!local)return
    try{localStorage.setItem(key,JSON.stringify(memory))}
    catch{local=false}
  }
@@ -59,15 +61,28 @@
    const lookup=new Map(rows.map(r=>[$('a.go',r).getAttribute('href'),r]));
    const route=el('a','','iy-route');
    count.after(route);route.hidden=true;
-   let composing=false;
+   let composing=false,rendered,waiting=false,expand=false;
+   const edition=$('meta[name="iy-context"]')?.content
+   const more=el('button','試找相近情節','iy-similar');more.type='button';more.hidden=true;count.after(more)
+   const proof=el('p','','iy-proof');proof.hidden=true;proof.setAttribute('aria-live','polite');more.after(proof)
+   more.onclick=()=>{if(!composing){expand=!expand;rendered=undefined;filter()}}
    function filter(){
+     if(composing||find.value===rendered)return;
+     if(rendered!==undefined&&find.value!==rendered)expand=false
+     rendered=find.value;
      if(!window.IYSearch){
        const norm=s=>s.normalize('NFKC').toLowerCase().replaceAll('瑜伽','瑜珈').replace(/\s/g,'');
        for(const row of rows)row.hidden=!norm($('summary',row).textContent+$('p',row).textContent).includes(norm(find.value))
        count.textContent='顯示 '+rows.filter(r=>!r.hidden).length+' 篇';
        return
      }
-     const hit=window.IYSearch.search(find.value);
+     const hit=window.IYSearch.search(find.value,'全部',expand);
+     proof.textContent=window.IYSearch.contextText?.(hit)||'';proof.hidden=!proof.textContent;
+     window.IYSearch.hintButtons?.(hit,proof,find,value=>{if(composing)return false;find.value=value;rendered=undefined;filter();return true});
+     more.hidden=!hit.offer
+     more.setAttribute('aria-pressed',String(expand))
+     more.textContent=expand?'回到原版搜尋':'試找相近情節'
+     waiting=!!hit.pending
      const visible=hit.active?hit.results.map(r=>lookup.get(r.file)).filter(Boolean):rows;
      const set=new Set(visible);
      for(const row of rows)row.hidden=!set.has(row);
@@ -77,23 +92,85 @@
        route.textContent='主題路線　'+hit.route.name+' →';
        route.href=hit.route.href
      }
-     count.textContent=visible.length?'找到 '+visible.length+' 篇，展開可看推薦理由。':'書名、篇名與摘要裡沒找到，試試「老師」或「呼吸」。'
+     count.textContent=hit.unavailable?'暫時無法補查，仍可用篇名或關鍵字搜尋。':hit.pending?'正在找相關段落…':expand&&visible.length?'這篇有相似線索，請確認是不是你找的故事。':visible.length?'找到 '+visible.length+' 篇，展開可看推薦理由。':'沒有找到貼切的故事。試試換個說法，或回到上方的閱讀路線。'
    }
-   find.oncompositionstart=()=>{composing=true};
-   find.oncompositionend=()=>{composing=false;filter()};
-   find.addEventListener('input',e=>{if(!composing&&!e.isComposing)filter()});
-   window.addEventListener('pageshow',filter);
+   window.addEventListener('iy-context-ready',()=>{
+     if(!waiting)return
+     if(!composing&&find.value){rendered=undefined;filter()}else if(composing)rendered=undefined
+   });
+   find.addEventListener('compositionstart',()=>{composing=true;expand=false;rendered=undefined});
+   find.addEventListener('compositionend',()=>{composing=false;filter()});
+   find.addEventListener('input',e=>{if(!e.isComposing)filter()});
+   // Keep only the departure row and link on this history entry. A related
+   // story can appear under multiple rows. The browser restores the input.
+   const nav=window.history,key='iyCatalogV1';
+   function depart(e){
+     const a=e.target.closest('a[href]');
+     if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target)return;
+     const row=a.closest('details');
+     if(!row&&a!==route)return;
+     const item={context:expand?edition:null,row:row?$('a.go',row).getAttribute('href'):null,href:a.getAttribute('href')};
+     try{nav.replaceState({...nav.state,[key]:item},'')}catch{}
+   }
+   container.addEventListener('click',depart);
+   route.addEventListener('click',depart);
+   function restore(){
+     const item=nav.state?.[key];
+     if(!item)return;
+     const state={...nav.state};delete state[key];
+     try{nav.replaceState(state,'')}catch{}
+     requestAnimationFrame(()=>{
+       if(item.context&&item.context===edition&&find.value&&!composing&&document.activeElement===document.body){expand=true;rendered=undefined}
+       filter();
+       const value=find.value
+       function returnFocus(){
+       if(composing||find.value!==value)return
+       const row=lookup.get(item.row);
+       const a=item.row===null?route:row&&$$('a[href]',row).find(x=>x.getAttribute('href')===item.href);
+       if(!a||a.getAttribute('href')!==item.href||a.closest('[hidden]')||document.activeElement!==document.body)return;
+       if(row)row.open=true;
+       a.focus({preventScroll:true})
+       }
+       const pending=window.IYSearch?.ready?.()
+       if(waiting&&pending)pending.then(returnFocus);else returnFocus()
+     })
+   }
+   window.addEventListener('pageshow',e=>{
+     if(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')restore();
+     requestAnimationFrame(filter)
+   });
+   window.addEventListener('popstate',restore);
    filter()
  }
 
 
  const read=$('.read'),episodes=$$('.episode'),valid=file=>/^[a-z0-9-]+\/(?:\d\d|index)\.html$/.test(file)
- const saved=()=>Object.values(memory.items).filter(m=>valid(m.file)).sort((a,b)=>b.time-a.time)
+ // Never redirect a saved ID solely because its old file looks valid.
+ const current=new Map()
+ const data=$('#iy-file-ids')
+ if(data)try{
+   if(document.querySelectorAll('#iy-file-ids').length!==1)throw Error()
+   const seen=new Set()
+   for(const row of JSON.parse(data.textContent)){
+     const [id,file]=row
+     if(!Array.isArray(row)||row.length!==2||typeof id!=='string'||typeof file!=='string'||!/^([A-Z])\d+$/.test(id)||!valid(file)||current.has(id)||seen.has(file))throw Error()
+     current.set(id,file);seen.add(file)
+   }
+ }catch{current.clear()}
+ const matches=(id,m)=>!!m?.file&&current.get(id)===m.file
+ if($('#books'))window.IYCurrentStory=matches
+ const saved=()=>Object.entries(memory.items).filter(([id,m])=>matches(id,m)).map(([,m])=>m).sort((a,b)=>b.time-a.time)
  const savedURL=m=>prefix+m.file+(m.pos&&!m.end?'#resume':'')
  function go(m,cls){
    const short=m.file?.startsWith('wednesday/')&&m.short==='瑜珈新手村'?'瑜珈老師走出新手村':m.short
    const a=el('a',short+'　·　'+m.title,cls);a.href=savedURL(m);return a
  }
+ // A saved list can predate a new episode. Count only current catalog entries.
+ const currentBooks=new Map()
+ const published=$('#iy-books')
+ if(published)try{
+   for(const b of JSON.parse(published.textContent))currentBooks.set(b.id,new Set(b.chapters.map(c=>c[1])))
+ }catch{currentBooks.clear()}
  function history(){
    const last=saved()[0],resume=$('#continue')
    if(resume){
@@ -101,10 +178,11 @@
      if(last){const a=go(last,'recent');a.prepend(el('small',last.end?'最近讀過':'繼續閱讀'));a.append(el('b','↗'));resume.replaceChildren(a)}
    }
    for(const book of $$('[data-volume]')){
-     const b=memory.books[book.dataset.volume],bar=$('.meter',book)
-     if(!b)continue
-     const num=saved().filter(x=>x.dir===book.dataset.volume&&x.end).length
-     bar.hidden=false;bar.textContent='已讀 '+num+' / '+b.count+' 篇';bar.style.setProperty('--pct',(100*num/b.count)+'%')
+     const files=currentBooks.get(book.dataset.volume),bar=$('.meter',book)
+     if(!bar)continue
+     if(!files?.size||!memory.books[book.dataset.volume]){bar.hidden=true;continue}
+     const num=new Set(saved().filter(x=>files.has(x.file)&&x.end).map(x=>x.file)).size
+     bar.hidden=false;bar.textContent='已讀 '+num+' / '+files.size+' 篇';bar.style.setProperty('--pct',(100*num/files.size)+'%')
    }
    const start=$('[data-resume]')
    if(start){
@@ -112,6 +190,7 @@
      try{n=n||localStorage.getItem('iy:'+dir)}catch{}
      for(const a of $$('[data-toc]')){
        let m=memory.items[a.dataset.toc]
+       if(m&&m.file!==dir+'/'+a.getAttribute('href'))continue
        if(m?.end)$('em',a).textContent='✓ '+a.getAttribute('href').slice(0,2)
        if(n+'.html'===a.getAttribute('href')){
          start.textContent='繼續閱讀第 '+n+' 回 →'
@@ -140,7 +219,11 @@
    }
    block('最近閱讀',saved(),'讀過的篇章會出現在這裡。')
    block('收藏的故事',saved().filter(m=>m.star),'在故事上方按「收藏本篇」，下次就能回來。')
-   block('喜歡的句子',memory.quotes.filter(q=>valid(q.file)),'在貼文中選取文字，按「收藏這句」。')
+   const activeItems=saved()
+   const activeQuotes=memory.quotes.filter(q=>q?.id?matches(q.id,q):activeItems.some(m=>m.file===q?.file&&m.title===q.title))
+   if(activeItems.length!==Object.keys(memory.items).length||activeQuotes.length!==memory.quotes.length)
+     shelf.append(el('p','部分舊紀錄無法與目前篇章核對，已保留在裝置上。'))
+   block('喜歡的句子',activeQuotes,'在貼文中選取文字，按「收藏這句」。')
    const a=el('a','從一個問題開始讀 →','go');a.href='explore.html';shelf.append(a)
    const counts=[['閱讀篇次',memory.stats.open||0],['讀到篇末',memory.stats.finish||0],['點下一回',memory.stats.next||0],['延伸閱讀',memory.stats.cross||0],['展開貼文',memory.stats.post||0],['使用分享功能',memory.stats.share||0],['進入課程頁',memory.stats.class||0],['點選私訊',memory.stats.contact||0]]
    const stats=$('#stats');stats.replaceChildren()
@@ -167,12 +250,16 @@
  if(!read)return
  let active,mode='both',ready=false,frame=0,delay,done=new Set(),visited=new Set()
  const dir=read.dataset.book,bar=$('#progress'),mark=$('#mark'),linkPost=$('.to-post')
- const item=ep=>memory.items[ep.dataset.key]
+ const item=ep=>{
+   const m=memory.items[ep.dataset.key]
+   return m?.file===ep.dataset.file?m:undefined
+ }
  const maxLength=ep=>Math.max(1,$('.finish',ep).getBoundingClientRect().top-ep.getBoundingClientRect().top-innerHeight*.5)
  function remember(ep){
    const {key:id,title,file,n,short}=ep.dataset
    memory.items[id]||={title,file,short,dir,pos:0}
    const m=item(ep)
+   if(!m)return {}
    m.time=Date.now();memory.books[dir]={count:+read.dataset.count,n}
    if(!visited.has(id)){visited.add(id);stat('open')}
    try{localStorage.setItem('iy:'+dir,n)}catch{}
@@ -216,6 +303,7 @@
  }
  linkPost.onclick=e=>{e.preventDefault();if(mode==='pic')setMode('both');const d=$('details',active);d.open=true;d.scrollIntoView();stat('post')}
  mark.onclick=()=>{
+   if(memory.items[active.dataset.key]&&!item(active)){note('舊書籤與此篇不符，已保留原紀錄');return}
    const m=remember(active);m.star=!m.star;save();refresh()
    note(!local?'瀏覽器無法保存書籤':m.star?'已加入我的書籤':'已取消收藏')
  }
@@ -245,7 +333,7 @@
    if(!selection)return
    const {ep,t}=selection,{title,file,short}=ep.dataset
    if(t.length>250){note('請選取 250 字以內的句子');return}
-   if(!memory.quotes.some(x=>x.quote===t&&x.file===file))memory.quotes.unshift({title,file,short,quote:t})
+   if(!memory.quotes.some(x=>x?.quote===t&&x.file===file&&(!x.id||x.id===ep.dataset.key)))memory.quotes.unshift({id:ep.dataset.key,title,file,short,quote:t})
    save();window.getSelection().removeAllRanges();picker.hidden=true;note(local?'已收藏到我的書籤':'瀏覽器無法保存摘句')
  }
  const dialog=$('dialog'),panels=$$('.panel'),pic=$('img',dialog),[close,prev,next]=$$('button',dialog)

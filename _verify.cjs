@@ -3,6 +3,12 @@ const old=process.env.SNAPSHOT ? JSON.parse(fs.readFileSync(process.env.SNAPSHOT
 const all=fs.readdirSync('.',{recursive:true}).filter(x=>x.endsWith('.html')&&!x.startsWith('.')&&!x.startsWith('node_modules')).map(x=>x.replaceAll('\\','/'))
 const root='https://ironpao-jpg.github.io/'
 const get=f=>fs.readFileSync(f,'utf8').replace(/\r/g,'')
+const gate=require('./_integrity.cjs')
+const stats=gate.audit(get,all.filter(f=>f!=='time/play/index.html'))
+console.log(stats,require('./_teacher.cjs').verifyFiles())
+const revision=gate.checkRevision()
+const contextVersion=require('./_context.cjs').verify(get)
+console.log('checked public search supplement',contextVersion)
 let errors=[],refs=0
 for(const f of all){
  const data=get(f)
@@ -23,7 +29,8 @@ for(const f of all){
  const orig=old[f]?.replace(/\r/g,'')
  if(data.includes('id="post"')){if(orig){
    a(data.includes(orig.slice(orig.indexOf('<details open id='),orig.indexOf('<div class="turn"')).trim()),f+' content')
-   a.deepEqual([...data.matchAll(/<a href="([^"]+)" aria-label="放大/g)].map(m=>m[1]),[...orig.matchAll(/<a href="([^"]+)" aria-label="放大/g)].map(m=>m[1]))
+   const comics=s=>gate.panels(s).map(a=>[gate.attr(a.split('>')[0],'href'),gate.attr(a.match(/<img\b[^>]*>/)[0],'alt')])
+   a.deepEqual(comics(data),comics(orig),f+' panels')
    }
    const rr=[...data.matchAll(/class="reason" href="\.\.\/([^"]+)"/g)]
    a(rr.length>=2)
@@ -105,7 +112,24 @@ for(const f of ['about.html','classes.html']){
  await click('.reason');a(!p.url().includes('gita/'));await visit('explore.html');await loc('#find').fill('倒立');a((await p.locator('.catalog details:visible').count())>1)
  await visit('gita/all.html#ep09');await p.waitForFunction(()=>localStorage.getItem('iy:gita')==='09');await click('.to-post');a(await loc('#post09').isVisible());await click('button[data-mode="text"]');await p.waitForFunction(()=>localStorage.getItem('iy:gita')==='09')
  await visit('gita/index.html');a((await loc('[data-resume]').textContent()).includes('09'))
- for(const f of all){await visit(f);await check(f)}
+ let singles=0,joined=0
+ for(const f of all){
+   await visit(f);await check(f)
+   const actual=await p.locator('a.panel').evaluateAll(ns=>ns.map(a=>[a.getAttribute('href'),a.querySelector('img')?.getAttribute('alt')]))
+   const declared=gate.panels(get(f)).map(s=>[gate.attr(s.split('>')[0],'href'),gate.attr(s.match(/<img\b[^>]*>/)[0],'alt')])
+   a.deepEqual(actual,declared,f+' DOM panels')
+   if(f.endsWith('/all.html'))joined+=actual.length;else singles+=actual.length
+ }
+ a.equal(singles,stats.single);a.equal(joined,stats.joined)
+ console.log('DOM panels',singles,joined)
+ for(const [f,s] of [['index.html','a[href="time/play/"]'],['time/index.html','a[href="play/"]'],['time/all.html','a[href="play/"]'],['time/14.html','a[href="play/"]']]){
+   for(let i=0;i<(f==='index.html'?2:1);i++){
+    await visit(f);await p.locator(s).nth(i).click()
+    await p.waitForURL(root+'time/play/')
+    a((await loc('#stage h1').innerText()).includes('這一程我送你'))
+    await click('#left a');await p.waitForURL(/index\.html$/)
+   }
+ }
  await visit('time/play/')
  a((await loc('#stage h1').innerText()).includes('這一程我送你'))
  a.equal(await loc('#left a').getAttribute('href'),'../../index.html')
@@ -122,6 +146,6 @@ for(const f of ['about.html','classes.html']){
    a.deepEqual(await hits('手放到地上，三角式就做對了嗎？'),['triangle/03.html','triangle/06.html','triangle/07.html','gita/08.html'])
  }
 
- console.log('errors',errors);a(!errors.length)
+ console.log('errors',errors);a(!errors.length);a.equal(gate.checkRevision(),revision)
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

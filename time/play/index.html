@@ -626,7 +626,7 @@ const tuesdayTales = (function(){
    return [...new Set(keys.filter(k=>all.includes(k)&&stories[k]))];
  }
  const title=(k)=>stories[k].title;
- const first=(k)=>k==='jb'?'J. Brown':stories[k].name.split(' ')[0];
+ const first=(k)=>stories[k].name==='J. Brown'?'J. Brown':stories[k].name.split(' ')[0];
  const icon = paths=>'<svg aria-hidden="true" class="tyIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';
  const book=icon('<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/>');
  const caret=icon('<path d="m9 6 6 6-6 6"/>');
@@ -696,6 +696,7 @@ const tuesdayTales = (function(){
  }
  function mark(k,main){
    opened.add(k);
+   // Card history is for navigation and suggestion deduplication only, never dialogue.
    if(main)s.read7=[...(s.read7||[]).filter(id=>id!==k),k];
    if(k!==latest9){previous9=latest9;latest9=k}
    for(const b of document.querySelectorAll('.tyNote[data-story="'+k+'"]')){
@@ -1457,22 +1458,6 @@ function previous7(){
  };
  return lines[s.theme][a.a.findIndex(v=>v[0]===z[0]?.[0])]||a.recognize
 }
-function memory7(line){
- const keys=s.read7||[],t=s.theme;
- if(t==='practice'&&(s.cue===1||s.sent))return line;
- const pair=arcs[t]?.pair||['cathy','marque'];
- if(pair.every(k=>keys.slice(-2).includes(k)))return ({
-  sub:'有人幫了一回忙，有人先找好能接手的夥伴。下次手機一響，你想怎麼回？',
-  rest:'一個先安頓好手機，一個得在兩堂課中間找時間休息。你想把哪段時間留下來？',
-  teach:'你剛剛也去後排坐了一下。換你站回前面，想從哪一句開始？',
-  class:'溫哥華有人去爬山。Kino 在邁阿密那堂，只來了一位老朋友。換作你，這堂課怎麼上？',
-  income:'兩位老師都留著白天的工作。換成你，最想先替自己留住什麼？',
-  practice:'Cathy 下課才練，Marque 卻覺得下課後更難空出兩個鐘頭。換成你的星期二，想把時間留在哪裡？'
- })[t];
- // A scene can offer a story from another shelf. Follow the last main card actually read.
- const book=keys.at(-1);
- return book?'你讀的那篇〈'+stories[book].title+'〉裡，有沒有哪一小段，你也想試試看？':line
-}
 function matchingBook7(theme,index){
  return ({sub:['p1','sub5','cover'],rest:['night','shan','jo'],teach:['p9','vah','clay'],class:['kino','lin','jb'],income:['me','p7','job']})[theme][index]
 }
@@ -1499,7 +1484,7 @@ function arc7(){
  case 'replay7':return page('你走過的這一圈','怎麼又回來了？',loop7('replay'),talk(s.repeat7===1?'我知道。你剛才做的每個決定，都有你的理由。':previous7(),a.recognize)+choices(btn('再來一次，我想換個做法。','cut7'),btn('其他老師也有過嗎？','listen7'),btn('我受不了了，直接給我個建議。','help7'))+tail(tiny('先陪我坐一會兒。',pause)),'loop');
  case 'listen7':return page('船上的故事','你想先聽哪一個？',pic('open8','船上的木盒'),talk(a.contrast)+storyBox(a.pair)+choices(primary('換我來試試看。','cut7'),btn('打開木盒，再聽一位。',()=>openChest8(t)))+tail(tiny('今天先聽到這裡。',pause)));
  case 'cut7':{
-  const line=memory7('點一把剪刀，或直接選你想試的那一句。');
+  const line='點一把剪刀，或直接選你想試的那一句。';
   return page('再來一次','想從哪裡改起？',loop7('choice'),talk(line)+choices(...a.ways.map((w,i)=>attachStory(btn(w[0],()=>chooseWay7(i)),matchingBook7(t,i))))+tail(tiny('這次先不剪。',pause)),'loop decisions7')
  }
  case 'help7':return page('船夫放下槳','好。先做一件就好',pic(a.ways[0][4]),talk(a.advice)+choices(primary('好，讓我試一次。',()=>chooseWay7(0)),btn('不太適合我，看看別的方法。','cut7'),btn('今天先陪我坐一下。',pause))+storyLinks([a.ways[0][5]]));
@@ -1562,7 +1547,6 @@ const last='下週二早上十點',msg='老師，不好意思這麼晚打擾你�
 const boot={at:'start',kind:0,accept:-1,route:'',what:'',move:'',shift:0,loop:false};
 let s={...boot}, stack=[s], pos=0, events=[], activeLayer=null, lastFocus, onClose, key='tue'+Date.now(), seen=false;
 const memo='ironyogai.ferry.old-timetable.read';
-try{seen=!!localStorage.getItem(memo)}catch{}
 try{history.replaceState({key,pos},'');history.scrollRestoration='manual'}catch{}
 function go(to,extra={}){
  if(layer.open){closeLayer(()=>go(to,extra));return}
@@ -1723,7 +1707,7 @@ function crossing(){
  case 'snooze':return page('星期二早上','再五分鐘就好','x3',scene('翻開備課本的時候十點多。再看一次，已經十二點半。','鬧鐘響了兩次。你再睜眼，得出門代課了。')+talk('我以前的鬧鐘，最常練的也是這一招。')+choices(primary('那……下星期呢？','again'),btn('我想把昨天晚上重過一次。','early'))+storyLinks(['night']));
  case 'circle':return page('你走過的這一週','欸，怎麼又回來了？',orbit('replay'),talk('我老想，忙完這週就能練了。','後來才發現……下禮拜也有七天。')+choices(btn('我好像真的一直在繞圈圈。','choice',{cue:0}),btn('可是，這些事我都得做啊。','choice',{cue:1}),btn('其他老師也會這樣嗎？','others'),btn('那我可以怎麼走出去？','choice',{cue:2})),'loop');
  case 'others':return page('船板下的小木盒','你想先聽誰的？',pic('open8','船上的木盒'),talk('有啊。Cathy 教完才練，Marque 教完反而更難留時間。','同樣一件事，兩個人的答案差這麼多。')+storyBox(['cathy','marque',s.move==='after'?'jo':'ruth'])+choices(primary('我也想試個不同的安排。','choice',{cue:3}))+tail(tiny('再聽幾位老師的故事',ops.library,book),tiny('先陪我坐一下',()=>go('quiet'))));
- case 'choice':return page('再過一次星期一','這一次，想改哪裡？',orbit('choice'),talk(memory7([s.sent?'已經答應的照約定。拿舊課表試試，下一次還能怎麼回？':'既然又回來了，這次，我們挑一個地方試試看。',s.move==='after'?'學生有問題，櫃檯缺人，房租也得繳。每件都是真的，才這麼難走出去啊。':'備課、睡覺、付房租，哪一個都是真的。難怪這一格這麼難留。','你不用一次把整圈拆掉。挑一個你想試的地方就好。','換成你的星期二，你想怎麼安排？'][s.cue||0]))+scene('點一把剪刀，或直接選一句。')+choices(attachStory(btn('這堂我不接，十點已經有約了。',()=>pickWay('save')),'p8'),attachStory(btn(afterText,()=>pickWay('after')),rest?'jo':student?'ruth':'cathy'),attachStory(btn(rest?'今晚提早休息。':'試試看，在教課前先練。',()=>pickWay('early')),rest?'night':'marque'),attachStory(btn('我現在真的不能少接這堂課。',()=>pickWay('income')),'job'))+tail(tiny('先不剪，陪我坐一下。',()=>go('quiet'))),'loop');
+ case 'choice':return page('再過一次星期一','這一次，想改哪裡？',orbit('choice'),talk([s.sent?'已經答應的照約定。拿舊課表試試，下一次還能怎麼回？':'既然又回來了，這次，我們挑一個地方試試看。',s.move==='after'?'學生有問題，櫃檯缺人，房租也得繳。每件都是真的，才這麼難走出去啊。':'備課、睡覺、付房租，哪一個都是真的。難怪這一格這麼難留。','你不用一次把整圈拆掉。挑一個你想試的地方就好。','換成你的星期二，你想怎麼安排？'][s.cue||0])+scene('點一把剪刀，或直接選一句。')+choices(attachStory(btn('這堂我不接，十點已經有約了。',()=>pickWay('save')),'p8'),attachStory(btn(afterText,()=>pickWay('after')),rest?'jo':student?'ruth':'cathy'),attachStory(btn(rest?'今晚提早休息。':'試試看，在教課前先練。',()=>pickWay('early')),rest?'night':'marque'),attachStory(btn('我現在真的不能少接這堂課。',()=>pickWay('income')),'job'))+tail(tiny('先不剪，陪我坐一下。',()=>go('quiet'))),'loop');
  case 'save':return page('換個回法','老師，明天早上有空嗎？',phone('', '「好的，謝謝老師！我們再問問看。」'),me(rest?'不好意思，明天早上我有安排了。':'我明天早上十點，已經有課了。')+talk('櫃檯回你了。你現在在想什麼？')+choices(...['還是有點心疼那堂課。','比我想像中容易耶。','突然有點期待明天了。'].map((v,i)=>btn(v,'result',{what:'saved',mood:i}))));
  case 'after':return page('再回到十一點','門邊那顆頭','n03',scene('「老師，不好意思，我可以再問一個問題嗎？」')+talk('她站在門邊，你的墊子還在地上。這次呢？')+choices(btn(later,outcome('later')),btn('好啊，不過只有五分鐘喔。',outcome('five')),btn(rest?'下次早五分鐘到，我們那時聊？':student?'一起去上下一堂？':'要不要陪我一起練？',outcome('with')))+storyLinks(['jo']));
  case 'income':return page('剪刀先放在這裡','這堂，我還是要接','b4',talk('好，那就接。','有位 Dawn 老師，自己開了教室，白天還去上班。下了班，進到自己的教室，反而又有精神了。')+storyLinks(['dawn'])+choices(nearChoice('我也想過，要不要找個副業。','income2',{side:true},'cook'),nearChoice('我喜歡教課，只是不想每堂都得接。','income2',{side:false},'job'),btn('今天先聽到這裡就好。','quiet')));
@@ -1743,7 +1727,11 @@ const oldNotes=[
  ['週二','自己練習','這一格啊……以前最常拿來代課。']
 ];
 function oldPaper(){return '<section class="board old"><h3>那一年的課表</h3>'+oldNotes.map(([at,title],i)=>'<button aria-pressed="'+(s.old===i)+'" class="'+(s.old===i?'on':'')+'" '+bind(()=>{s.old=i;render(true);$('#stage .old .on').focus({preventScroll:true})})+'><span>'+at+'</span>'+title+right+'</button>').join('')+'<small>點一格，聽他說說那一天</small></section>'}
-function turn(){let show=!seen;go('flip',{show})}
+function turn(){
+ // Check when turning, including tabs opened before the first flip elsewhere.
+ if(!seen)try{seen=!!localStorage.getItem(memo)}catch{}
+ go('flip',{show:!seen});
+}
 function edit(){
  let t=s.chosenTime||then,[day,time]=t.split('　');
  return '<form id="change"><div class="formrow"><label>哪一天<select name="day" aria-label="哪一天">'+days.map(d=>'<option '+(day==='星期'+d?'selected':'')+'>星期'+d+'</option>').join('')+'</select></label><label>幾點<input name="time" type="time" required value="'+time+'" aria-label="幾點"></label></div><label style="display:block;margin-top:10px;font-size:15px;color:#d3e8ed">這段時間留給<select class="noteEdit" name="activity">'+noteKinds.map((n,i)=>'<option value="'+i+'" '+(s.kind===i?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="freeLine">寫給自己的話（選填，最多 20 字）<input class="noteEdit" name="myline" maxlength="20" placeholder="我跟自己約了一堂課。" autocomplete="off"></label><div role="alert" class="error"></div><div class="answers"><button class="opt gold" type="submit">寫在便條上'+right+'</button>'+btn('我還沒想好，先留著。','end',{plan:'keep'})+'</div></form>'
@@ -1797,7 +1785,8 @@ function render(stay=false){
  events=[];document.body.className=s.at==='start'?'start':s.at==='again'?'return':['dock','note','edit','end','reveal','write7','gift7'].includes(s.at)?'shore':'';
  $('#left').innerHTML=s.at==='start'?'<a class="brand" href="../../index.html" title="回到瑜珈故事館首頁" aria-label="IronyogAI，回到瑜珈故事館首頁"><img src="../../boatman.webp" alt=""><span>Ironyog<em>AI</em></span></a>':'<a class="brand home-icon" href="../../index.html" title="回到瑜珈故事館首頁" aria-label="IronyogAI，回到瑜珈故事館首頁"><img src="../../boatman.webp" alt=""></a><button data-fn="undo">'+back+'上一句</button><span class="sub">'+(titles7[s.theme]||'')+'</span>';
  stage.dataset.part=s.at;stage.innerHTML=screen();finish8();
- if(s.at==='flip'&&s.show){seen=true;s.show=false;try{localStorage.setItem(memo,'ashore')}catch{}}
+ // Keep the original face on Back/Forward. Only a new turn can choose the other face.
+ if(s.at==='flip'&&s.show&&!seen){seen=true;try{localStorage.setItem(memo,'ashore')}catch{}}
  if(s.at==='end'){paintTicket($('#ticket'),ticketInfo());$('#ticket').setAttribute('aria-label',ticketInfo().blank?'放大留白的船票':ticketInfo().time+'、'+ticketInfo().note+'。'+ticketInfo().line)}
  if(s.at==='edit'){
   const f=$('#change');if(s.draftTime){f.day.value=s.draftDay;f.time.value=s.draftTime;f.activity.value=s.draftKind;f.myline.value=s.draftLine||'';}f.addEventListener('change',()=>{if(f.time.value)stage.querySelector('.paper small').textContent=f.day.value+'　'+f.time.value;stage.querySelector('.paper strong').textContent=noteKinds[f.activity.value]});
@@ -1888,7 +1877,7 @@ const otherDay8=(()=>{
     return page(a.mid[0],'明天的十五分鐘',blank8('備課本　·　第三頁',notes[i],'明天，最後一段', '<i></i><i></i>'),
      me(z[0][0])+scene(z[0][2])+talk('這十五分鐘，你想怎麼帶？')+rows8(a.b,'third7'),'act7 oa8')
    }
-   case 'third7':return page(a.turn[0],'後排有個人，還沒動',pic('tired8','教室的最後一排'),scene(j===2?'昨晚整套都練過一遍。今天，你正想把第一頁口令一口氣念完。':z[1][2],'一隻手舉了起來。「老師，剛剛那個……我們現在要開始做了嗎？」')+talk(s.read7?.includes('jivana')?'還記得 Jivana 在猜什麼嗎？這一回，有人問出口了。':'Jivana 去上課時，也曾經分不清老師在介紹動作，還是已經要跟著做了。','欸，老師。後面那位在等你耶。')+rows8(teacher,'again7'),'act7 oa8');
+   case 'third7':return page(a.turn[0],'後排有個人，還沒動',pic('tired8','教室的最後一排'),scene(j===2?'昨晚整套都練過一遍。今天，你正想把第一頁口令一口氣念完。':z[1][2],'一隻手舉了起來。「老師，剛剛那個……我們現在要開始做了嗎？」')+talk('Jivana 去上課時，也曾經分不清老師在介紹動作，還是已經要跟著做了。','欸，老師。後面那位在等你耶。')+rows8(teacher,'again7'),'act7 oa8');
    case 'again7':{
     const prepared=['試個新變化。','每個細節都講到。','我自己先走過一遍。'][j];
     const pages=flip8('notebook8',record8('備課本　·　第一頁','「'+reply[5]+'」','今天，課後多了這一行。'),record8('昨晚　·　第三頁',prepared,'原來昨晚的我，是這樣打算的。'),['翻到昨天那一頁','翻回第一頁']);
@@ -2084,7 +2073,7 @@ const night8=(()=>{
      const detail=[
        'Adam 早上六點教課。到了傍晚，還得開車穿過大半座城市，再教兩個鐘頭。',
        'Shannon 備課，會先排一堂，再看看每一班要改哪裡。你呢？',
-       s.read7?.includes('night')?'Marque 的手機睡隔壁。你這支，好像還不想睡耶。':'Marque 怕半夜醒來又滑手機，乾脆把手機拿去隔壁房間充電。'
+       'Marque 怕半夜醒來又滑手機，乾脆把手機拿去隔壁房間充電。'
      ][door];
      return page('週四　00:23','明天已經來了',pic(acts[door][3]),scene(acts[door][2])+talk(detail)+storyLinks([acts[door][4]])+switches(later,['play','mat','alarm','lamp'],'nightAct8','third7'),'act7 night8')
     }
@@ -2102,7 +2091,7 @@ const night8=(()=>{
      return page('你走過的這一圈','怎麼又回來了？',loop('replay'),talk(s.repeat7===1?'嗯。白天都分給別人了，晚上哪捨得睡。':reason,'一天裡頭，哪一段才算你自己的？')+choices(btn('再來一次，我想換個做法。','cut7'),btn('其他老師也有過嗎？','listen7'),btn('我受不了了，直接給我個建議。','help7'))+tail(tiny('先陪我坐一會兒。',pause)),'loop')
     }
     case 'cut7':
-     return page('再來一次','想從哪裡改起？',loop('choice'),talk(memory7('點一把剪刀，或直接選你想試的那一句。'))+choices(...a.ways.map((w,i)=>attachStory(btn(w[0],()=>chooseWay7(i)),matchingBook7('rest',i))))+tail(tiny('這次先不剪。',pause)),'loop decisions7');
+     return page('再來一次','想從哪裡改起？',loop('choice'),talk('點一把剪刀，或直接選你想試的那一句。')+choices(...a.ways.map((w,i)=>attachStory(btn(w[0],()=>chooseWay7(i)),matchingBook7('rest',i))))+tail(tiny('這次先不剪。',pause)),'loop decisions7');
     case 'try7':{
      const w=a.ways[s.via7], books=[['p13','night'],['shan','vah'],['jo','adam']][s.via7];
      const detail=['Marque 的手機在隔壁房間充電。早上鬧鐘一響，得下床走過去才能關。','Shannon 建議先備好一堂課，再看看各班得調整哪裡。','Jo 有時候不知道怎麼跟學生說再見，只好搬出「我還有下一堂課」。'][s.via7];

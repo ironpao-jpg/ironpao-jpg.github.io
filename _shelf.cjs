@@ -46,9 +46,9 @@ function searchHead(list){
     return files.get(k)
   })])
   const json=(id,value)=>'<script type="application/json" id="'+id+'">'+JSON.stringify(value).replace(/</g,'\\u003c')+'</script>\n'
-  return json('iy-books',data)+json('iy-trails',trails)+'<script defer src="story-search.js?v=iy-1231c"></script>\n'
+  return json('iy-books',data)+json('iy-trails',trails)+'<script defer src="story-search.js?v=iy-r35"></script>\n'
 }
 exports.searchHead=searchHead
 exports.shelfHead=list=>'<link rel="stylesheet" href="shelf.css?v=iy-1231c">\n'+searchHead(list)+
-  '<script defer src="shelf.js?v=iy-1231c"></script>\n'
+  '<script defer src="shelf.js?v=iy-r35"></script>\n'
 

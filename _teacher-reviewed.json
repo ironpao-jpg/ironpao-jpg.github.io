@@ -199,5 +199,22 @@
       "2014",
       "中正盃合氣道冠軍"
     ]
-  ]
+  ],
+  "sourceSha256": "21cf98a6d6400f6a347706164bd4a6836765b70d6a7e320adea1514ca39486f6",
+  "offlineSha256": "7d0600fad3464a6ffa4edf4c8c0b80411213c3e588efbccc1df289095a23e952",
+  "shareSha256": "d43bb006a4d2e4cb367df7a174d8ce654b1d587c4cbd25adf01b9c3016f22a0a",
+  "files": {
+    "about.html": "5736b41ea79a5fa659f08f6933e43f71f97885c3780a27a2704109b0b643cc54",
+    "Andy-B-Moonlight.jpg": "b920a9119a4f3fc654a6cdb9d3d87df6857c2c2fc0ec20ef96222119ea9ac893",
+    "andy-harbor.webp": "4d60a2b0b5ff47cd95b2cf769f5c28a07b7aca1d4c907e004dbb14c149646c1e",
+    "andy-lake.webp": "7fd7cd4ede0dc1208cc2b55e636ef2ba1fecd7e61df9aef3c2ac936d999f6680",
+    "Andy-Lin-CV.pdf": "589d30e7eeb7f89299abce19d08667b8fd5145f1e32a03691b0bccc2956b5417",
+    "Andy-Lin.vcf": "1556571c48e59acc9447281d7b6f4d630657b3128a73c3263900a8ab072a4863",
+    "andy-night.webp": "ec73ae8d8d410a046353ca4b1f37b3333412f564a79a160271c2fa03cd57f4d6",
+    "andy-practice.webp": "24d159e5f6f8aa97e1e30abaa6a5f11614e5b79a9a98a51c58425cd1de2fa9ec",
+    "boatman.webp": "dcd5f33d016dc9a750f77209c742223a6bd2b92ccd1550dcf3f18ce0c86a9ca9",
+    "resume.webp": "54a746e1be0c99bbe111f8ee42bbe61324a00cac57a90d44685a1bb59392de54",
+    "teacher-ink.js": "2987d5e35d07335763cdde8f145ded064a9e9a9b5e491b58d214961c9599e62b",
+    "yoga-river.webp": "4d2a398ee5ed3ff83a63006d2c9d6b98b344c7e432e095523885eeffc2f80e7b"
+  }
 }
