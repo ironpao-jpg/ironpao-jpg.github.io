@@ -135,21 +135,48 @@ for(const f of ['about.html','classes.html']){
  a.equal(await loc('#left a').getAttribute('href'),'../../index.html')
  await click('#left a')
  await p.waitForURL(/index\.html$/)
- a.deepEqual(await p.locator('#books [data-volume]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.volume).slice(0,3)),['wednesday','first-class','time'])
- const shelfSets={必讀:['wednesday','first-class','time'],練動作:['mat','triangle','simple'],當老師:['wednesday','time','church'],聊日常:['first-class'],讀哲學:['gita']}
+ // One row per volume, checked against the independently reviewed list.
+ const plan=[
+  ['wednesday','當老師',8],['first-class','聊日常',13],['time','當老師',14],
+  ['mat','練動作',8],['triangle','練動作',8],['simple','練動作',6],
+  ['gita','讀哲學',13],['church','當老師',1],['moments','聊日常',6]
+ ]
+ const must=['wednesday','first-class','time']
+ const publishedOrder=p.locator('script[src^="shelf.js?"]')
+ a.equal(await publishedOrder.count(),1)
+ a.equal(await publishedOrder.getAttribute('data-recommended'),must.join(' '),'independent reading order')
+ const allVolumes=plan.map(r=>r[0]), totals=new Map(plan.map(([id,,count])=>[id,count]))
+ const labels=['全部','必讀','聊日常','練動作','當老師','讀哲學']
+ a.equal(new Set(allVolumes).size,allVolumes.length)
+ a(plan.every(([,category])=>labels.slice(2).includes(category)))
+ a.equal(new Set(must).size,must.length);a(must.every(id=>totals.has(id)))
  a.equal(await p.getByRole('link',{name:'打開故事櫃',exact:true}).getAttribute('href'),'#books')
- for(const [name,volumes] of Object.entries(shelfSets)){
-   await p.getByRole('button',{name,exact:true}).click()
-   a.deepEqual(await p.locator('#books [data-volume]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.volume)),volumes,name)
+ a.deepEqual(await p.locator('#books .sh-tabs button').allTextContents(),labels)
+ const expectations=await p.locator('#iy-books').evaluate(el=>JSON.parse(el.textContent))
+ a.deepEqual(expectations.map(t=>t.id),allVolumes,'full catalog')
+ for(const [i,[id,category,n]] of plan.entries()){
+   a.deepEqual(expectations[i].categories,[...(must.includes(id)?['必讀']:[]),category],id)
+   a.deepEqual(expectations[i].chapters.map(c=>c[1]),Array.from({length:n},(_,j)=>id+'/'+(n===1?'index':String(j+1).padStart(2,'0'))+'.html'),id+' destinations')
  }
- await p.getByRole('button',{name:'必讀',exact:true}).click()
- a.deepEqual(await p.locator('#books [data-volume]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.volume).slice(0,3)),['wednesday','first-class','time'])
+ for(const name of labels){
+   const expected=name==='全部'?allVolumes:name==='必讀'?must:plan.filter(row=>row[1]===name).map(row=>row[0])
+   await p.locator('#books .sh-tabs').getByRole('button',{name,exact:true}).click()
+   a.equal(await p.locator('#books .sh-count').textContent(),expected.length+' 部 · '+expected.reduce((sum,id)=>sum+totals.get(id),0)+' 篇')
+   const next=p.locator('#books .sh-pages [aria-label="下一頁"]')
+   for(let i=0;i<expected.length;i+=8){
+     if(i)await next.click()
+     const actual=await p.locator('#books [data-volume]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.volume))
+     a.deepEqual(actual,expected.slice(i,i+8),name+' at '+i)
+     a.equal(await next.isVisible()&&await next.isEnabled(),i+8<expected.length,name+' next')
+   }
+ }
  for(const f of ['index.html','explore.html']){
    await visit(f)
    const hits=q=>p.evaluate(q=>window.IYSearch.search(q).results.map(m=>m.file),q)
    a.equal((await hits('初學者')).length,13)
    a.deepEqual(await hits('第一次上瑜珈課'),await hits('新手必學瑜珈禮儀'))
-   a.equal((await hits('新手必學瑜珈禮儀')).length,13)
+   a.deepEqual(await hits('新手必學瑜珈禮儀'),Array.from({length:13},(_,i)=>'first-class/'+String(i+1).padStart(2,'0')+'.html'))
+   a.deepEqual(await hits('練瑜珈的時候'),Array.from({length:6},(_,i)=>'moments/'+String(i+1).padStart(2,'0')+'.html'))
    a.deepEqual(await hits('晚到'),['first-class/02.html'])
    a.deepEqual(await hits('手放到地上，三角式就做對了嗎？'),['triangle/03.html','triangle/06.html','triangle/07.html','gita/08.html'])
  }

@@ -30,6 +30,7 @@ const primary = {
   mat:'練動作', triangle:'練動作', simple:'練動作',
   gita:'讀哲學', church:'當老師', moments:'聊日常'
 }
+if([...recommended].some(id=>!Object.hasOwn(primary,id)||!/^[a-z0-9-]+$/.test(id)))throw Error('Invalid reading list')
 function groups(id){
   if(!primary[id]) throw Error('Choose a primary shelf for '+id)
   return recommended.has(id) ? ['必讀',primary[id]] : [primary[id]]
@@ -55,5 +56,5 @@ function searchHead(list){
 }
 exports.searchHead=searchHead
 exports.shelfHead=list=>'<link rel="stylesheet" href="shelf.css?v=iy-shelf-0101a">\n'+searchHead(list)+
-  '<script defer src="shelf.js?v=iy-shelf-0101a"></script>\n'
+  '<script defer data-recommended="'+[...recommended].join(' ')+'" src="shelf.js?v=iy-shelf-r42"></script>\n'
 

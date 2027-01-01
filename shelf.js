@@ -16,6 +16,15 @@ const books=nodes.map(n=>{
  return catalog.find(b=>b.id===id) || {id,title,short:title,alias:'',topic:'',categories:[],chapters:[]}
 });
 const known=books.every(b=>b.chapters.length>0);
+const orderedIds=document.currentScript?.dataset.recommended?.trim().split(/\s+/)||[];
+const recommendedBooks=books.filter(b=>b.categories.includes('必讀'));
+const must=[...recommendedBooks];
+const rank=new Map(orderedIds.map((id,i)=>[id,i]));
+// Reorder only when membership agrees. Cached older HTML can still use its own catalog.
+if(rank.size===must.length&&rank.size===orderedIds.length&&must.every(b=>rank.has(b.id)))must.sort((a,b)=>rank.get(a.id)-rank.get(b.id));
+const cardFor=new Map(books.map((b,i)=>[b,nodes[i]]));
+const needsSort=must.some((b,i)=>recommendedBooks[i]!==b);
+let inReadingOrder=false;
 const make=(tag,c,t)=>{const el=document.createElement(tag);if(c)el.className=c;if(t!=null)el.textContent=t;return el};
 const link=(href,c,t)=>{const a=make('a',c,t);a.href=href;return a};
 const paths={
@@ -34,7 +43,7 @@ function control(name,key,fn){
  const b=make('button','sh-btn');b.type='button';b.setAttribute('aria-label',name);b.title=name;
  if(key)b.append(icon(key));b.addEventListener('click',fn);return b
 }
-const categories=['全部','必讀','練動作','當老師','聊日常','讀哲學'];
+const categories=['全部','必讀','聊日常','練動作','當老師','讀哲學'];
 const dataKey='iyShelfV2';
 let saved={};
 try{saved=history.state?.[dataKey]||{}}catch{}
@@ -81,7 +90,14 @@ const sheet=make('section','sh-sheet');panel.append(sheet);
 const close=control('關閉目錄','close',()=>panel.close());
 close.autofocus=true;
 panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
-panel.addEventListener('close',()=>{document.documentElement.classList.remove('sh-lock');if(openBook)openBook.focus({preventScroll:true});openBook=null});
+panel.addEventListener('close',()=>{
+ // A previous close can arrive after a second dialog has opened.
+ if(panel.open)return;
+ document.documentElement.classList.remove('sh-lock');
+ const origin=openBook;openBook=null;
+ // Native dialog focus restoration may already have run. Respect a newer choice.
+ if(origin?.isConnected&&document.activeElement===document.body&&!origin.closest('[hidden]'))origin.focus({preventScroll:true})
+});
 const labelText=label.querySelector('h2');
 tools.append(find,switcher);
 label.replaceChildren(labelText,amount,tools);
@@ -129,7 +145,8 @@ function showBook(b,node){
  const top=make('div','sh-topline');const byline=link(node.getAttribute('href'),'sh-toc',b.chapters.length===1?'單篇故事':'系列首頁');
  byline.prepend(icon('turn'));top.append(byline,close);
  sheet.replaceChildren(top,hero,actions,chapters);
- panel.showModal();sheet.scrollTop=0;document.documentElement.classList.add('sh-lock');close.focus({preventScroll:true})
+ // Preserve the actual opener for native focus restoration, including touch.
+ node.focus({preventScroll:true});panel.showModal();sheet.scrollTop=0;document.documentElement.classList.add('sh-lock');close.focus({preventScroll:true})
 }
 for(const [i,node] of nodes.entries()){
  const b=books[i];
@@ -156,7 +173,14 @@ function remember(focus=''){
 }
 function render(){
  rendered=query.value;
- const visible=books.filter(b=>group==='全部'||b.categories.includes(group));
+ const useList=group==='必讀';
+ const visible=useList?must:books.filter(b=>group==='全部'||b.categories.includes(group));
+ // Keep keyboard order and visual order identical. Restore the overview on exit.
+ if(needsSort&&inReadingOrder!==useList){
+  const sequence=useList?must:books;
+  for(const b of sequence)grid.insertBefore(cardFor.get(b),feature);
+  inReadingOrder=useList
+ }
  const hit=window.IYSearch.search(query.value,group,expand);
  const {results,active:searching,route,pending,offer,unavailable}=hit;
  proof.textContent=window.IYSearch.contextText?.(hit)||'';proof.hidden=!proof.textContent;
