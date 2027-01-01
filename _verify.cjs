@@ -136,12 +136,20 @@ for(const f of ['about.html','classes.html']){
  await click('#left a')
  await p.waitForURL(/index\.html$/)
  a.deepEqual(await p.locator('#books [data-volume]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.volume).slice(0,3)),['wednesday','first-class','time'])
- await p.getByRole('button',{name:'剛入門',exact:true}).click()
+ const shelfSets={必讀:['wednesday','first-class','time'],練動作:['mat','triangle','simple'],當老師:['wednesday','time','church'],聊日常:['first-class'],讀哲學:['gita']}
+ a.equal(await p.getByRole('link',{name:'打開故事櫃',exact:true}).getAttribute('href'),'#books')
+ for(const [name,volumes] of Object.entries(shelfSets)){
+   await p.getByRole('button',{name,exact:true}).click()
+   a.deepEqual(await p.locator('#books [data-volume]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.volume)),volumes,name)
+ }
+ await p.getByRole('button',{name:'必讀',exact:true}).click()
  a.deepEqual(await p.locator('#books [data-volume]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.volume).slice(0,3)),['wednesday','first-class','time'])
  for(const f of ['index.html','explore.html']){
    await visit(f)
    const hits=q=>p.evaluate(q=>window.IYSearch.search(q).results.map(m=>m.file),q)
    a.equal((await hits('初學者')).length,13)
+   a.deepEqual(await hits('第一次上瑜珈課'),await hits('新手必學瑜珈禮儀'))
+   a.equal((await hits('新手必學瑜珈禮儀')).length,13)
    a.deepEqual(await hits('晚到'),['first-class/02.html'])
    a.deepEqual(await hits('手放到地上，三角式就做對了嗎？'),['triangle/03.html','triangle/06.html','triangle/07.html','gita/08.html'])
  }

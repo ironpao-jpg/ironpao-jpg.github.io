@@ -139,6 +139,7 @@ function audit(get,paths){
   assert(b.chapters.length<100,'review the 3-digit reader before adding chapter 100')
   if(b.id==='time')assert.equal(b.chapters.length,14,'review bonus labels before extending this series')
   assert(b.categories?.length&&b.categories.every(k=>groups.includes(k))&&new Set(b.categories).size===b.categories.length,'missing or unknown category '+b.id)
+  assert.equal(b.categories.filter(k=>k!=='必讀').length,1,'exactly one primary shelf required for '+b.id)
   assert(mapping.has(b.id)&&b.chapters.length&&Array.isArray(b.categories))
   assert([b.title,b.short,b.topic,b.alias,...b.categories].every(s=>typeof s==='string'))
   for(const [i,c] of b.chapters.entries()){

@@ -162,7 +162,7 @@
  const saved=()=>Object.entries(memory.items).filter(([id,m])=>matches(id,m)).map(([,m])=>m).sort((a,b)=>b.time-a.time)
  const savedURL=m=>prefix+m.file+(m.pos&&!m.end?'#resume':'')
  function go(m,cls){
-   const short=m.file?.startsWith('wednesday/')&&m.short==='瑜珈新手村'?'瑜珈老師走出新手村':m.short
+   const short=m.file?.startsWith('first-class/')?'新手必學瑜珈禮儀':m.file?.startsWith('wednesday/')&&m.short==='瑜珈新手村'?'瑜珈老師走出新手村':m.short
    const a=el('a',short+'　·　'+m.title,cls);a.href=savedURL(m);return a
  }
  // A saved list can predate a new episode. Count only current catalog entries.

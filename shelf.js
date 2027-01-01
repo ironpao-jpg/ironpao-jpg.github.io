@@ -34,10 +34,12 @@ function control(name,key,fn){
  const b=make('button','sh-btn');b.type='button';b.setAttribute('aria-label',name);b.title=name;
  if(key)b.append(icon(key));b.addEventListener('click',fn);return b
 }
-const categories=['全部','師生必讀','剛入門','墊上練習','當老師','讀哲學'];
+const categories=['全部','必讀','練動作','當老師','聊日常','讀哲學'];
 const dataKey='iyShelfV2';
 let saved={};
 try{saved=history.state?.[dataKey]||{}}catch{}
+const previousGroups={'師生必讀':'必讀','墊上練習':'練動作'};
+if(previousGroups[saved.group])saved={...saved,group:previousGroups[saved.group]};
 let list=saved.mode==='list',group=categories.includes(saved.group)?saved.group:'全部',page=Number.isInteger(saved.page)?saved.page:0;
 let cap=8,openBook=null;
 const tools=make('div','sh-tools');
@@ -134,6 +136,7 @@ for(const [i,node] of nodes.entries()){
  const name=node.querySelector('strong');
  name.textContent=b.short;
  if(b.id==='wednesday')name.replaceChildren(make('span','sh-break','瑜珈老師'),make('span','sh-break','走出新手村'));
+ if(b.id==='first-class'&&b.short==='新手必學瑜珈禮儀')name.replaceChildren(make('span','sh-break','新手必學'),make('span','sh-break','瑜珈禮儀'));
  if(b.id==='time')name.replaceChildren(make('span','sh-break','瑜珈老師的'),make('span','sh-break','惡性循環'));
  if(b.chapters.length)node.querySelector('.caption > span').textContent=bookCount(b);
  node.querySelector('.caption b').replaceChildren(icon('next'));

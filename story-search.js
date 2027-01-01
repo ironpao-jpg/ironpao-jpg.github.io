@@ -44,7 +44,7 @@
        weight=route[1].indexOf(file);
        if(weight<0)continue;
        why='主題路線';
-     }else if(raw===norm(b.title)||raw===norm(b.short)){weight=-1;why='系列'}
+     }else if(raw===norm(b.title)||raw===norm(b.short)||(b.id==='first-class'&&raw==='第一次上瑜珈課')){weight=-1;why='系列'}
      else if(terms.every(q=>name.includes(q))){why='篇名'}
      else if(terms.every(q=>series.some(s=>s.includes(q)))){weight=1;why='系列與分類'}
      else if(terms.every(q=>[name,...body,...series].some(s=>s.includes(q)))){weight=2;why='內容與標籤'}

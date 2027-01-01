@@ -141,7 +141,7 @@ html.sh-lock{overflow:hidden}
  #books[data-mode=grid] .book .art{margin-bottom:18px}
  #books[data-mode=grid] .book .caption strong{font-size:clamp(14px,3.7vw,16px);letter-spacing:0;line-height:1.38}
  #books[data-mode=grid] .book .caption span{margin-top:2px;font-size:12px}
- #books[data-mode=grid] .book[data-volume="first-class"] strong{min-height:2.76em;display:flex;align-items:center;justify-content:center}
+ #books[data-mode=grid] .book[data-volume="first-class"] strong{display:flex;align-items:center;flex-direction:column}
  #books[data-mode=grid] .book[data-volume="wednesday"] strong,#books[data-mode=grid] .book[data-volume="time"] strong{display:flex;align-items:center;flex-direction:column}
  #books[data-mode=grid] .sh-feature{display:flex}
  #books[data-mode=grid]:has(.sh-feature:not([hidden])) .pick{display:none}
@@ -191,4 +191,9 @@ html.sh-lock{overflow:hidden}
  .iy-large #books .caption strong{white-space:normal;overflow-wrap:anywhere}
  .iy-large #books .sh-hero{grid-template-columns:1fr}
  .iy-large #books .sh-hero>.art{display:none}
+}
+
+/* The first two controls are collections. The last four are subjects. */
+@media (min-width:721px){
+ #books .sh-tabs .sh-btn:nth-child(3)::before{content:"";position:absolute;top:32%;bottom:32%;left:calc(clamp(25px,3.6vw,48px) * -.5);border-left:1px solid #9dbcd54d}
 }

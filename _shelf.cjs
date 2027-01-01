@@ -1,7 +1,7 @@
 // 系列代號、資料夾、書名、書架短名、封面、分類、導讀、結尾、邀請
 exports.books = [
 ['W','wednesday','星期三晚上七點','瑜珈老師走出新手村','cover.webp','教室裡外','上了一個小時的瑜珈，搭了三個小時的車。這堂課，接嗎？','下課了。這次，留一個晚上給自己，好嗎？','這個星期二，想留一點時間給自己嗎？'],
-["F","first-class","第一次上瑜珈課","第一次上瑜珈課","01-01-13c416ef4e.webp","新手與教室禮貌","手摸不到腳趾，能不能來上瑜珈課？從第一次推門進來，讀到第二次來的時候，換妳帶人去拿磚。","第二次來上課，妳會站在門的哪一邊？","想先上一次課，再決定下個禮拜要不要來嗎？"],
+["F","first-class","新手必學瑜珈禮儀","新手必學瑜珈禮儀","01-01-13c416ef4e.webp","新手與教室禮貌","手摸不到腳趾，能不能來上瑜珈課？從第一次推門進來，讀到第二次來的時候，換妳帶人去拿磚。","第二次來上課，妳會站在門的哪一邊？","想先上一次課，再決定下個禮拜要不要來嗎？"],
 ['Y','time','瑜珈老師的惡性循環','瑜珈老師的惡性循環','01-01-2913897af.webp','教學與練習','兩個瑜珈老師，一直約不到時間練瑜珈。從一趟基隆代課，談到練習、收入，還有自己的課。','下個禮拜，你想留哪一堂課給自己？','留一點時間，一起練習。'],
 ['A','mat','下次，墊上見。','下次，墊上見。','01-01.webp','身體與選擇','老師說，在下犬式休息五個呼吸。手掌有話想說。','下一次回到墊上，你想先聽聽哪裡的聲音？','星期二晚上，留一點時間給自己。'],
 ['T','triangle','一招三角式，一段江湖事。','一招三角式','cover.jpg','體位法與流派','同一個三角式，換了一位老師，怎麼連手該放哪裡都不一樣？','如果今天沒有人拍照，你的手會放在哪裡？','想帶著你的三角式，來試試不同高度的瑜珈磚嗎？'],
@@ -22,22 +22,26 @@ exports.routes=[
 ]
 
 // Only include published volumes. Stable folder names preserve bookmarks and shared URLs.
-const topics = {
-  wednesday:['師生必讀','剛入門','當老師'],
-  'first-class':['師生必讀','剛入門'],
-  time:['師生必讀','剛入門','當老師'],
-  mat:['剛入門','墊上練習'], triangle:['墊上練習'], simple:['剛入門','墊上練習'],
-  gita:['讀哲學'], church:['當老師','讀哲學']
+// One main shelf per volume. The reading list is a separate selection.
+const recommended = new Set(['wednesday','first-class','time'])
+const primary = {
+  wednesday:'當老師', 'first-class':'聊日常', time:'當老師',
+  mat:'練動作', triangle:'練動作', simple:'練動作',
+  gita:'讀哲學', church:'當老師'
+}
+function groups(id){
+  if(!primary[id]) throw Error('Choose a primary shelf for '+id)
+  return recommended.has(id) ? ['必讀',primary[id]] : [primary[id]]
 }
 const aliases = {
-  wednesday:'瑜珈新手村 新手老師 師資班', 'first-class':'初學者 教室禮儀 新手學生',
+  wednesday:'瑜珈新手村 新手老師 師資班', 'first-class':'第一次上瑜珈課 初學者 教室禮儀 新手學生 瑜珈禮儀 純聊天',
   time:'接課 教課 跑課 瑜珈老師', mat:'墊子 課堂', triangle:'江湖 流派',
   simple:'體式 練習', gita:'經典 阿周那 奎師那', church:'規矩 師生'
 }
 function searchHead(list){
   const data=list.map(b=>({
     id:b.dir,title:b.name,short:b.short,topic:b.category,
-    categories:topics[b.dir]||[],alias:aliases[b.dir]||'',
+    categories:groups(b.dir),alias:aliases[b.dir]||'',
     chapters:b.items.map(x=>[x.title,x.file,x.tag,x.desc])
   }))
   const files=new Map(list.flatMap(b=>b.items.map(x=>[x.id,x.file])))
@@ -46,9 +50,9 @@ function searchHead(list){
     return files.get(k)
   })])
   const json=(id,value)=>'<script type="application/json" id="'+id+'">'+JSON.stringify(value).replace(/</g,'\\u003c')+'</script>\n'
-  return json('iy-books',data)+json('iy-trails',trails)+'<script defer src="story-search.js?v=iy-r35b"></script>\n'
+  return json('iy-books',data)+json('iy-trails',trails)+'<script defer src="story-search.js?v=iy-shelf-0101a"></script>\n'
 }
 exports.searchHead=searchHead
-exports.shelfHead=list=>'<link rel="stylesheet" href="shelf.css?v=iy-1231c">\n'+searchHead(list)+
-  '<script defer src="shelf.js?v=iy-r35b"></script>\n'
+exports.shelfHead=list=>'<link rel="stylesheet" href="shelf.css?v=iy-shelf-0101a">\n'+searchHead(list)+
+  '<script defer src="shelf.js?v=iy-shelf-0101a"></script>\n'
 

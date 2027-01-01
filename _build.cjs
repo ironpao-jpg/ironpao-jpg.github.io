@@ -71,11 +71,12 @@ function nav(p,file,reader){
 }
 function page(file,title,description,body,opt={}){
   const readerVersion='iy-1231c'
-  const uiVersion=['index.html','explore.html','library.html'].includes(file)?'iy-r35b':readerVersion
+  const uiVersion=['index.html','explore.html','library.html'].includes(file)?'iy-shelf-0101a':readerVersion
   const p=file.includes('/')?'../':'', url=canonical(file), full=title+'｜IronyogAI'
   const time=file.startsWith('time/')
   let image=root+(time?opt.art:opt.image||social(file,opt.card||title,opt.sub||'瑜珈故事館',opt.art||'moonlake.svg'))
-  if(/\/(?:index|all)\.html$/.test(file)&&!time||file==='index.html') image+='?v='+readerVersion
+  if(file.startsWith('first-class/')) image+='?v=iy-shelf-0101a'
+  else if(/\/(?:index|all)\.html$/.test(file)&&!time||file==='index.html') image+='?v='+readerVersion
   const schema={'@context':'https://schema.org','@type':opt.type||'WebPage',identifier:opt.articleId,headline:title,name:title,url,description,image,inLanguage:'zh-Hant-TW',author:{'@type':'Person',name:'林品翰',alternateName:'小鋼炮',url:root+(!file.includes('/')||file.endsWith('/index.html')&&opt.type==='CollectionPage'?'about.html':'#about')},isPartOf:{'@type':'WebSite',name:'IronyogAI 瑜珈故事館',url:root}}
   let head=`<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

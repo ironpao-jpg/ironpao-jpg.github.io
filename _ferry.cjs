@@ -11,7 +11,7 @@ const banner = `<section class="crossing">
     <small>一個瑜珈行者的 AI</small>
     <h1>瑜珈故事館</h1>
     <p>人生是一次渡河，<br>我們竟在這麼小的一艘船上相遇。</p>
-    <div class="play-pair"><a href="#books">選一篇故事 <span aria-hidden="true">→</span></a><a href="time/play/" aria-label="跟船夫聊聊，進入瑜珈老師的惡性循環互動故事"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 10Q14 17 25 10Q21 18 14 18T3 10ZM9 12l5-8 5 8M2 21q3-2 6 0t6 0t6 0t6 0"/></svg>跟船夫聊聊</a></div>
+    <div class="play-pair"><a href="#books">打開故事櫃 <span aria-hidden="true">→</span></a><a href="time/play/" aria-label="跟船夫聊聊，進入瑜珈老師的惡性循環互動故事"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 10Q14 17 25 10Q21 18 14 18T3 10ZM9 12l5-8 5 8M2 21q3-2 6 0t6 0t6 0t6 0"/></svg>跟船夫聊聊</a></div>
   </div>
 </section>`
 
