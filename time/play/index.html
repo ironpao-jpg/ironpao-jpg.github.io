@@ -956,7 +956,9 @@ const tuesdayTales = (function(){
    const {html,label,style,y,selector}=parent9;
    openLayer(html,label,style);
    inside.scrollTop=y;
-   inside.querySelector(selector)?.focus({preventScroll:true});
+   const link=inside.querySelector(selector);
+   link?.focus({preventScroll:true});
+   revealRow12(link,link?.hasAttribute('data-pair9')?null:inside.querySelector('.tyControls'));
  }
  document.addEventListener('click',e=>{
    const b=e.target.closest('button[data-story],button[data-ty-list],button[data-ty-close],button[data-more9],button[data-parent9],button[data-pair9],button[data-shore9]');
@@ -1778,9 +1780,18 @@ function go(to,extra={}){
 }
 function restart(){if(layer.open){closeLayer(restart);return}tuesdayTales.newTrip();key='tue'+Date.now();s={...boot};pos=0;stack=[s];try{history.replaceState({key,pos},'')}catch{}render()}
 function undo(){if(pos<=0)return;if(history.state?.key===key)history.back();else{s=stack[--pos];render()}}
-let hasLayerState=false,shipY12=0;
+let hasLayerState=false,shipY12=0,shipWidth12=0;
+// A phone may have rotated while a second story was open. Keep the actual row above the sticky footer.
+function revealRow12(button,bar){
+ if(!button||!inside.clientHeight)return;
+ const pane=inside.getBoundingClientRect(), row=button.getBoundingClientRect();
+ const limit=Math.min(pane.bottom,bar?.getBoundingClientRect().top??pane.bottom);
+ if(limit-pane.top<48)return;
+ if(row.top<pane.top||row.height>limit-pane.top-8)inside.scrollTop+=row.top-pane.top-4;
+ else if(row.bottom>limit-2)inside.scrollTop+=row.bottom-limit+6;
+}
 function openLayer(html,label,style=''){
- if(!layer.open){shipY12=window.scrollY;lastFocus=document.activeElement;document.body.classList.add('lock');try{history.pushState({key,pos,popup:true},'');hasLayerState=true}catch{}}
+ if(!layer.open){shipWidth12=window.innerWidth;shipY12=window.scrollY;lastFocus=document.activeElement;document.body.classList.add('lock');try{history.pushState({key,pos,popup:true},'');hasLayerState=true}catch{}}
  activeLayer={html,label,style};layer.className=style;$('#layerTitle').textContent=label;inside.innerHTML=html;
  if(!layer.open)layer.showModal();inside.scrollTop=0;layer.scrollTop=0;layer.querySelector('[data-fn=close]').focus({preventScroll:true})
 }
@@ -1793,7 +1804,9 @@ function clearLayer(){
    }
  }
  if(layer.open)layer.close();document.body.classList.remove('lock');inside.innerHTML='';hasLayerState=false;
- if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});if(window.scrollY!==shipY12)window.scrollTo(0,shipY12);let fn=onClose;onClose=null;if(fn)fn()
+ if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});if(window.scrollY!==shipY12)window.scrollTo(0,shipY12);
+ if(shipWidth12!==window.innerWidth&&lastFocus?.isConnected&&stage.contains(lastFocus))lastFocus.scrollIntoView({block:'nearest',inline:'nearest'});
+ let fn=onClose;onClose=null;if(fn)fn()
 }
 function closeLayer(fn){
  if(!layer.open)return;onClose=typeof fn==='function'?fn:null;
@@ -1806,7 +1819,7 @@ window.addEventListener('popstate',e=>{
  if(layer.open){clearLayer();return}
  if(t?.key!==key||!stack[t.pos])return;
  if(t.pos!==pos){s=stack[pos=t.pos];render()}
- if(t.popup&&activeLayer){shipY12=window.scrollY;hasLayerState=true;lastFocus=document.activeElement;document.body.classList.add('lock');layer.showModal();
+ if(t.popup&&activeLayer){shipWidth12=window.innerWidth;shipY12=window.scrollY;hasLayerState=true;lastFocus=document.activeElement;document.body.classList.add('lock');layer.showModal();
    const {html,label,style,shelf,y}=activeLayer;
    if(shelf){shelfScroll7=y||0;library7(shelfTab11,true)}
    else{openLayer(html,label,style);inside.scrollTop=y||0}
@@ -2542,7 +2555,7 @@ const openChest8=(()=>{
    const html='<section class="tyPanel ch8"><figure><img src="./chest-08.webp" alt="船板上的木盒打開了，裡頭放著船票、卡片和鑰匙。" decoding="async"></figure><p>挑一樣吧。你想先聽誰的故事？</p><div role="group" aria-label="木盒裡的物件" class="ch8-tray">'+items.join('')+'</div><button type="button" class="tyBack" data-ty-close>回到船上</button></section>';
    openLayer(html,'船上的木盒','taleLayer chestLayer8');
    if(boxFocus)inside.querySelector(boxFocus)?.focus({preventScroll:true});
-   inside.scrollTop=boxY;
+   inside.scrollTop=boxY;if(boxFocus)revealRow12(inside.querySelector(boxFocus),null);
  }
  function readObject(i,second){
    const [name,lead,k,j,art]=keepsakes[i];
@@ -2565,7 +2578,7 @@ const openChest8=(()=>{
    const rows=inside.querySelectorAll('[data-cat7]');
    const intended=restore?[...rows].find(row=>row.dataset.story===lastBook):[...group.querySelectorAll('[data-bookfilter]')].find(b=>b.dataset.bookfilter===tab);
    intended?.focus({preventScroll:true});
-   if(restore)inside.scrollTop=shelfScroll7;
+   if(restore){inside.scrollTop=shelfScroll7;if(intended?.hasAttribute('data-cat7'))revealRow12(intended,inside.querySelector('.tyBack'))}
    activeLayer.html=inside.innerHTML;
  };
  inside.addEventListener('click',e=>{
