@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW" data-ferry="20"><head>
+<html lang="zh-Hant-TW" data-ferry="21"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>瑜珈老師的惡性循環｜跟船夫聊聊 · IronyogAI</title>
 <link rel="icon" type="image/webp" href="../../boatman.webp"><link rel="canonical" href="https://ironpao-jpg.github.io/time/play/">
@@ -1112,6 +1112,191 @@ body.shore #backdrop .ferry20 {
  .visual .board.flip{width:95%;margin-inline:auto}
  .visual .art{max-width:90%}
 }
+/* v21 · one doorway per scene */
+#stage .fresh21 .talk{margin:clamp(24px,6vh,68px) 0 16px}
+#stage .fresh21 .answers{gap:9px}
+#stage .fresh21 .opt{min-height:56px;padding:12px 22px}
+#stage .fresh21 .opt.new21{min-height:48px;border:1px solid #a9ced4ab;color:#eefaff;background:#0a324bd4;border-radius:32px}
+#stage .fresh21 .textbtn{min-height:46px;opacity:1;font-size:17px;justify-content:center;margin:0 auto;color:#eefaff}
+#stage .fresh21 .textbtn:last-child{width:100%;border-top:1px solid #e7d7b555;border-radius:0;color:#ffdf98}
+body.start .top .library{display:none}
+body.start .top .dots{display:flex;align-items:center;justify-content:center;width:auto;min-width:74px;font-size:15px;gap:4px;margin-left:auto}
+body.start .top .dots:before{content:"更多"}
+body.start .top .dots svg{width:22px}
+body:not(.start) .top .library{font-size:0}
+body:not(.start) .top .library:after{content:"木盒";font-size:15px}
+#stage .library21{width:100%;margin:14px 0 4px;min-width:0;clear:both}
+#stage .show21,#stage .close21{display:flex;gap:8px;justify-content:center;align-items:center;width:100%;color:#ffe0a0;min-height:48px;line-height:1.5;font-size:16px;padding:10px 5px;border-top:1px solid #f1d18964;background:linear-gradient(180deg,#071f337d,#071f3312);scroll-margin-top:64px}
+#stage .show21 svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+#stage .caret21{font-size:20px;line-height:1}
+#stage .show21[aria-expanded=true] .caret21{transform:rotate(180deg)}
+#stage .show21:hover,#stage .show21:focus-visible,#stage .close21:focus-visible{background:#1c455c;outline:2px solid #ffd486;outline-offset:2px}
+#stage #books21[hidden],#stage .tyStrip[hidden]{display:none!important}
+#stage #books21{padding:6px 12px 0;background:#082537ee;border:1px solid #9ac4cc73;border-radius:13px;color:#fffaed;min-width:0}
+#stage #books21 .tyStrip{display:block;text-align:left;padding:0;margin:0;width:100%;max-width:none}
+#stage #books21 .tyNote{display:flex;align-items:center;border:0;border-bottom:1px solid #9ac4cc44;border-radius:0;min-height:58px;width:100%;max-width:none;gap:10px;padding:10px 3px;text-align:left;line-height:1.5;background:transparent;color:#ffe1a3;font-size:16px}
+#stage #books21 .tyNote:hover,#stage #books21 .tyNote:focus-visible{background:#174660}
+#stage #books21 .tyWords{display:flex;flex-direction:column;align-items:start;flex:1;min-width:0}
+#stage #books21 b{color:#ffdb94;font-size:.93em}
+#stage #books21 .tyStoryTitle{color:#fffdf0;white-space:normal;overflow-wrap:anywhere;font-size:1.05em}
+#stage .aside21{margin:10px 3px 13px;font-size:16px;line-height:1.7;text-align:left;color:#d8edf1}
+#stage .close21{border:0;background:none;color:#bfe5ea}
+#stage .ssBack20{margin:10px 0 0;padding:10px 13px;font-size:16px;line-height:1.65}
+.v21stamp{font-size:14px;text-align:center;margin:9px 0;color:#42606c}
+#stage .oa8-leaf.spare21{padding-block:12px}
+#stage .oa8-leaf.spare21 strong{text-decoration:line-through;text-decoration-thickness:1.5px}
+#stage .oa8-leaf.spare21 p{margin-bottom:0}
+#stage .storyChoice{margin:0;gap:0}
+#stage .answers .storyChoice .opt{margin-bottom:0}
+#stage .answers>.storyChoice+.storyChoice{margin-top:0}
+#stage .answers .opt{min-height:48px}
+#stage .dialogue .answers{gap:9px}
+#stage .fresh21 .opt small{line-height:1.3}
+@media(max-width:740px){
+#stage .page .dialogue .talk{margin-top:9px;margin-bottom:10px}
+#stage .page .dialogue .scene{margin-top:8px;margin-bottom:10px}
+#stage .dialogue .answers{margin-top:10px}
+#stage .page.act7{gap:16px}
+#stage .page.act7 .art:not(:has(button)){width:clamp(140px,24vh,234px)}
+#stage .visual h1{line-height:1.36}
+#stage .fresh21 h1{font-size:clamp(34px,10.5vw,50px)}
+#stage .fresh21 .talk{margin:28px 0 18px}
+}
+@media(max-height:680px) and (max-width:740px){
+body.start #stage{padding-top:20px}
+#stage .fresh21 .talk{margin:16px 0 10px}
+#stage .fresh21 .opt{min-height:48px;padding:10px 17px}
+#stage .fresh21 .textbtn{min-height:44px}
+#stage .library21{margin-top:9px}
+#stage .fresh21 .answers{gap:5px}
+#stage .page.act7{gap:12px}
+}
+[data-type13=large] #stage .talk p,[data-type13=xl] #stage .talk p,[data-type13=large] #stage .scene p,[data-type13=xl] #stage .scene p,[data-type13=large] #layerBody .tyPanel .tyStoryCopy p,[data-type13=xl] #layerBody .tyPanel .tyStoryCopy p{font-size:var(--copy13);line-height:1.7}
+[data-type13=large] #stage .answers .opt,[data-type13=xl] #stage .answers .opt,[data-type13=large] #stage #books21 .tyNote,[data-type13=xl] #stage #books21 .tyNote,[data-type13=large] #stage .show21,[data-type13=xl] #stage .show21,[data-type13=large] #stage .fresh21 .textbtn,[data-type13=xl] #stage .fresh21 .textbtn{font-size:var(--answer13);line-height:1.55;height:auto;overflow-wrap:anywhere}
+
+/* C + D · keep replies and optional reading distinct even with large type. */
+#stage .show21{border:1px solid #efcf864c;border-radius:24px;background:#08294094;font-weight:550;scroll-margin-top:70px}
+#stage .show21[aria-expanded=true]{border:0;border-bottom:1px solid #ebc58452;border-radius:0;background:none;min-height:44px;justify-content:flex-start;font-size:15px}
+#stage .show21:focus:not(:focus-visible){outline:none}
+#stage .show21:focus-visible,#stage .close21:focus-visible,#stage .memoryCD button:focus-visible{outline:2px solid #ffdf95;outline-offset:3px}
+#stage .library21 #books21:empty{display:none!important}
+#stage .library21 #books21:not(:empty){padding:5px 12px;margin:7px 0 9px;background:#08273ad9;border:1px solid #accece33}
+#stage #books21 .aside21{font-size:15px;line-height:1.6;margin:7px 0}
+#stage .answers .opt,#stage .w7-go{scroll-margin-top:66px}
+#stage .answers.expandedCD{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:10px}
+#stage .answers.expandedCD .storyChoice{min-width:0;max-width:100%;position:relative}
+#stage .answers.expandedCD .storyChoice .tyStrip.linkedCD{margin:0;position:relative;padding-inline-start:13px;isolation:isolate}
+#stage .answers.expandedCD .storyChoice .tyStrip.linkedCD:before{position:absolute;content:"";left:20px;top:0;height:17px;width:9px;border-bottom-left-radius:7px;border-left:1px solid #ebca818f;border-bottom:1px solid #ebca818f;pointer-events:none}
+#stage .answers.expandedCD .storyChoice .linkedCD .tyNote{box-shadow:none;background:linear-gradient(100deg,#0a263fe0,#061e3090);padding:10px 10px 10px 22px;min-height:50px;align-items:center;gap:9px;font-size:16px;line-height:1.45;min-width:0;overflow-wrap:anywhere;border-radius:0 0 12px 12px}
+#stage .linkedCD .tyWords{display:flex;flex-flow:row wrap;column-gap:8px;align-items:baseline}
+#stage .linkedCD .tyWords b{font-size:.91em;letter-spacing:.015em}
+#stage .linkedCD .tyWords b,#stage .linkedCD .tyWords .tyStoryTitle{min-width:0;overflow-wrap:anywhere;white-space:normal;text-overflow:clip;max-width:100%;text-wrap:pretty;display:block}
+#stage .linkedCD .tyWords .tyStoryTitle{color:#f5f7f5;font-size:1em}
+#stage .close21{border-top:1px solid #a7c5d557;font-size:15px;min-height:46px;margin-top:8px}
+#stage .close21[hidden],#stage .linkedCD[hidden]{display:none!important}
+#stage .memoryCD{margin:6px 0 12px;max-width:100%;min-width:0}
+#stage .memoryCD button{display:flex;align-items:flex-start;text-align:left;padding:8px 10px;min-height:44px;width:100%;line-height:1.62;border-left:2px solid #e5bf79ab;background:linear-gradient(95deg,#0a213888,transparent);gap:9px;color:#f4ecd9;font-size:16px;letter-spacing:.025em;border-radius:0 10px 10px 0}
+#stage .memoryCD button svg{width:18px;height:18px;margin-top:.25em;stroke:var(--gold);stroke-width:1.6;fill:none;flex:none}
+#stage .memoryCD strong{white-space:nowrap;color:#ffdf99;font-weight:600;text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#edc67a88}
+#stage .memoryCD [data-ty-read=true] strong{color:#bdeee7}
+#stage .ssBack20{margin:5px 0 7px 13px;font-size:16px;line-height:1.6}
+#stage .memoryCD button:hover,#stage .answers.expandedCD .storyChoice .linkedCD .tyNote:hover{background-color:#184363}
+#stage .night8 .answers.expandedCD .nightSwitch8{grid-template-columns:auto minmax(0,1fr) auto;min-height:50px;align-content:center;gap:9px}
+#stage .night8 .answers.expandedCD .nightSwitch8 span{grid-column:auto}
+#stage .night8 .answers.expandedCD .nightSwitch8 svg:last-child{grid-area:auto}
+:is([data-type13=large],[data-type13=xl]) #stage :is(.answers.expandedCD .storyChoice .linkedCD .tyNote,.memoryCD button,.ssBack20,.show21,.close21,#books21 .aside21){font-size:var(--answer13);overflow-wrap:anywhere}
+@media(max-width:370px){#stage .answers.expandedCD .storyChoice .linkedCD .tyNote{padding-right:5px;gap:6px}}
+
+#stage .replyE,#stage .askE,#stage .sizeE{display:none}
+html[data-ferry-view=e] #stage .turnE .caret21{display:none}
+html[data-ferry-view=e] #stage .pairedE{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+html[data-ferry-view=e] #stage .pairedE>.opt,html[data-ferry-view=e] #stage .pairedE>.linkedCD,html[data-ferry-view=e] #stage .pairedE>.sizeE{grid-area:1/1}
+html[data-ferry-view=e] #stage .pairedE .sizeE{display:block;visibility:hidden;pointer-events:none;user-select:none;min-width:0}
+#stage .listeningE .askE{display:block;color:#fff7e5}
+#stage .listeningE .questionE,#stage .listeningE .w7-go,#stage .listeningE .memoryCD,#stage .listeningE .cueReplyCD,#stage .listeningE .answers>:not(.pairedE),#stage .listeningE .answers.emptyE{display:none!important}
+#stage .listeningE .pairedE .opt{visibility:hidden!important;pointer-events:none!important}
+#stage .listeningE .pairedE .linkedCD{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;margin:0;padding:0}
+#stage .listeningE .pairedE .linkedCD .tyNote,html[data-ferry-view=e] #stage .pairedE .sizeE{min-height:60px;padding:8px 12px;box-sizing:border-box;font-size:16px;line-height:1.35;letter-spacing:.015em;overflow-wrap:anywhere;border:1px solid #edcb8582;border-radius:14px;gap:9px;align-items:center;width:100%;text-align:left;white-space:normal;background:linear-gradient(110deg,#264557f7,#112e43f5);box-shadow:inset 0 1px #ffffff17,0 3px 10px #0016273d}
+#stage .listeningE .pairedE .tyNote:active{background:#3c5361}
+#stage .listeningE .pairedE .tyNote .tyWords{display:block;min-width:0;flex:1;white-space:normal}
+#stage .listeningE .pairedE .tyNote .tyWords .tyStoryTitle{display:none}
+#stage .listeningE .pairedE .tyNote>svg,#stage .listeningE .pairedE .tyStatus{width:18px;flex:0 0 18px;color:#ffdc91}
+html[data-ferry-view=e] #stage .pairedE .sizeE{padding-inline:39px}
+#stage .listeningE .pairedE .tyWords b,html[data-ferry-view=e] #stage .pairedE .sizeE:before{display:block;content:attr(data-person);font-weight:650;font-size:1em;color:#ffdb94;letter-spacing:.015em}
+#stage .listeningE .pairedE .tyWords .replyE,html[data-ferry-view=e] #stage .pairedE .sizeE:after{display:block;content:attr(data-cue);font-size:.9em;margin-top:2px;color:#e2edf2;font-weight:400;letter-spacing:.015em}
+#stage .listeningE .library21 button.turnE[aria-expanded=true]{border:1px solid #efcf8670;border-radius:24px;background:#08294094;min-height:48px;justify-content:center;font-size:16px}
+#stage .listeningE .turnE svg.skiff14{width:30px}
+#stage .listeningE .turnE:hover{background-color:#234558}
+#stage .listeningE #books21 .tyNote{min-height:46px}
+html[data-ferry-view=e] #stage .dialogue,html[data-ferry-view=e] #stage #w7-reply{overflow-anchor:none}
+[data-type13=large] #stage .pairedE .sizeE,[data-type13=large] #stage .pairedE .linkedCD .tyNote,[data-type13=xl] #stage .pairedE .sizeE,[data-type13=xl] #stage .pairedE .linkedCD .tyNote{font-size:var(--answer13)}
+#stage .listeningE .pairedE .tyWords b,#stage .listeningE .pairedE .tyWords .replyE{line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+#stage .dialogue .answers.deck22{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;align-items:stretch;gap:8px;margin-top:10px}
+#stage .deck22>.storyChoice{display:grid;min-width:0;align-items:stretch;grid-template-columns:minmax(0,1fr)}
+#stage .deck22>.storyChoice>.opt{height:100%;width:100%;align-self:stretch}
+#stage .deck22 .storyChoice>.linkedCD>.tyNote{height:100%}
+#stage .storyChoice .blank22{display:none}
+#stage .listeningE .answers.deck22>.quiet22{display:grid!important;grid-template-columns:minmax(0,1fr)}
+#stage .quiet22>.opt,#stage .quiet22>.blank22{grid-area:1/1}
+#stage .listeningE .deck22>.quiet22>.opt{visibility:hidden;pointer-events:none}
+#stage .listeningE .quiet22>.blank22{align-self:center;display:block;color:#c2d5df;line-height:1.55;font-size:var(--answer13,16px);padding:5px 15px;border-left:2px solid #8fb1c182;margin:3px 11px;font-weight:400;overflow-wrap:anywhere}
+#stage .dialogue section.library21{margin:9px 0 6px}
+#stage .library21 .turnE,#stage .listeningE .library21 button.turnE[aria-expanded=true]{padding:9px 12px;min-height:48px;line-height:1.45;gap:9px;touch-action:manipulation}
+#stage .listeningE .answers .pairedE .linkedCD .tyNote,html[data-ferry-view=e] #stage .answers .pairedE .sizeE{padding:8px 12px;gap:7px;line-height:1.4;letter-spacing:0;}
+html[data-ferry-view=e] #stage .answers .pairedE .sizeE{padding-inline:37px}
+#stage .answers .pairedE .linkedCD .tyWords b{font-size:1em}
+#stage .dialogue .turnE:focus-visible,#stage .deck22 button:focus-visible{outline:solid 2px #ffdf95;outline-offset:2px}
+#stage .dialogue .askE{min-width:0}
+#stage .deck22 .ssBack20{grid-row:2;grid-column:1}
+#stage .dialogue .supp22:not(:empty){padding:8px 10px;background:#08273ad9;border-radius:14px;margin-top:12px}
+@media(max-width:355px){
+ #stage .listeningE .pairedE .tyNote>svg{display:none}
+ html[data-ferry-view=e] #stage .answers .pairedE .sizeE{padding-inline-start:12px}
+}
+@media(max-height:740px) and (max-width:720px){
+ #stage .dialogue section.library21{margin:5px 0}
+ #stage .page .dialogue .scene{margin-block:5px}
+ #stage .page .dialogue .talk{margin-block:7px}
+ #stage .page.act7{gap:10px}
+}
+#stage .dialogue .library21 .turnE,#stage .dialogue.listeningE .library21 .turnE[aria-expanded=true]{min-height:50px;padding-block:8px;border:1px solid #ebcb836e;border-radius:24px}
+#stage .dialogue .library21 .turnE svg{height:24px}
+/* Keep the full reading pane within the visible area, even on older dialog implementations. */
+dialog#layer[open]{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;margin:auto;height:fit-content}
+dialog#layer[open] #layerBody{min-height:0}
+#stage .dialogue .answers.deck22{grid-auto-rows:minmax(var(--row22,0px),1fr)}
+#stage .dialogue .answers.deck22>.storyChoice{min-height:min-content}
+#stage .dialogue .deck22>.storyChoice>.linkedCD{margin:0}
+#stage .dialogue .deck22>.storyChoice>.linkedCD>.tyNote{min-height:60px}
+#stage .deck22 .tyNote .tyWords{letter-spacing:0}
+#stage .dialogue .deck22 .tyNote .tyWords b,#stage .dialogue .deck22 .tyNote .tyWords .replyE{letter-spacing:0;word-break:normal}
+#stage .listeningE .library21 .turnE svg.skiff14{height:24px}
+@media(max-width:760px){#stage.active22{align-content:start}}
+/* When a browser uses a non-overlay scrollbar, the deck keeps its line lengths. */
+@media(max-width:760px){body.deckActive22:not(.lock){overflow-y:scroll}}
+/* Return to the question before the optional extension. Other dialog footers keep their own rules. */
+#layer.card9 #layerBody .tyPostcard .tyControls.reader22{
+ position:static;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);
+ gap:8px;padding:14px 0 8px;margin:8px 0 0;box-shadow:none;
+ border-top:1px solid #bfa47466;background:transparent;align-items:stretch
+}
+#layer.card9 #layerBody .reader22 button,#layer.card9 #layerBody .paired22 .tyAside{
+ width:100%;min-width:0;min-height:46px;padding:9px 6px;box-sizing:border-box;
+ display:flex;align-items:center;justify-content:center;line-height:1.45;
+ border-radius:13px;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;
+ font-size:16px;touch-action:manipulation;letter-spacing:.01em
+}
+#layer.card9 #layerBody .reader22 [data-return22=listen]{color:#16495a;border:1px solid #7e999b}
+#layer.card9 #layerBody .reader22 .parent9,#layer.card9 #layerBody .reader22 button:only-child{grid-column:1/-1}
+#layer.card9 #layerBody .reader22 .parent9{border:0;text-decoration:underline;text-underline-offset:.24em}
+#layer.card9 #layerBody .reader22+.bookmarks9{margin-top:10px}
+#layer.card9 #layerBody .reader22+.paired22{margin-top:10px;border-top:1px dashed #c5aa7e;padding-top:8px}
+@media(max-width:355px){
+ #layer.card9 #layerBody .tyPostcard .tyControls.reader22{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+:is([data-type13=large],[data-type13=xl]) #layer.card9 #layerBody .tyPostcard .tyControls.reader22{grid-template-columns:minmax(0,1fr)}
+:is([data-type13=large],[data-type13=xl]) #layer.card9 #layerBody .reader22 button,
+:is([data-type13=large],[data-type13=xl]) #layer.card9 #layerBody .paired22 .tyAside{font-size:var(--answer13,18px)}
 </style></head>
 <body class="start">
 <div id="backdrop" aria-hidden="true"><div class="air14"></div><div class="glow14"></div><svg class="flecks14" viewBox="0 0 480 120" preserveAspectRatio="none"><path d="M48 6h10m21 0h48m4 0h6M9 17h26m14 0h12m50 0h39m-2 11h17m10 0h9M43 41h27m6 0h69m15 0h35"/><path d="M24 22h5m16 0h86M14 36h41m13 0h21m7 0h17M35 54h27m11 0h32m53 0h40M1 77h50m12 0h27m22 0h21"/><path d="M87 49h16m56 0h12M14 63h84m8 0h23m32 0h4M80 89h33m29 0h22m-6 19h48m6 0h9M18 101h33"/></svg><div class="shore14"></div></div>
@@ -1230,7 +1415,13 @@ Object.assign(stories,{"F101":{"name":"Melissa Scagliarini","title":"我不就�
 const ssPairs20=window.iy20.P,ssMeta20={"K034.P007":{"g":"income","art":"n09","show":"Keen on Yoga #139","alt":null},"K004.P024":{"g":"class","art":"n08","show":"Keen on Yoga #109","alt":null},"K020.P118":{"g":"teach","art":"n06","show":"Keen on Yoga #125","alt":null},"K007.P006":{"g":"teach","art":"n06","show":"Keen on Yoga #112","alt":null},"K005.P116":{"g":"practice","art":"n05","show":"Keen on Yoga #110","alt":null},"K032.P002":{"g":"teach","art":"n06","show":"Keen on Yoga #137","alt":null},"K038.P003":{"g":"practice","art":"n05","show":"Keen on Yoga #143","alt":null},"K048.P008":{"g":"class","art":"n08","show":"Keen on Yoga #154","alt":null},"K060.P005":{"g":"teach","art":"n06","show":"Keen on Yoga #167","alt":null},"K082.P214":{"g":"teach","art":"n06","show":"Keen on Yoga #189","alt":null},"K056.P006":{"g":"class","art":"n08","show":"Keen on Yoga #163","alt":null},"K059.P012":{"g":"income","art":"n09","show":"Keen on Yoga #166","alt":null},"K088.P009":{"g":"rest","art":"studioNight","show":"Keen on Yoga #195","alt":null},"K099.P071":{"g":"sub","art":"n01","show":"Keen on Yoga #206","alt":null},"K077.P005":{"g":"teach","art":"n06","show":"Keen on Yoga #184","alt":null},"K091.P003":{"g":"teach","art":"n06","show":"Keen on Yoga #198","alt":null},"K067.P003":{"g":"practice","art":"n05","show":"Keen on Yoga #174","alt":null},"K080.P013":{"g":"sub","art":"n01","show":"Keen on Yoga #186 · Things I've Changed My Mind on About Teaching Ashtanga","alt":"cook"},"K106.P026":{"g":"sub","art":"n01","show":"Keen on Yoga #213","alt":null},"K137.P007":{"g":"practice","art":"n05","show":"Keen on Yoga #244","alt":null},"K137.P018":{"g":"teach","art":"n06","show":"Keen on Yoga #244","alt":null},"K137.P020":{"g":"income","art":"n09","show":"Keen on Yoga #244","alt":null},"K137.P022":{"g":"class","art":"n08","show":"Keen on Yoga #244","alt":null},"K114.P018":{"g":"practice","art":"n05","show":"Keen on Yoga #221","alt":"K114.18"},"K139.P003":{"g":"practice","art":"n05","show":"Keen on Yoga #245 · John Campbell","alt":null},"K148.P013":{"g":"practice","art":"n05","show":"Keen on Yoga #255","alt":null},"K149.P005":{"g":"income","art":"n09","show":"Keen on Yoga #256","alt":null},"K149.P029":{"g":"rest","art":"studioNight","show":"Keen on Yoga #256","alt":null},"K185.P021":{"g":"income","art":"n09","show":"Keen on Yoga #293","alt":null},"K185.P023":{"g":"sub","art":"n01","show":"Keen on Yoga #293","alt":null},"K179.P014":{"g":"class","art":"n08","show":"Keen on Yoga #287","alt":null},"K162.P085":{"g":"teach","art":"n06","show":"Keen on Yoga #270","alt":null},"K166.P003":{"g":"teach","art":"n06","show":"Keen on Yoga #274","alt":null},"K183.P073":{"g":"teach","art":"n06","show":"Keen on Yoga #291","alt":"K183.74-75"},"K195.P073":{"g":"class","art":"n08","show":"Keen on Yoga #303","alt":null},"K192.P002":{"g":"teach","art":"n06","show":"Keen on Yoga #300","alt":null},"K193.P015":{"g":"rest","art":"studioNight","show":"Keen on Yoga #301","alt":null},"K108.P276":{"g":"teach","art":"n06","show":"Keen on Yoga #215","alt":null},"K038.P001":{"g":"sub","art":"n01","show":"Keen on Yoga #143","alt":null},"K036.P004":{"g":"rest","art":"studioNight","show":"Keen on Yoga #141","alt":null},"K039.P016":{"g":"rest","art":"studioNight","show":"Keen on Yoga #144","alt":null},"K024.P022":{"g":"rest","art":"studioNight","show":"Keen on Yoga #129","alt":null},"F503":{"g":"class","art":"n08","show":"Keen on Yoga #127","alt":null},"K055.26":{"g":"rest","art":"studioNight","show":"Keen on Yoga #161","alt":null}},ssSlots20={"sub.reason8":["01-02","01-01"],"sub.third7":["","01-03"],"sub.cut7":["01-04"],"practice.income":["","01-05"],"practice.choice":["","02-01"],"practice.note":["","","02-02"],"practice.last":["02-04","","","02-03"],"rest.first7":["03-03"],"rest.second7":["","","03-01"],"teach.first7":["04-04","04-03","02-05"],"teach.second7":["","04-01","04-06"],"teach.third7":["04-02","04-05"],"class.first7":["05-02","05-01","EX02","05-03"],"class.second7":["05-05","05-04"],"income.first7":["EX04","","06-03","06-04"],"income.try7.0":["","06-01"],"income.try7.1":["","EX03","06-05"]},ssDepths20=new Map();
 const ssDepth20=id=>ssDepths20.get(id.replace(/^KY/,''))||0;
 const ssText20={"01-01":{"open":"有時候，訊息一來，先想到的是上回誰幫了忙。欸，說到代課，我想到一個念工程的學生。","two":"明早八點，要是已經有約了，得先跟誰說一聲？"},"01-02":{"open":"要不要教一堂？有位老師一聽到這句話，先把自己來這裡的目的說了一遍。","two":"明早八點的那堂課，有沒有哪一段，你一想到就想教？","skip":"明早八點，想去嗎？"},"01-04":{"skip":"時間、地址，訊息上都有嗎？"},"01-05":{"two":"哪一堂課，光是想到那幾個人，你就會想去？"},"02-01":{"open":"要是下課才練，會是幾點？Cathy 那一陣子，差不多快中午了。","skip":"下課了，你還得留多久？"},"02-02":{"open":"這張便條不急著填。Cathy 有一陣子，站姿做完，這天的練習也就到這裡了。","one":"要不要寫，等你想好了再說。便條還你。"},"02-03":{"two":"要是今天換你去上課，想跟哪位老師練？","skip":"當學生的話，你喜歡坐哪裡？"},"02-04":{"open":"有一陣子，J. Brown 光是去上課，就很開心了。","one":"如果課表上能多一格給自己，你會想上誰的課？","two":"J. Brown 偶爾還是會把貝斯拿下來彈。你呢？下了課，還想做點什麼？","skip":"教完最後一堂，還想在教室待會兒嗎？"},"03-01":{"one":"明早要是多了十分鐘，你會想拿來做什麼？","two":"明早六點二十。是想在那時候起來，還是再晚就來不及了？","skip":"鬧鐘還沒響。咱們先坐一會兒。"},"03-02":{"open":"眼睛還睜得開嗎？我有個故事，從床頭一本很薄的書開始。","one":"教案那一頁，要不要先折個角？","two":"好了，這一頁我先幫你夾起來。"},"03-04":{"one":"你寫的那一句，明天想在上課前問，還是下課後？","skip":"筆蓋扣上了。我也先不講話了。"},"03-05":{"open":"這回，換你坐到學生的位置。Laura 舉了個例子，一見到熟面孔，先問起昨天晚上。","two":"要是今天換你去上課，你想聽見老師問你什麼？"},"04-01":{"open":"有時候口令一出口，欸，怎麼連語氣都跟以前教我的老師一樣？","one":"挑一個最想說清楚的細節。平常聊天，你會怎麼講？","two":"假如換我來上課，第一句你會怎麼講？"},"04-03":{"two":"要是少說一句，留點時間給他們，你最想看見什麼？"},"04-05":{"two":"下回要示範的時候，你想不想先去後排，看看學生從那裡看得到什麼？","open":"有一班課，負責示範的人，就站在同學中間。","one":"要是你來示範，想站在哪裡？","skip":"要是我站到後面，還看得到嗎？"},"04-06":{"one":"假如只能記幾個字，你會怎麼記這段動作？"},"05-01":{"two":"這三位，你想先跟誰打聲招呼？"},"05-02":{"open":"有時候，教室裡少了幾個人，溫哥華的老師還得抬頭看看天氣。","one":"平常最早來的那一位，今天來了嗎？"},"05-03":{"open":"有些同學啊，在同一間教室練，還得等到烤肉才碰面。"},"05-04":{"open":"新的主題，要另外開一班，還是放進原來這堂？"},"05-05":{"open":"要是每個人說的都加進去，這堂課會長什麼樣子？Adam 打了個比方。"},"06-01":{"two":"最低人數、場租，還有一件事。這筆錢，有誰一起出？"},"06-03":{"open":"課停了，每星期都來的那幾位，以後上哪兒碰面呢？","two":"要是又遇見那班同學，你最想說的第一句話，是什麼？","skip":"這班同學裡，有誰是你還想再見一面的？"},"06-04":{"two":"假如要找開班的人聊聊，你平常怎麼稱呼他？"},"06-05":{"open":"有位老師去上課的時候，自我介紹只講了一半。","skip":"下次去上課，你最想見到哪位老師？"},"EX03":{"one":"Giana 算的是堂數。兩堂中間要是得換個地方，路上要花多久？","two":"兩堂要是能排在一起，省下來的時間想留給誰？","skip":"先看看兩堂課，在哪一間教室。"}};
-function ssLine20(id,key){return ssText20[id]?.[key]||ssPairs20[id]?.[key]||''}
+function ssLine20(id,key){
+ if(id==='06-04'&&key==='one')return '要是想約人聊聊，哪個時間彼此都方便？';
+ if(id==='03-03'&&key==='open')return '有人上完晚課，比上課以前還醒。';
+ if(id==='03-03'&&key==='one')return '明明累了一整天，怎麼一到家，眼睛又睜開了？';
+ if(id==='03-03'&&key==='two')return '燈先留著。這裡還能再坐一會兒。';
+ if(id==='02-02'&&key==='one')return '紙跟筆都在這裡。想寫的時候再寫。';
+ if(id==='04-04'){if(key==='one')return '他說會膩耶。我還以為只有我敢這樣講。';if(key==='two')return '一個從頭來，一個連課名都改了。'}return ssText20[id]?.[key]||ssPairs20[id]?.[key]||''}
 for(const [k,m] of Object.entries(ssMeta20)){
  const d=window.iy20.K[k];
  if(!d||stories[k])continue;
@@ -1291,38 +1482,390 @@ function ssChoose20(pool,turn){
  if(diverse.length)pool=diverse;
  return pick13(pool,turn)
 }
+// Story reader. Existing candidate ordering and guards run before grouping.
+const pairB21=new Set(), linked21=new Set();
+let group21=null;
+function first21(){
+ const prev=load13(),stop=prev?.steps?.at(-1),end=stop?.at==='end',name=titles7[stop?.theme]||'上一趟';
+ const prompt=prev?(end?'上回那張船票，我替你留著。':'上回聊到一半。還想接著聊嗎？'):(light14==='dawn'?'早啊，老師。上船吧，我送你。':light14==='night'?'老師，今天辛苦了。上船吧，我送你。':'教完課啦？上船吧，我送你。');
+ const resume=prev?'<button type="button" class="opt gold" data-fn="resume13"><span>'+(end?'回看上次的船票':'接著聊上次的事')+'<small class="sub13">'+esc(name)+'</small></span>'+right+'</button>':'';
+ return '<section class="intro fresh21"><div class="tag">瑜珈老師的惡性循環'+skyButton14()+'</div><h1 tabindex="-1">老師，<br>這一程我送你。</h1>'+talk(prompt)+choices(resume,btn(prev?'重新上船':'上船，聊一會兒','welcome',{},prev?'new21':'gold'),tiny('今天，陪我坐一下就好。',()=>go('pause7',{blank7:true,quiet:true}),wave),tiny('先聽個故事',ops.library,book))+'</section>'
+}
+function opener21(){
+ openLayer('<div class="panelBtns"><button data-fn="close">回到碼頭</button>'+visitLink20()+'<button data-fn="paddle15">換你當船夫</button><button data-fn="play15">其他體驗　›</button><button data-fn="library">打開船上的木盒</button><button data-fn="shelf15">我的收藏</button><button data-fn="settings13">閱讀與續搭</button><button data-fn="sail14">選一班船　·　'+shift14()+'</button><button data-fn="info">故事出處與原作</button><button data-fn="classic">剪箭頭 · 經典版</button><p class="v21stamp">老師，這一程我送你。　·　v21</p></div>','更多')
+}
+const asides21=[
+ ['Jo 有時會','你這班車要是沒搭上，真得再等二十分鐘。'],['Ruth 有次','欸，這回也輪到你去上課啦。'],['Cathy 教完課',''],['Dawn 白天',''],['Jivana 有一回',''],['Adam 的早課','今天來的這三位，想練什麼？'],['J. Brown 自己','趁還沒上課，先問問這三位，今天想練什麼？'],['Zoë 和 Adam','你這班呢？'],['Dawn 有自己的',''],['Adam 早上','再過幾個鐘頭，就要出門了。'],['Shannon 打過一個比方。好不容易','那天早上，原本要去上課的人是你。'],['Shannon 打過','明天的課，今晚還想備多久？'],['Marque 把手機','那，鬧鐘放哪兒？'],['Shannon 帶師培','']
+];
+// Only the button that actually advanced this turn can prompt the boatman.
+let pickedButtonCD=null;
+const ferryCuesCD=[
+ ['sub','reason8','first7',1,'01-01','我想起一個念工程的學生，也常有人找她代課。'],
+ ['practice','last','sheet',3,'02-03','有兩個人想去上課，老師說，得先空出三個月。'],
+ ['rest','first7','second7',0,'03-03','我想到一個學生。晚課上完，反倒睡不著了。'],
+ ['teach','first7','second7',0,'04-04','欸，還真有人當面跟老師說，練膩了。'],
+ ['class','first7','second7',1,'05-01','有位老師還沒開班，心裡就先把自家姊妹算進去了。'],
+ ['income','first7','second7',2,'06-03','有位老師也惦記著，下回開電腦，還見得到大家嗎？']
+];
+function pickCueCD(to){
+ const g=group21,b=pickedButtonCD;
+ if(!g||!b||!g.host.contains(b)||g.trigger.dataset.shown21||prefs13.books==='hide'||ssQuiet20())return '';
+ const i=[...g.host.querySelectorAll('.answers .opt')].indexOf(b);
+ const c=ferryCuesCD.find(([route,from,next,index])=>route===s.theme&&from===s.at&&next===to&&index===i);
+ if(!c)return '';
+ const id=c[4],p=ssPairs20[id];
+ if(!p||p.choice!==picked13||!ssAllowed20(id)||!ssEligible20(p.a))return '';
+ if(completed13.has(p.a)||recent13().includes(p.a)||ssDepth20(id)||tuesdayTales.seen(p.a))return '';
+ const source=b.closest('.storyChoice')?.querySelector('[data-story]');
+ if(source?.dataset.exchange20!==id||source.dataset.story!==p.a)return '';
+ return id
+}
+function boatCD(host){
+ if(!s.promptCD||!host||ssQuiet20()||prefs13.books==='hide')return;
+ const c=ferryCuesCD.find(([theme,,at,,id])=>s.theme===theme&&at===s.at&&id===s.promptCD);
+ if(!c)return;
+ const [theme,from,at,index,id,line]=c,p=ssPairs20[id];
+ if(!p||!ssAllowed20(id)||!ssEligible20(p.a)||completed13.has(p.a)||recent13().includes(p.a))return;
+ if(theme==='sub'?s.reason8!==index:theme==='practice'?s.last!==index:theme==='rest'?s.nightDoor8!==index:s.record?.[0]?.[0]!==p.choice)return;
+ if(stage.querySelector('[data-story="'+p.a+'"]'))return;
+ const prompt=document.createElement('aside');
+ prompt.className='memoryCD';
+ prompt.innerHTML='<button type="button" aria-haspopup="dialog" data-story="'+p.a+'" data-exchange20="'+id+'" data-cue-cd="true">'+book+'<span>'+esc(line)+' <strong>後來呢？</strong></span></button>';
+ const first=host.querySelector('.talk,.answers');
+ if(first)first.before(prompt);else host.append(prompt)
+}
+// Measure the two faces together. Keep a single tab stop in each row.
+function measureDeck22(g){
+ if(!g?.rows.length||!g.answers?.isConnected)return;
+ const a=g.answers,h=g.host,open=h.classList.contains('listeningE');
+ a.style.removeProperty('--row22');
+ const getMax=()=>Math.max(0,...Array.from(a.children,x=>x.getBoundingClientRect().height));
+ let height=getMax();
+ if(!open){
+   h.classList.add('listeningE');
+   for(const row of g.rows)row.hidden=false;
+   height=Math.max(height,getMax());
+   for(const row of g.rows)row.hidden=true;
+   h.classList.remove('listeningE')
+ }
+ if(height>0)a.style.setProperty('--row22',Math.ceil(height)+'px');
+}
+let width22=window.innerWidth;
+window.addEventListener('resize',()=>{
+ if(width22===innerWidth)return;
+ width22=innerWidth;
+ requestAnimationFrame(()=>measureDeck22(group21))
+});
+const viewE='e';document.documentElement.dataset.ferryView='e';
+function prepareE(g){
+ for(const row of g.rows){
+   const box=row.closest('.storyChoice'),option=box.querySelector('.opt');
+   const text=(option.querySelector('span')||option).textContent.trim();
+   box.classList.add('pairedE');
+   for(const b of row.querySelectorAll('[data-story]')){
+     const cue=document.createElement('span');
+     cue.className='replyE';cue.textContent='你 · '+text;cue.setAttribute('aria-hidden','true');
+     b.querySelector('.tyWords').append(cue);
+     // Reserve the reverse face's height before the first tap, without a second interactive target.
+     const size=document.createElement('span');size.className='sizeE';size.setAttribute('aria-hidden','true');
+     size.dataset.person=b.querySelector('b').textContent;size.dataset.cue='你 · '+text;box.append(size)
+   }
+ }
+ const prompt=document.createElement('div');prompt.className='talk askE';prompt.setAttribute('role','status');
+ const n=g.host.querySelectorAll('.tyStrip [data-story]').length;
+ prompt.innerHTML='<div class="who">'+skiff14+'船夫</div><span>'+(n>1?'這幾位老師，你想先聽誰的？':n?'有位老師，也搭過這艘船。':'欸，還有這麼一回事。')+'</span>';
+ g.prompt=prompt;
+ const before=g.list||g.host.querySelector('.w7-go')||g.list;
+ before.before(prompt);
+ const q=[...g.host.querySelectorAll('.talk:not(.askE)')].filter(t=>t.compareDocumentPosition(before)&4).pop();
+ if(q&&g.rows.length)q.classList.add('questionE');
+ if(!g.rows.length)prompt.remove();
+ g.front=[...g.host.querySelectorAll('.answers .opt,.w7-go')];
+ if(g.answers&&g.rows.length){
+   stage.classList.add('active22');document.body.classList.add('deckActive22');g.answers.classList.add('deck22');
+   for(const b of g.front){
+     if(!g.answers.contains(b)||b.closest('.pairedE'))continue;
+     let box=b.closest('.storyChoice');
+     if(!box){box=document.createElement('div');box.className='storyChoice';b.before(box);box.append(b)}
+     box.classList.add('quiet22');
+     const note=document.createElement('span');note.className='blank22';
+     note.textContent='你 · '+b.innerText.trim();box.append(note)
+   }
+ }
+ g.trigger.addEventListener('click',e=>g.keyTurn=e.isTrusted&&e.detail===0);
+ if(!g.rows.length)g.answers?.classList.add('emptyE');
+ g.trigger.classList.add('turnE');measureDeck22(g)
+}
+function paintE(g,open){
+ const {host,trigger,answers,list,close,rows,fold}=g;
+ const question=host.querySelector('.questionE');
+ if(open&&question?.offsetHeight)g.prompt.style.minHeight=question.offsetHeight+'px';
+ if(!open)g.prompt.style.removeProperty('min-height');
+ if(answers){
+   const reserve=false;
+   if(reserve&&!answers.classList.contains('expandedCD'))answers.style.minHeight=answers.offsetHeight+'px';
+   if(!open)answers.style.removeProperty('min-height')
+ }
+ host.classList.toggle('listeningE',open);
+ answers?.classList.remove('expandedCD');
+ close.hidden=true;
+ 
+ if(open&&answers&&rows.length){answers.after(fold);fold.classList.add('supp22')}else list.append(fold);
+ for(const b of g.front)b.toggleAttribute('inert',open);
+ for(const row of rows)row.hidden=!open;
+ fold.hidden=!open;
+ trigger.setAttribute('aria-expanded',String(open));
+ trigger.innerHTML=(open?skiff14:book)+'<span>'+(open?(answers&&g.front.length?'換我回答。':'回船上。'):g.label)+'</span><span aria-hidden="true" class="caret21">⌄</span>';
+}
+function flipE(g,open,reveal){
+ const {host,trigger}=g;
+ const before=trigger.getBoundingClientRect().top;
+ const keyboard=reveal&&g.keyTurn===true;g.keyTurn=false;
+ host.querySelectorAll('.ssBack20:not(.cueReplyCD)').forEach(n=>n.remove());
+ paintE(g,open);
+ if(open&&!trigger.dataset.shown21){trigger.dataset.shown21='1';countShelf13(true);persist13()}
+ if(!reveal)return;
+ const first=open?host.querySelector('.linkedCD [data-story],#books21 [data-story],#books21 button'):g.front[0];
+ const target=keyboard&&first?first:trigger;
+ target.focus({preventScroll:true});
+ const delta=trigger.getBoundingClientRect().top-before;
+ if(Math.abs(delta)>.5)window.scrollBy(0,delta);
+ if(!keyboard&&first&&first.getBoundingClientRect().top>innerHeight-8)trigger.scrollIntoView({block:'center',behavior:'instant'});
+ if(keyboard&&first&&first.getBoundingClientRect().top<10)first.scrollIntoView({block:'nearest',behavior:'instant'});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   for(const card of host.querySelectorAll(open?'.linkedCD .tyNote,#books21:not(:empty)':'.answers .opt,.w7-go')){
+    card.animate?.([{transform:'rotateX(-44deg)',opacity:.32},{transform:'rotateX(0)',opacity:1}],{duration:185,easing:'ease-out'})
+   }
+ }
+}
+document.addEventListener('click',ev=>{
+ if(ev.target.closest('#stage .listeningE .opt,#stage .tyStrip[hidden]')){ev.preventDefault();ev.stopImmediatePropagation()}
+},true);
+
+// A place belongs to a specific answer. Freeze its edition for this stop, including a reloaded voyage.
+function align22(host,slots){
+ if(!s.theme||!slots.length||ssQuiet20()||prefs13.books==='hide')return;
+ const scene=s.theme+'.'+s.at+(s.at==='try7'?'.'+s.via7:'');
+ const sig=scene+'|'+slots.map(x=>x.innerText.trim()).join('|');
+ let plan=pairPlan22(slots);
+ if(!plan||!plan.some(k=>k!==undefined))return;
+ if(s.edition22?.sig===sig&&Array.isArray(s.edition22.keys)){
+   plan=plan.map((k,i)=>{
+    const saved=s.edition22.keys[i];
+    if(k===undefined)return k;
+    return safe13(saved)&&eventBooks9([saved]).length?saved:k
+   })
+ }
+ const used=new Set();
+ for(let i=0;i<slots.length;i++){
+  const opt=slots[i],id=plan[i];if(id===undefined)continue;
+  let box=opt.closest('.storyChoice');
+  box?.querySelectorAll('.tyStrip').forEach(e=>e.remove());
+  if(!id||used.has(id)||!safe13(id))continue;
+  const html=storyLinks([id]);if(!html)continue;
+  used.add(id);
+  if(!box){box=document.createElement('div');box.className='storyChoice';opt.before(box);box.append(opt)}
+  box.insertAdjacentHTML('beforeend',html);
+  const pair=ssSlots20[scene]?.[i];
+  if(ssAllowed20(pair)&&ssPairs20[pair]?.a===id)box.querySelector('[data-story]').dataset.exchange20=pair;
+ }
+ if(scene==='practice.early'&&s.kind===1&&s.route!=='early'){
+   const a=host.querySelector('[data-story="ruth"]'),b=host.querySelector('[data-story="night"]');
+   if(a&&b)for(const book of [a,b])book.setAttribute('data-ty-keys','ruth night')
+ }
+ s.edition22={sig,keys:plan};
+}
+
+// The scene keeps its real choice and story buttons, even while the dialog replaces its content.
+function stageBook22(k){
+ const b=[...stage.querySelectorAll('.linkedCD [data-story],#books21 [data-story],.memoryCD [data-story]')].find(n=>n.dataset.story===k);
+ return b?.isConnected?b:null
+}
+function storyActions22(more,resume,main,childOf,k){
+ const original=()=>more+'<footer class="tyControls">'+resume+'<button type="button" class="tyBack" data-ty-close>回到船上</button></footer></article>';
+ if(ssQuiet20()||s.at==='welcome'||prefs13.books==='hide')return original();
+ // Only a live main-scene button or its single child inherits the two ways home.
+ const origin=childOf&&layer.open?inside.querySelector('.reader22')?.dataset.origin22:main&&!layer.open?k:'';
+ if(!origin||childOf&&childOf!==origin)return original();
+ const b=stageBook22(origin),host=b?.closest('.dialogue');
+ if(!host||!host.querySelector('.answers .opt'))return original();
+ const alt=[...host.querySelectorAll('.linkedCD [data-story],#books21 [data-story]')].some(n=>n!==b&&n.dataset.story!==origin);
+ const list=group21?.host===host&&group21.list.isConnected&&alt;
+ const parent=childOf?resume:'',paired=childOf?'':resume;
+ return '<footer class="tyControls reader22" data-origin22="'+esc(origin)+'">'+
+  '<button type="button" data-return22="answer" data-ty-close class="tyBack">換我回答。</button>'+
+  (list?'<button type="button" data-return22="listen" class="tyAside">再聽聽別的老師</button>':'')+
+  parent+'</footer>'+more+(paired?'<div class="paired22">'+paired+'</div>':'')+'</article>'
+}
+function comeBack22(b,listen){
+ if(!b?.isConnected||!stage.contains(b)||layer.open)return;
+ const host=b.closest('.dialogue'),g=group21?.host===host?group21:null;
+ if(!host)return;
+ const paired=b.closest('.storyChoice')?.querySelector('.opt');
+ const note=host.querySelector('.ssBack20:not(.cueReplyCD)');
+ const choices=host.querySelector('.answers');
+ if(g&&g.fold.hidden===listen)toggle21(listen,false);
+ // Preserve only a newly earned response. Do not select a reply or rebuild the scene.
+ if(!listen&&note&&choices)choices.before(note);
+ const rows=[...host.querySelectorAll('.linkedCD [data-story],#books21 [data-story]')];
+ const target=listen?(rows.includes(b)?b:rows.find(el=>el.offsetWidth)||g?.trigger):(paired||choices?.querySelector('.opt')||g?.trigger);
+ if(!target?.isConnected)return;
+ target.focus({preventScroll:true});
+ requestAnimationFrame(()=>{
+   if(layer.open||!target.isConnected||!target.offsetWidth)return;
+   const item=target.getBoundingClientRect();
+   const head=(listen?host.querySelector('.askE'):host.querySelector('.questionE'))?.getBoundingClientRect();
+   const last=(listen?target:choices)?.getBoundingClientRect();
+   const top=head?.height?head.top:(choices?.getBoundingClientRect().top??item.top);
+   const bottom=last?.height?last.bottom:item.bottom;
+   const nav=document.querySelector('.top')?.getBoundingClientRect();
+   const edge=Math.max(12,Math.min(nav?.bottom||0,innerHeight/4)+8);
+   const end=innerHeight-18;
+   // Keep the saved ship position wherever possible, including on a rotated screen.
+   if(bottom-top>0&&bottom-top<=end-edge){
+     if(top<edge)window.scrollBy(0,top-edge);
+     else if(bottom>end)window.scrollBy(0,bottom-end)
+   }else if(item.top<edge||item.bottom>end){
+     target.scrollIntoView({block:'center',behavior:'instant'})
+   }
+ })
+}
+document.addEventListener('click',e=>{
+ const action=e.target.closest('#layerBody .reader22 [data-return22]');
+ if(!action||!layer.open||action.disabled)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(inside.querySelector('[data-card9]')?.dataset.leaving21)return;
+ const b=stageBook22(action.closest('.reader22').dataset.origin22);
+ if(!b)return closeLayer();
+ // This also recovers the launcher after forward navigation and native iOS taps.
+ lastFocus=b;
+ closeLayer(()=>comeBack22(b,action.dataset.return22==='listen'))
+},true);
+
+function groupStories21(){
+ stage.classList.remove('active22');document.body.classList.remove('deckActive22');
+ const old=group21;
+ group21=null;
+ const host=s.at==='welcome'?stage.querySelector('#w7-reply'):stage.querySelector('.dialogue');
+ if(!host||ssQuiet20()&&s.at!=='restStay8'||['others','listen7','classic7','end'].includes(s.at))return;
+ const slots=[...host.querySelectorAll('.answers .opt')];
+ align22(host,slots);
+ const strips=[...stage.querySelectorAll('.tyStrip')],notes=[];
+ for(const p of host.querySelectorAll('.talk p')){
+   const hit=asides21.find(r=>p.textContent.startsWith(r[0]));
+   if(!hit)continue;
+   const msg=p.textContent.replace(hit[1],'').trim();
+   if(msg)notes.push(msg);
+   const root=p.closest('.talk');
+   if(hit[1])p.textContent=hit[1];else p.remove();
+   if(!root.querySelector('p'))root.remove()
+ }
+ const tail=host.querySelector('.tail21');
+ if(prefs13.books==='hide'){strips.forEach(n=>n.remove());tail?.remove();return}
+ boatCD(host);
+ if(!strips.length&&!notes.length&&!tail)return;
+ const make=(tag,name)=>{const e=document.createElement(tag);e.className=name;return e};
+ const list=make('section','library21'),fold=make('div','sceneBooksCD'),trigger=make('button','show21'),rows=[];
+ fold.id='books21';fold.hidden=true;
+ const keys=new Set();
+ // Only rows already attached by tie11 belong to a choice. Never zip by order.
+ const linked=n=>n.closest('.storyChoice')?.querySelector('.opt');
+ for(const node of strips.sort((a,b)=>Number(!!linked(b))-Number(!!linked(a)))){
+   const opt=linked(node),slot=opt?slots.indexOf(opt):-1;
+   for(const b of [...node.querySelectorAll('[data-story]')]){
+     const k=b.dataset.story;
+     if(keys.has(k)){b.remove();continue}
+     keys.add(k);
+     const title=b.querySelector('.tyStoryTitle');if(title)title.textContent=stories[k].title;
+     const credit=b.querySelector('b');if(credit)credit.textContent=slot>=0?(titles22[k]||stories[k].title):stories[k].name;
+     if(slot>=0){
+       b.dataset.slot21=String(slot+1);
+       b.setAttribute('aria-label','聽故事，'+(titles22[k]||stories[k].title)+'，對應「'+opt.innerText.trim()+'」'+(b.dataset.tyRead==='true'?'，讀過了':''));
+     }
+   }
+   if(!node.querySelector('[data-story]')){node.remove();continue}
+   if(slot>=0){
+     node.hidden=true;node.classList.add('linkedCD');node.id='rowCD-'+rows.length;
+     if(!opt.id)opt.id='answerCD-'+slot;
+     node.setAttribute('aria-labelledby',opt.id);
+     node.removeAttribute('aria-label');rows.push(node)
+   }else fold.append(node)
+ }
+ if(notes.length){
+   for(const n of notes){let p=make('p','aside21');p.textContent='船夫　'+n;fold.append(p)}
+ }
+ if(tail)fold.append(tail);
+ if(!keys.size&&!notes.length&&!tail)return;
+ const label=s.at==='restStay8'?'想聽個故事':'那，別的老師呢？';
+ trigger.type='button';trigger.setAttribute('aria-expanded','false');
+ trigger.setAttribute('aria-controls',[fold,...rows].map(n=>n.id).join(' '));
+ trigger.innerHTML=book+'<span>'+label+'</span><span aria-hidden="true" class="caret21">⌄</span>';
+ list.append(trigger,fold);
+ const answers=host.querySelector('.answers');
+ const close=make('button','close21');close.type='button';close.textContent='收起故事，回去回答';close.hidden=true;
+ if(answers)answers.before(list);else host.append(list);
+ list.after(close);
+ group21={host,list,fold,trigger,close,answers,rows,label,at:s.at,theme:s.theme,owner:s};
+ prepareE(group21);
+ trigger.addEventListener('click',()=>toggle21(fold.hidden,true));
+ close.addEventListener('click',()=>toggle21(false,true));
+ if(old&&!old.fold.hidden&&old.at===s.at&&old.theme===s.theme&&s.at!=='welcome'&&(old.owner===s||sameSceneCD))toggle21(true,false)
+}
+let sameSceneCD=false;
+function toggle21(open,reveal){
+ const g=group21;if(!g||!g.list.isConnected)return;
+ return flipE(g,open,reveal)
+}
 function ssBack20(){
  const card=inside.querySelector('[data-exchange20][data-card9]');
  const id=card?.dataset.exchange20;
- if(!id||!ssPairs20[id]||ssQuiet20()||prefs13.books==='hide')return;
+ if(!id||!ssPairs20[id]||ssQuiet20()||prefs13.books==='hide'||!card.dataset.delta21)return;
  const b=stage.querySelector('[data-exchange20="'+id+'"][data-story]');
- if(!b)return;
- const depth=+card.dataset.finished20||0;
- const msg=ssLine20(id,depth===2?'two':depth===1?'one':'skip');
- if(!msg)return;
- const strip=b.closest('.tyStrip');
- if(!strip)return;
+ if(!b||b!==lastFocus||!b.offsetWidth)return;
+ const depth=ssDepth20(id);if(!depth)return;
+ const msg=ssLine20(id,depth===2?'two':'one');if(!msg)return;
+ const root=b.closest('.memoryCD,.tyStrip');if(!root)return;
  stage.querySelectorAll('.ssBack20').forEach(e=>e.remove());
- const p=document.createElement('p');p.className='ssBack20';p.setAttribute('role','status');
- p.innerHTML='<small>船夫</small> '+esc(msg);
- strip.after(p);
- requestAnimationFrame(()=>{
-  if(!p.isConnected||layer.open)return;
-  const r=p.getBoundingClientRect(),br=b.getBoundingClientRect();
-  if(r.bottom>window.innerHeight-28||br.top<0)b.scrollIntoView({block:'center',behavior:'instant'});
- })
+ const p=document.createElement('p');p.className='ssBack20'+(b.hasAttribute('data-cue-cd')?' cueReplyCD':'');p.setAttribute('role','status');
+ p.innerHTML='<small>船夫</small> '+esc(msg);if(root.closest('.storyChoice'))root.closest('.answers').before(p);else root.after(p)
 }
+
+
 function ssRead20(card){
- if(!card?.dataset.exchange20)return;
- const id=card.dataset.exchange20,p=ssPairs20[id],k=card.dataset.card9;
- const before=+card.dataset.finished20||0;
- const n=k===p.a?Math.max(before,1):k===p.b&&before>0?2:before;
- if(n<=before)return;
- card.dataset.finished20=String(n);
- ssDepths20.set(id,Math.max(n,ssDepth20(id)));
+ const id=card?.dataset.exchange20,p=ssPairs20[id];if(!p)return;
+ const k=card.dataset.card9,before=ssDepth20(id);
+ if(k===p.b)pairB21.add(id);
+ const lead=k===p.a||before>0;
+ const now=lead?(pairB21.has(id)?2:1):0;
+ if(now>before){ssDepths20.set(id,now);card.dataset.delta21='1'}
+ card.dataset.finished20=String(Math.max(before,now))
+}
+function sync21(){
+ for(const b of inside.querySelectorAll('[data-more9]')){
+   const st=b.querySelector('.status9');if(st&&tuesdayTales.seen(b.dataset.more9))st.textContent='已讀'
+ }
+}
+function wait21(card,ms=900){
+ card.dataset.notBefore20=String(performance.now()+ms);
+ setTimeout(()=>{if(card.isConnected&&layer.open)rememberRead13()},ms+30)
+}
+function return21(){
+ return !!(lastFocus?.isConnected&&stage.contains(lastFocus)&&lastFocus.closest('.memoryCD,.linkedCD,#books21'))
+}
+function focus21(){
+ const b=lastFocus;
+ if(!b?.isConnected||layer.open||!stage.contains(b)||!b.offsetWidth)return;
+ const top=b.getBoundingClientRect().top;
+ const end=(stage.querySelector('.ssBack20')||b).getBoundingClientRect().bottom;
+ if(top<60||end>innerHeight-14)window.scrollBy(0,end-top>innerHeight-86?b.getBoundingClientRect().top-72:top<60?top-68:end-innerHeight+16)
 }
 function ssRestore20(reading){
- ssDepths20.clear();
+ ssDepths20.clear();linked21.clear();pairB21.clear();
+ for(const [id,p] of Object.entries(ssPairs20)){
+ if(reading?.links21?.includes?.(id))linked21.add(id);
+ if((reading?.child21?.includes?.(id)||reading?.ky20?.[id]===2)&&finished15.has(p.b))pairB21.add(id)
+ }
+ if(Array.isArray(reading?.links21))for(const tag of reading.links21.slice(-1024))if(typeof tag==='string'&&/^book[|][a-z0-9|._-]{1,150}$/i.test(tag))linked21.add(tag);
  for(const [id,n] of Object.entries(reading?.ky20||{})){
   const p=ssPairs20[id];
   if(!p||!finished15.has(p.a))continue;
@@ -1335,6 +1878,73 @@ const guestFlags11={"F205":1,"F303":1,"F502":1,"F603":1,"F606":1,"L0012":1,"L016
 const trips11=new Map(), visits11=new Map();
 // A story counts once per trip. Never persist the question, answer or name of a route in this key.
 const balanceKey13='ironyogai.ferry.stories13';
+// Replies that change wording after a player chooses another way through the loop.
+const variants22={
+ 'practice.after':{'我先休息，下午回妳好嗎？':[],'我先去上課，下午回妳好嗎？':[],'我先練一下，下午回妳，好嗎？':[],'好啊，不過只有五分鐘喔。':['jo'],'要不要陪我一起練？':['K070.7'],'一起去上下一堂？':['K070.7'],'下次早五分鐘到，我們那時聊？':['jo']},
+ 'practice.again':{'一直說要去，結果沒去。':['sub5'],'我其實還是想睡到自然醒。':['marque']},
+ 'practice.choice':{'接代課。下課去當學生。':['L1045'],'接代課，下課留一點休息時間。':[],'今晚提早休息。':['L1772']},
+ 'practice.early':{'十點半，把備課本闔起來。':[],'手機拿去客廳充電。':['night'],'先把明天的東西收好。':['L1114'],'把墊子鋪在床邊。':['F203']},
+ 'practice.night':{'我先躺十分鐘。':[]},
+ 'sub.first7':{'送出「可以，這個月剛好少兩堂。」':['kat']}
+};
+// Six-route v03 decisions indexed by scene, row and actual reply.
+const titles22={"van":"Zoë 和 Adam 談放晴後的教室","K004.P024":"Matt 先把姊妹算進去","L0801":"Joanne 把課教慢了","K137.P022":"Jock 烤肉，兩班竟有熟人","K063.33-34":"Richard 的調息班難湊人","K024.P022":"Laura 問昨晚睡得好嗎","L1377":"Pamela 聽懂了，手腳呢？","L1501":"朋友一問，Rebecca 就點頭","F502":"J. Brown 的週六又沒了","L0203":"Brett 挨家問缺不缺代課","L1372":"Nyk 那張紫色履歷","L1050":"Laurie 兩班連著教","K147.1":"Adam 盤腿盤到忘了左右","K114.P018":"David 開了畫廊，偷偷練","K162.P085":"Jason 六分鐘後教烏鴉","K020.P118":"Linda 又卡在 P 開頭","K060.P005":"Adam 退了師訓","K038.P001":"Zoë 念工程，週教十六堂","L0787":"J. Brown 發現沒人看他","O10":"小鋼炮的班只來一個人","O14":"小鋼炮還沒喊吐氣","O15":"小鋼炮說休息，手還在撐","F102":"老師塞車，全班看著 Abby","F103":"J. Brown 把鑰匙交給老師","S193":"J. Brown 敢空下週日嗎？","L0615":"Giana 一家就接了八堂","L0277":"J. Brown 少算了五堂課","L1281":"Nadine 從二十堂留到兩晚","L1282":"Nadine 練到一半停了","L0862":"Jonathan 找老學生","L0048":"Aimee 一抬頭，老師在旁邊","L1856":"J. Brown 少一堂，怎麼算？","L0988":"J. Brown 免報名，誰敢來？","L1544":"Roberta 還有麵包店的班","L0614":"停課後，學生發訊息找 Giana","L1772":"Todd 昨晚九點就睡了","K039.P016":"Kranti 上完晚課更清醒","K017.214-216":"天天都一樣，Shandor 怎麼想？","K040.1":"Adam 一上樓就像要感冒","K001.48":"Paul 有了孩子，行程呢？","K199.13":"Tova 得散會去接孩子","K088.P009":"Eddie 五點四十五就開課","L1392":"Paul 的老師問完就走了","L0388":"Danielle 不趕車了，還走好快","L0972":"Kari 的空堂只剩狗毛","L0742":"Jenny 的學生朝哪邊？","K108.P276":"Darby 試了學生的壓肩法","L0364":"Dan 的課表上全是自己","K080.P013":"Adam 一路教到週六早上","L1045":"Laurie 終於喝完一杯茶","K114.13":"兩個大衛，一通代課電話","F101":"Melissa 才下課又被邀上課","F201":"Cathy 做完站姿就收墊","sub5":"Shannon 說起五點的代課","night":"Marque 半夜一醒就滑手機","marque":"Marque 想多睡，教完再練","cathy":"十點半，才輪到 Cathy 練","jo":"Jo 下課後怎麼告辭？","job":"Shannon 找兼職付帳單","lin2":"林欣諭先去會館當學生","shan":"Shannon 八堂備幾份？","F503":"Day 等了好幾週的學生","jb":"J. Brown 把課縮短了","K118.7":"Adam 隔壁是夜店","K034.12":"Clayton 從挑歌到挑字","K010.12":"Cathy 今天腰沒昨天鬆","K042.31":"Lotta 大休息完再倒立","K015.9":"Ty 上兩堂就痠得舉不起手","K092.11":"Adam 頭一天就遲到半小時","K077.51":"Paul 退休只退了一半","K070.7":"Rodney 和朋友初試瑜珈","K091.P003":"Adam 班上人人想加動作","K093.1":"Adam 練習前先找浴巾","K139.P003":"John 想坐後面旁聽","K148.P013":"J. Brown 換個問法","K149.P005":"解封後誰上 Adam 網課？","K179.P014":"Jimmy 怕兩班學生搞混","K183.P073":"Richard 班上誰示範？","K099.P071":"兩位老師教完去哪？","K106.P026":"Nicky 說不教，卻留下了","K071.20":"Adam 下課去哪喝咖啡？","L0200":"Brett 想記住這段順序","L0153":"Blair 聽完才知道在問誰","L1714":"馬拉松擋住 J. Brown 的路","L1168":"J. Brown 一堂課兩個名字","L1138":"Katharine 被拖堂半小時","L1114":"Lizzie 媽媽連起司都寫了","L1342":"J. Brown 練十分鐘教一小時","L0337":"朋友勸 Clive 漲價","L0391":"Danielle 替輪班族做課卡","L0600":"Genny 問，人多就要打折嗎？","L1245":"老師搬家，Melissa 接班","L1322":"J. Brown 唱到深夜還有早課","L1587":"Ruth 接班，學生念舊","L1279":"Nadine 忙完花市去上課","L1606":"Sage 讓鐵人選哪一版？","L1451":"Rachel 清晨穿過北京練習","L0531":"Elisa 想少教，卻少過頭了","L1371":"Nyk 又得從毯子講起","L0035":"Aimee 看到六小時的課表","L0943":"離 Julie 兩百公尺，離學生呢？","L1614":"換了班，J. Brown 又跳了","S145":"Paul 靜坐靠煮蛋計時器","S079":"Jason 從大休息開始","S047":"J. Brown 試著一天不看螢幕","S024":"Britta 忘了課名，還記得感覺","F204":"Ruth 想等論文寫完再練","F601":"Laurie 遇上房租漲了","p10":"小鋼炮推了課，等排課","F605":"Concetta 推著一車濕墊子","F202":"Mariela 生完孩子怎麼練？","K056.P006":"Adam 舉了牌，還得說教什麼","K033.8":"學生躺下，Judith 忙什麼？","O11":"小鋼炮聽懂學生想練什麼","O16":"小鋼炮想到哪個三角式？","F302":"Adam Rumack 凌晨三點起床","F402":"Judith 把戰士三教成溜冰","F602":"Blair 又回到老地方","K021.5":"Talia 這班三人，那班排隊","K034.P007":"Clayton 沒忘記簽約那天","K048.P008":"Ellen 回挪威找不到老師","K090.22":"Daniel 發現自己也在招生","K185.P023":"找 Divya 上私課的人多了","L0420":"David 網課怎麼算時間？","L0521":"Eddie 說自己還不夠格","L0537":"J. Brown 九年後收到報名表","L0578":"Frank 一句話嚇著了誰？","L0750":"Jessamyn 在廚房教瑜珈","L0919":"Judith 吃出一張招生傳單","L0924":"Judith 想教課好請假","L1263":"Michael 談工時差了一天","L1737":"Susi 報價最怕一聲好","S061":"Frank 第一次領固定薪水","adam":"Adam 六點教，幾點練？","clay":"Clayton 練完再加半套？","cook":"Adam 白天做菜晚上教課","cover":"Shannon 先教人接班","insta":"Adam 的早課剩不到十人","jivana":"Jivana 聽了一堂問句","lin":"林欣諭的五個呼吸有多長？","me":"小鋼炮自己談鐘點費","p12":"小鋼炮以前代課像探險","p8":"小鋼炮週日還幫忙嗎？","p9":"學生喜歡，小鋼炮卻被撤課","ruth":"Ruth 趕在上班前練習","vah":"Vahid 下課後記了幾筆","F203":"Jessamyn 練前先搬家具","fran":"Francesca 又上班了","kat":"Kat 接遍代課，水費呢？","prep":"Rebecca Wooden 試排新課","family":"Sarah Beth 陪兒子吃早餐","three":"J. Brown 數了數，今天三個人","drive":"Natalie 還沒算車程","door":"代課老師等了半堂才開門","snooze":"Amanda 在被窩裡開會"};
+const fresh22={"door":{"name":"一位代課老師","title":"有固定班了，門卻還沒開","show":"Rachel Yoga · When to say “no” to a yoga job，讀者來信，非作者經歷","time":"","url":"https://rachelyoga.com/saying-no/","paragraphs":["代了一陣子課，終於有人問，要不要固定教？","這位老師有點猶豫。","有時候，人到了才知道課取消了。有時候，換教室也沒人跟她說。","還有一回，門是鎖的。","等到門打開，半堂課都過了。"],"art":"a0"},"drive":{"name":"Natalie Suppa","title":"一堂二十，還沒算車程","show":"Passion Project #65 · 約 28:49，回憶 2019 年個案，沿用原幣數字","time":"","url":"https://www.buzzsprout.com/2142266/episodes/18516934-65-natalie-suppa-yoga-overnight-success-that-took-six-years","paragraphs":["Natalie 剛開始教課，有的地方一星期只排得出一堂給她。","那她去了幾個地方？","十幾個。","她回想那時一堂拿二十塊。得早到十五分鐘，有時候半小時。前後算算，已經兩個鐘頭。","欸，車還沒開喔。"],"art":"n01"},"family":{"name":"Sarah Beth","title":"早飯跟兒子吃，信在停車場回","show":"Lindywell · Sarah Beth 訪問，談一天的作息","time":"","url":"https://lindywell.com/blog/sarahbethyoga/","paragraphs":["Sarah Beth 講起她那時候的早上。","先生出門上班，她跟兒子吃早餐。","九點半，兩個人出發去健身房。兒子常常在路上睡著。","那，到了呢？","車停好。兒子接著睡。","媽媽在停車場回信。"],"art":"breakfast8"},"fran":{"name":"Francesca Eckersley-Wright","title":"來當學生，聽兩句又上班了","show":"Momoyoga · Breaking out of habits","time":"","url":"https://www.momoyoga.com/en/blog/what-i-learned-about-myself-as-a-yoga-teacher-by-going-to-other-yoga-classes","paragraphs":["好不容易，今天換她當學生。","老師說了一句口令。","她心裡想，欸，這句好。","下禮拜可以拿來教。","","……又上班了。"],"art":"n08"},"kat":{"name":"Kat Heagberg","title":"代課都接了，水費還沒繳","show":"Yoga International · Saying “yes” to every class I was offered","time":"","url":"https://yogainternational.com/article/view/the-five-biggest-mistakes-ive-made-as-a-yoga-teacher-so-far/","paragraphs":["以前，問 Kat 能不能代課，答案很好猜。","可以。","從城的這頭趕到那頭。晚上教到很晚，隔天四點就得爬起來。","有時候她好希望今天一個人也別來。這樣就可以回家睡一下。","轉念一想。","不行，得來十個。","這個月的水費還沒著落。"],"art":"b0"},"prep":{"name":"Rebecca Wooden","title":"新課先鋪張墊子試試","show":"How I sequence my vinyasa yoga classes","time":"","url":"https://www.rebeccawoodenyoga.co.uk/blog/how-i-sequence-my-classes","paragraphs":["以前，一想到下禮拜又要排一套新的，Rebecca 就有點慌。","後來她有了想法，會先挑點音樂，留一段時間，自己動動看。","有些地方，動起來怪彆扭的。","紙上排得好好的，怎麼輪到身體，就有意見了。"],"art":"n06"},"snooze":{"name":"Amanda Manfredi","title":"六點鐘，被窩裡先開會","show":"What Is Mysore Practice? · 早晨的自述","time":"","url":"https://www.amandamanfredi.com/amanda-manfredi-yoga-and-photography-1/2012/12/24/what-is-mysore-practice","paragraphs":["Amanda 說，她的邁索爾練習，早上六點就開始了。","先按掉鬧鐘。","今天是不是該休息了？棉被外面那麼冷。搞不好還在下雨。","欸，今天會不會剛好是月休日？","光是跟自己商量這件事，就花了至少十分鐘。","鬧鐘又響了。"],"art":"alarm8"},"three":{"name":"J. Brown","title":"下午只來三個，他好高興","show":"JB174 · L1674 · 0:10–13:37 主持人開場，非來賓經歷","time":"","url":"https://www.jbrownyoga.com/yoga-talks-podcast/2024/10/she-coombes","paragraphs":["教室擺得下八、九個人。","J. Brown 算過，一堂能有三、四個人來，現場教課的收入，就能摸到疫情前的低標。","有一天，早上四個，下午三個。","他好高興。","更讓他高興的，是附近大學的學生，真的有人來了。","他自己第一堂瑜珈課，也是在大學上的。"],"art":"studioPM"}};
+const groups22={"sub":["door","family","kat","drive"],"practice":["kat","fran","prep"],"rest":["prep","snooze"],"teach":["prep","fran"],"class":["three"],"income":["drive"]};
+const choicePairs22={"class.again7|0|欸，怎麼又在數了？":[0,"three"],"class.again7|1|我有我的難處啊。":[1,"L0943"],"class.again7|2|等一下，剛剛怎麼走到這裡的？":[2],"class.cut7|0|先跟今天來的三個人聊聊。":[3,"K024.P022"],"class.cut7|1|同一個動作，讓大家自己選。":[4,"L1606"],"class.cut7|2|去問櫃檯，還差幾個人？":[5,"L0988"],"class.first7|0|上個月還坐滿一整排耶。":[6,"van"],"class.first7|1|再這樣下去，會不會停班？":[7,"K063.33-34"],"class.first7|2|我是不是教得太無聊了？":[8,"L0801"],"class.first7|3|欸，今天可以一個一個問了。":[9,"K024.P022"],"class.replay7|0|再來一次。我想換個做法。":[10],"class.replay7|1|其他老師也有過嗎？":[11,"L0862"],"class.replay7|2|我受不了了，直接給我個建議。":[12],"class.second7|0|好，一人排一點。":[13,"K091.P003"],"class.second7|1|試試看最近很紅的主題。":[14,"L1168"],"class.second7|2|帶快一點，才有練到的感覺。":[15,"L1614"],"class.third7|0|今天太累了嗎？我可以調整。":[16,"K024.P022","K010.12"],"class.third7|1|下週我換一套，妳有空就來。":[17,"F503"],"class.third7|2|糟了，只剩兩個人怎麼辦？":[18,"three"],"class.try7.0|0|好，再來一次。照你的速度。":[19],"class.try7.0|1|想再多留一會兒，就跟我說。":[20,"lin"],"class.try7.1|0|想歇一下的先坐，下一輪再跟我們一起。":[21,"L1282"],"class.try7.1|1|今天再練一次，下一堂也留著。":[22,"K017.214-216"],"class.try7.2|0|寫一小段，讓新生知道會上什麼。":[23,"K056.P006"],"class.try7.2|1|圈起下週五，那天再問。":[24],"income.again7|0|我又在等別人告訴我哪天有空。":[25,"p10","L1281"],"income.again7|1|我有我的難處啊。":[26,"L1856"],"income.again7|2|等一下，剛剛怎麼走到這裡的？":[27],"income.cut7|0|我想直接跟開班的人談。":[28,"L0600"],"income.cut7|1|那，去大會館看看。":[29,"L0615","L0203"],"income.cut7|2|我想先找一份兼職。":[30,"L1544","job"],"income.first7|0|下個月又少一筆了。":[31,"L0531"],"income.first7|1|我還敢空一天不排課嗎？":[32,"S193"],"income.first7|2|一起練了兩年。還見得到他們嗎？":[33,"L0614"],"income.first7|3|我先問問開班的人。":[34,"me"],"income.replay7|0|再來一次，我想換個做法。":[35],"income.replay7|1|其他老師也有過嗎？":[36,"L1544","L1263"],"income.replay7|2|我受不了了，直接給我個建議。":[37],"income.second7|0|遠一點也接。先補上這一堂。":[38,"drive"],"income.second7|1|去大會館問問，說不定能多排幾堂。":[39,"L0615"],"income.second7|2|把其他有空的晚上也報給櫃檯。":[40,"L1281"],"income.third7|0|等我課表排好，再跟你說。":[41,"p10"],"income.third7|1|跑一趟太趕，這次先算了。":[42,"L0388"],"income.third7|2|先約個電話，行嗎？":[43],"income.try7.0|0|大家哪一天真的來得了？":[44,"L1050"],"income.try7.0|0|好，我就這樣跟他說。":[45],"income.try7.0|1|最低人數跟場租，先問清楚。":[46,"F601"],"income.try7.1|0|我想要穩定一點的課。":[47,"S061"],"income.try7.1|1|兩堂連排，就不用來回跑。":[48,"L1050"],"income.try7.1|2|我也想當學生，認識其他老師。":[49,"lin2"],"income.try7.2|0|我想繼續教現在的兩個班。":[50,"L1263"],"income.try7.2|1|我想先知道扣掉交通還剩多少時間。":[51,"drive","L0388"],"practice.after|0|可以啊，妳說。":[52,"L0153"],"practice.after|1|可以，不過我只有五分鐘喔。":[53,"jo"],"practice.after|2|我先去上課，下午回妳好嗎？":[54],"practice.after|2|我先練一下，下午回妳，好嗎？":[55],"practice.after|2|我想先休息，下午回妳好嗎？":[56],"practice.after|3|妳也要上下一堂嗎？一起去？":[57,"K070.7"],"practice.after|3|我們約下一堂課前五分鐘聊？":[58,"jo"],"practice.after|3|要不要陪我一起練？":[59,"K070.7"],"practice.again|0|等一下，你是不是問過我了？":[60],"practice.again|1|上週好像也沒練到。":[61,"sub5"],"practice.again|1|有練一點，跟我想的不太一樣。":[62,"F201"],"practice.again|2|我明明記得有排啊。":[63,"sub5"],"practice.ask|0|可以啊，我剛好有空。":[64,"K114.13"],"practice.ask|1|在哪裡？我看一下來不來得及。":[65,"L1714"],"practice.ask|2|這個月課比較少，我想接。":[66,"kat"],"practice.ask|3|不好意思，明早十點我有約了。":[67],"practice.breathe|0|算，這就是我今天的練習。":[68,"F201","L1282"],"practice.breathe|1|跟我想練的，還是差很多。":[69,"L1342"],"practice.breathe|2|我好久沒這樣坐著了。":[70,"L1045"],"practice.chat|0|對啊。她剛剛那個表情，超可愛。":[71],"practice.chat|1|我只是不太會拒絕人。":[72,"p8"],"practice.chat|2|……等一下，現在幾點了？":[73,"L1138"],"practice.choice|0|這堂我不接，十點已經有約了。":[74,"p8","S193","F502"],"practice.choice|1|接代課，但把下課那段留下來。":[75,"cathy"],"practice.choice|2|試試看，在教課前先練。":[76,"K088.P009"],"practice.choice|3|我現在真的不能少接這堂課。":[77,"kat"],"practice.circle|0|我好像真的一直在繞圈圈。":[78,"F502"],"practice.circle|1|可是，這些事我都得做啊。":[79,"F605"],"practice.circle|2|其他老師也會這樣嗎？":[80,"sub5"],"practice.circle|3|那我可以怎麼走出去？":[81],"practice.early|0|把手機放客廳，現在就睡。":[82,"night"],"practice.early|0|現在，手機留在客廳。":[83,"night"],"practice.early|1|先把墊子鋪好。":[84,"F203"],"practice.early|1|先跟同學約好，七點教室見。":[85,"ruth"],"practice.early|1|闔上備課本。":[86],"practice.early|2|我再備個課，應該很快。":[87,"shan"],"practice.echo|0|送出。":[88],"practice.echo|1|等一下，我真的有空嗎？":[89,"L0364"],"practice.echo|2|我想看看上星期的課表。":[90],"practice.echo|3|這一堂的收入，我還是需要。":[91,"kat"],"practice.income|0|我也想過，要不要找個副業。":[92,"L1544"],"practice.income|1|我喜歡教課，只是不想每堂都得接。":[93,"K185.P023"],"practice.income|2|今天先聽到這裡就好。":[94],"practice.last|0|今天啊，我教了四堂。":[95,"L0277"],"practice.last|1|上個禮拜吧。":[96],"practice.last|2|老實說，我也忘了。":[97,"S024"],"practice.last|3|我只是想當一次學生。":[98,"fran","O10"],"practice.move|0|去上隔壁十一點的課。":[99,"L1279"],"practice.move|0|我教完再練。":[100,"cathy"],"practice.move|0|教完先補個眠。":[101],"practice.move|1|今天提早上床。":[102,"L1772"],"practice.move|1|改上早上七點那堂。":[103,"L1451"],"practice.move|1|明天早點起來練。":[104,"L1451"],"practice.move|2|下星期二再當學生。":[105,"L1045"],"practice.move|2|下星期二再睡到飽。":[106,"marque"],"practice.move|2|挪到下個星期二。":[107],"practice.night|0|真的好累，關燈吧。":[108,"K040.1"],"practice.night|1|十分鐘也好。":[109,"L1342","F201"],"practice.night|2|先把明天的課備完。":[110,"prep"],"practice.night|3|明天早點起來好了。":[111,"L1451"],"practice.note|0|上啊，我跟自己約好了。":[112,"cathy"],"practice.note|0|上啊，這次換我當學生。":[113,"K070.7"],"practice.note|0|嗯，我想睡到自然醒。":[114,"marque"],"practice.note|1|換個時間。這次，我自己寫。":[115],"practice.note|2|我還不知道。便條先給我。":[116],"practice.note|3|我想把這個早上留給睡覺。":[117,"marque"],"practice.protected|0|跟自己約的，也算有約啊。":[118,"S193"],"practice.protected|1|其實我猶豫了很久。":[119,"L1281"],"practice.protected|2|少一堂課，還是會心疼。":[120,"L0531"],"practice.rush|0|快走，還要換衣服。":[121,"L0388"],"practice.rush|1|我想先坐一分鐘。":[122,"S145"],"practice.rush|2|那就等回家再說。":[123],"practice.save|0|還是有點心疼那堂課。":[124,"kat"],"practice.save|1|比我想像中容易耶。":[125],"practice.save|2|突然有點期待明天了。":[126],"practice.sheet|0|自己練習":[127,"K093.1"],"practice.sheet|1|去上別人的課":[128,"K070.7"],"practice.sheet|2|睡到自然醒":[129,"marque"],"practice.train|0|你贏啦。我要回家了。":[130],"practice.train|1|還沒下班，明天的課沒備。":[131,"prep"],"practice.week|0|好啊，到了再叫我。":[132],"practice.week|1|等等，我想先把這次的安排改掉。":[133],"practice.where|0|好，這個距離我來得及。":[134,"L1714"],"practice.where|1|來得及，但我已經有約了。":[135,"L1281"],"practice.write|0|自己練習":[136,"K093.1"],"practice.write|1|去上別人的課":[137,"K070.7"],"practice.write|2|睡到自然醒":[138,"marque"],"rest.again7|0|欸，這個杯子倒是沒挪過。":[139],"rest.again7|1|我有我的難處啊。":[140,"F302"],"rest.again7|2|等一下，剛剛怎麼走到這裡的？":[141],"rest.again7|3|今天好累，我可以先躺一下嗎？":[142],"rest.cut7|0|睡前，讓手機先下班。":[143,"S047"],"rest.cut7|1|明天的課，今晚先備到這。":[144],"rest.cut7|2|最後一堂下課，我想早點走。":[145,"jo"],"rest.first7|0|在沙發上坐一下。":[146],"rest.first7|1|翻開明天的教案。":[147,"prep"],"rest.first7|2|滑一下手機就好。":[148,"S047"],"rest.first7|3|放下手機，我想休息了。":[149],"rest.replay7|0|再來一次，我想換個做法。":[150],"rest.replay7|1|其他老師也有過嗎？":[151,"F302"],"rest.replay7|2|我受不了了，直接給我個建議。":[152],"rest.second7|0|看一集。就一集。":[153,"night"],"rest.second7|1|把墊子鋪開，練一下。":[154,"K039.P016"],"rest.second7|2|鬧鐘設六點二十。":[155],"rest.second7|3|關燈，今天先到這裡。":[156],"rest.third7|0|再睡五分鐘。":[157,"snooze"],"rest.third7|1|關掉鬧鐘。等等在車上睡。":[158],"rest.third7|2|起床吧，空堂再備課。":[159,"L0972"],"rest.try7.0|0|泡杯茶，喝完就去睡。":[160],"rest.try7.0|1|把手機留遠一點，先去洗澡。":[161,"S047"],"rest.try7.1|0|圈起上次最想再教的動作。":[162,"L0200"],"rest.try7.1|1|寫一個明天要問學生的問題。":[163,"O11"],"rest.try7.2|0|我得搭車，下次提早五分鐘聊？":[164,"jo"],"rest.try7.2|1|下期我想少排一晚。":[165,"L1281"],"sub.again7|0|我明明有把早上空出來啊。":[166,"F502"],"sub.again7|1|我有我的難處啊。":[167,"L0364"],"sub.again7|2|等一下，剛剛怎麼走到這裡的？":[168],"sub.cut7|0|我先問幾點、在哪裡。":[169,"L1714"],"sub.cut7|1|週六早上，我先寫自己的事。":[170,"F502"],"sub.cut7|2|跟櫃檯談談，以後怎麼代。":[171,"door"],"sub.decline8|0|我想去上一堂課。":[172,"L1045"],"sub.decline8|1|我還想再睡一下。":[173,"marque"],"sub.decline8|2|一起吃早餐吧。":[174,"family"],"sub.first7|0|送出「可以」":[175,"F102"],"sub.first7|0|送出「可以，上次也多虧妳幫忙。」":[176,"L1501"],"sub.first7|1|等等，我怎麼又想回「可以」了？":[177,"kat"],"sub.first7|2|明早有安排了，這次先不接。":[178,"p8"],"sub.first7|3|「地址傳一下好嗎？我看看趕不趕得上。」":[179,"L1714"],"sub.reason8|0|我想教啊。就回「可以」。":[180,"L1245"],"sub.reason8|1|她上次也幫過我。":[181,"L1501"],"sub.reason8|2|這個月少兩堂，先補一堂。":[182,"kat"],"sub.replay7|0|再來一次。這次我慢點回。":[183],"sub.replay7|1|其他老師也有過嗎？":[184,"drive"],"sub.replay7|2|我受不了了，直接給我個建議。":[185],"sub.second7|0|給自己。我搶到那堂課了耶。":[186,"L1045"],"sub.second7|1|給自己。想睡到自然醒。":[187,"marque"],"sub.second7|2|跟家人吃早餐啊。":[188,"family"],"sub.third7|0|被人需要，還滿開心的。":[189,"F102"],"sub.third7|1|那……有固定的班嗎？":[190,"door"],"sub.third7|2|回家再想，我好睏。":[191],"sub.try7.0|0|「我趕不及，這次先不接喔。」":[192,"L0388"],"sub.try7.0|1|「明早我來。下週六請另外找人喔。」":[193,"p8"],"sub.try7.1|0|我要去練習。":[194,"L1451"],"sub.try7.1|1|只想在家吃完早餐。":[195,"family"],"sub.try7.1|2|這次，讓我睡到自然醒。":[196,"marque"],"sub.try7.2|0|我可以固定留週三，週末不行。":[197,"L1281"],"sub.try7.2|1|讓我跟附近兩位老師輪流支援。":[198,"F103"],"teach.again7|0|我昨晚到底在忙什麼？":[199,"prep"],"teach.again7|0|還好，我剛剛有等一下。":[200,"O11"],"teach.again7|1|我有我的難處啊。":[201,"K034.12"],"teach.again7|2|等一下，剛剛怎麼走到這裡的？":[202],"teach.cut7|0|同一個動作。這次我先看他。":[203,"K024.P022"],"teach.cut7|1|把學生那句話，帶到下一堂課。":[204,"O11"],"teach.cut7|2|今天想好好練一段。":[205,"K093.1"],"teach.first7|0|上週教過了，怕他們覺得無聊。":[206,"K017.214-216"],"teach.first7|1|我看不出來，他們到底懂了沒。":[207,"L1377"],"teach.first7|2|自己練的時候，腦子也在備課。":[208,"fran"],"teach.first7|3|我想聽聽上次學生怎麼說。":[209,"O11"],"teach.replay7|0|再來一次，我想換個做法。":[210],"teach.replay7|1|其他老師也有過嗎？":[211,"prep"],"teach.replay7|2|我受不了了，直接給我個建議。":[212],"teach.second7|0|換個大家沒做過的。":[213,"S079"],"teach.second7|1|每個細節都要說清楚。":[214,"O14"],"teach.second7|2|我先從頭練一遍。":[215,"K147.1","prep"],"teach.third7|0|我再說一次，慢一點。":[216,"K108.P276"],"teach.third7|1|你看我。我做一次。":[217,"K183.P073"],"teach.third7|2|嗯，你慢慢說。":[218,"L1392"],"teach.try7.0|0|少說一句，先看他的反應。":[219,"L0787"],"teach.try7.0|1|請他告訴我，哪一句聽不懂。":[220,"L1377","K108.P276"],"teach.try7.1|0|把學生的原話寫下來。":[221,"vah"],"teach.try7.1|1|問問快慢兩邊的人。":[222,"lin"],"teach.try7.2|0|先練完這一小段。":[223,"K042.31"],"teach.try7.2|1|我想坐到別人的課堂上。":[224,"K070.7"]};
+
+function pairPlan22(slots){
+ const code=s.theme+'.'+s.at+(s.at==='try7'?'.'+s.via7:'');
+ const items=Array.from(slots,(el,j)=>{
+   const first=el.querySelector('span')||el;
+   const label=(first.textContent||'').replace(/\s+/g,'').replace(/06:20$/,'');
+   const row=choicePairs22[code+'|'+j+'|'+label];
+   if(!row)return variants22[code]?.[label];
+   const [i,...ids]=row;
+   if(ssQuiet20())return [];
+   if(i===153&&s.nightDoor8!==2)return [];
+   if(i===184&&s.promise8===0)return ['sub5'];
+   if(i===184&&s.reason8!=null&&s.reason8!==0)return [];
+   if(i===28){
+     const q=stage.querySelector('.dialogue .talk')?.textContent||'';
+     if(/怎麼聯絡|直接聯絡|聯絡得到/.test(q))return ['me']
+   }
+   if(i===211){
+     const q=stage.querySelector('.dialogue .talk')?.textContent||'';
+     if(/夠不夠格|夠格教|有資格教|沒資格教/.test(q))return ['L0521']
+   }
+   return ids
+ });
+ const used=new Set();
+ // Unknown rows keep their current offer and reserve its ID.
+ for(let j=0;j<items.length;j++)if(items[j]===undefined){
+   const old=slots[j].closest('.storyChoice')?.querySelector('[data-story]')?.dataset.story;
+   if(old)used.add(old)
+ }
+ const available=k=>!used.has(k)&&!finished15.has(k)&&ssEligible20(k)&&!ssTwin20(k,[...used])&&(!guestFlags11[k]||k==='L1501'||k==='F502');
+ const pick=items.map(ids=>ids===undefined?undefined:null);
+ // Priority first, then vetted backups. A fallback cannot steal another reply's lead.
+ for(let rank=0;rank<3;rank++)items.forEach((ids,j)=>{
+   const k=ids?.[rank];
+   if(pick[j]!==null||!k||!available(k))return;
+   pick[j]=k;used.add(k)
+ });
+ return pick
+}
+
+for(const k of ['door','fran','kat','prep','snooze'])fresh22[k].type='文章';
+fresh22.three.show='J. Brown Yoga Talks · She Coombes｜主持人開場';
+fresh22.three.time='0:10–13:37';
+fresh22.drive.show='Passion Project #65 · Natalie Suppa';
+fresh22.drive.time='約 28:49';
+fresh22.door.show='Rachel Yoga · When to say “no” to a yoga job（讀者來信）';
+fresh22.family.show='Lindywell · Sarah Beth';
+titles22.van='溫哥華一放晴，學生呢？';
+titles22.three='只來三個，J. Brown 好高興';
+titles22.fran='Francesca 又上班了';
+titles22['L1714']='J. Brown 過不了馬路';
+
+Object.assign(stories,fresh22);
 const safe13=k=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(stories,k);
 const onlyIds13=a=>Array.isArray(a)?[...new Set(a.filter(safe13))]:[];
 const completed13=new Set(), exposure13=new Map(), placed13=new Set();
@@ -1366,7 +1976,7 @@ function pick13(pool,n){
  const cost=k=>(prior13.get(k)||0)+(completed13.has(k)?(prefs13.books==='more'?5:1):0);
  return cycle.reduce((best,k)=>cost(k)<cost(best)?k:best)
 }
-function countShelf13(){
+function countShelf13(){if(!arguments[0])return;
  if(prefs13.books==='hide')return;
  let changed=false;
  for(const b of stage.querySelectorAll('.tyStrip [data-story]')){
@@ -1378,11 +1988,11 @@ function countShelf13(){
  if(changed)saveBalance13()
 }
 function recent13(){return tuesdayTales.recent()}
-function snapshotBalance13(){return {ky20:Object.fromEntries(ssDepths20),seen:recent13(),finished:[...finished15],placed:[...placed13],slots:[...trips11]}}
+function snapshotBalance13(){return {links21:[...linked21],child21:[...pairB21],ky20:Object.fromEntries(ssDepths20),seen:recent13(),finished:[...finished15],placed:[...placed13],slots:[...trips11]}}
 function resumeBalance13(data){
  trips11.clear();beginBalance13();
  const ids=onlyIds13(data?.seen);
- tuesdayTales.resume13(ids);finished15.clear();for(const k of onlyIds13(data?.finished))if(ids.includes(k))finished15.add(k);
+ tuesdayTales.resume13(onlyIds13(data?.finished).filter(id=>ids.includes(id)));finished15.clear();for(const k of onlyIds13(data?.finished))if(ids.includes(k))finished15.add(k);
  for(const k of onlyIds13(data?.placed))placed13.add(k);
  ssRestore20(data);
  if(Array.isArray(data?.slots))for(const pair of data.slots.slice(-512)){
@@ -1393,27 +2003,27 @@ function resumeBalance13(data){
  }
 }
 function clearBalance13(){
- tuesdayTales.wipe13();ssDepths20.clear();finished15.clear();visits11.clear();trips11.clear();completed13.clear();exposure13.clear();
+ tuesdayTales.wipe13();ssDepths20.clear();linked21.clear();pairB21.clear();finished15.clear();visits11.clear();trips11.clear();completed13.clear();exposure13.clear();
  beginBalance13();writeLocal13(balanceKey13,null)
 }
 // A causal reference is allowed only after the last paragraph was actually in view, above the controls.
 function rememberRead13(){
  const card=inside.querySelector('[data-card9]');
  const id=card?.dataset.card9;
- if(!safe13(id)||finished15.has(id)&&!card.dataset.exchange20)return;
+ if(!safe13(id)||card.dataset.ack21||card.dataset.leaving21||!layer.open||document.hidden||!inside.clientHeight)return;
  const lines=card.querySelectorAll('.tyStoryCopy p'),last=lines[lines.length-1];
  if(!last)return;
  if(card.dataset.notBefore20&&performance.now()<Number(card.dataset.notBefore20))return;
  if(inside.clientHeight){
   const r=last.getBoundingClientRect(),pane=inside.getBoundingClientRect();
-  const bottom=Math.min(pane.bottom,card.querySelector('.tyControls')?.getBoundingClientRect().top??pane.bottom);
+  const bottom=Math.min(pane.bottom,innerHeight,card.querySelector('.tyControls')?.getBoundingClientRect().top??pane.bottom);
   if(r.bottom>bottom+1||r.bottom<=pane.top||!r.height)return;
  }
- const before=card.dataset.finished20;ssRead20(card);if(card.dataset.exchange20)tuesdayTales.ack20(id);if(finished15.has(id)){if(card.dataset.finished20!==before)persist13();return}finished15.add(id);rvSeen20(id);
+ card.dataset.ack21='y';ssRead20(card);tuesdayTales.ack20(id);if(finished15.has(id)){persist13();return}finished15.add(id);rvSeen20(id);
  if(!completed13.has(id)){completed13.add(id);saveBalance13()}
  persist13()
 }
-document.addEventListener('scroll',e=>{if(e.target===inside)rememberRead13()},true);
+document.addEventListener('scroll',e=>{if(e.target===inside)rememberRead13()},true);document.addEventListener('visibilitychange',()=>{const c=inside.querySelector('[data-card9]');if(!document.hidden&&layer.open&&c&&!c.dataset.ack21)wait21(c)})
 window.addEventListener('resize',()=>{if(layer.open)rememberRead13()});
 
 // Curated episode pairs only. The key is the story just opened, not a first-name match.
@@ -1651,7 +2261,7 @@ const tuesdayTales = (function(){
  const visited12=new Set();
  let latest9='', previous9='', parent9=null;
  function newTrip(){
-   beginBalance13();ssDepths20.clear();finished15.clear();trips11.clear();visited12.clear();latest9=previous9='';parent9=null;
+   beginBalance13();ssDepths20.clear();linked21.clear();pairB21.clear();finished15.clear();trips11.clear();visited12.clear();latest9=previous9='';parent9=null;
  }
  function quiet9(){
    return s.still8||s.blank7||['quiet','pause7','float8','restAsk8','restStudent8','restClass8','restBoat8','restReply8','restLake8','restStay8'].includes(s.at);
@@ -1659,44 +2269,45 @@ const tuesdayTales = (function(){
  function atShore9(){
    return ['dock','reveal','note','gift7','edit','write7','end'].includes(s.at);
  }
- function mark(k,main,defer=false){
-   if(!defer)opened.add(k);visited12.delete(k);visited12.add(k);rememberRead13();
-   // Only the original main card may update the plot. Reunion cues stay inside story cards.
-   if(main&&!defer)s.read7=[...(s.read7||[]).filter(id=>id!==k),k];
-   if(k!==latest9){previous9=latest9;latest9=k}
-   if(defer)return;
-   ack20(k)
- }
+ function mark(k){visited12.delete(k);visited12.add(k);if(k!==latest9){previous9=latest9;latest9=k}}
  function ack20(k){
+   mark(k);
+   for(const b of stage.querySelectorAll('[data-cue-cd][data-story="'+k+'"]')){
+     b.dataset.tyRead='true';b.querySelector('strong').textContent='再聽一次'
+   }
    opened.add(k);
    if(inside.querySelector('[data-card9]')?.dataset.ssmain20==='y'&&!s.read7?.includes(k))s.read7=[...(s.read7||[]),k];
    for(const b of document.querySelectorAll('.tyNote[data-story="'+k+'"]')){
      b.dataset.tyRead='true';
+     if(b.closest('.linkedCD')){if(!b.getAttribute('aria-label')?.endsWith('讀過了'))b.setAttribute('aria-label',b.getAttribute('aria-label')+'，讀過了');continue}
      b.setAttribute('aria-label','讀 '+first(k)+' 的故事，'+title(k)+'，讀過了');
    }
  }
- function extra9(k,inList,p20=''){
+ function extra9(k,inList,p20='',category22=false){
    if(quiet9()||(s.at==='end'&&s.plan==='keep'))return '';
    const onShore=atShore9();
-   const last=latest9===k?previous9:latest9;
+   const last=latest9===k?previous9:latest9;const ordinary21=['book',s.theme,s.at,inList?'list':'stage',k,''].join('|');
    const pair=ssPairs20[p20];
    const candidates=pair?[[pair.b,pair.bridge]]:(related9[k]||[]).slice();
+   if(!pair&&inList&&onShore)for(const [code,p] of Object.entries(ssPairs20)){
+     if(p.a===k&&p.b&&stories[p.b]&&!candidates.some(([id])=>id===p.b))candidates[category22?'unshift':'push']([p.b,p.bridge])
+   }
    if(!pair&&onShore&&shoreOnly11[k])candidates.push(shoreOnly11[k]);
    const choices=candidates.filter(([id])=>{
-     if(id===k||!stories[id]||id===last||visited12.has(id))return false;
-     if(ssTwin20(id,[k,...visited12])||pair&&!inList&&!ssEligible20(id))return false;
+     const replay=pair?linked21.has(p20):linked21.has(ordinary21+id);if(id===k||!stories[id]||!replay&&(id===last||visited12.has(id)))return false;
+     if(!replay&&(ssTwin20(id,[k,...visited12])||pair&&!inList&&!ssEligible20(id)))return false;
      if(!onShore&&((guestFlags11[id]&&!(p20==='06-03'&&id==='L0012'))||id==='p13'&&s.at!=='restStay8'||id==='p7'&&s.theme==='income'&&!s.memberBack8))return false;
-     if(!inList&&(stage.querySelector('.tyNote[data-story="'+id+'"]')||s.skipBooks10?.includes(id)))return false;
+     if(!inList&&!replay&&(stage.querySelector('.tyNote[data-story="'+id+'"]')||s.skipBooks10?.includes(id)))return false;
      return true
    }).slice(0,onShore?2:1);
-   if(!choices.length)return '';
+   if(!choices.length)return '';if(pair)linked21.add(p20);else for(const [id] of choices)linked21.add(ordinary21+id);
    return '<div class="bookmarks9"><div class="pre9">船夫又想起'+(choices.length===2?'兩':'一')+'件事</div>'+
      choices.map(([id,line])=>'<button type="button" class="leaf9" data-more9="'+id+'"><span>'+escape(line)+'</span><span class="link9">'+book+'<b>'+escape(first(id))+'</b><span>'+escape(title(id))+'</span><span class="status9">'+(opened.has(id)?check+'<span>已讀</span>':caret)+'</span></span></button>').join('')+'</div>';
  }
  function shoreBook(){
    const chosen=topic11();const k=stories[chosen]&&!s.skipBooks10?.includes(chosen)?chosen:ports9[s.theme];
-   if(prefs13.books==='hide'||!k||visited12.has(k)||quiet9()||s.plan==='keep')return tiny('船上的故事',ops.library,book);
-   const label=(opened.has(k)?'再讀':'翻開')+'〈'+title(k)+'〉';
+   if(prefs13.books==='hide'||!k||finished15.has(k)||quiet9()||s.plan==='keep')return tiny('船上的故事',ops.library,book);
+   const label=opened.has(k)?'再聽一次這趟的故事':'聽一則靠岸的故事';
    return '<button type="button" class="textbtn" data-shore9="'+k+'" aria-haspopup="dialog">'+book+escape(label)+'</button>';
  }
  function showBox(keys){
@@ -1717,7 +2328,7 @@ const tuesdayTales = (function(){
      resume='<button type="button" class="tyAside" data-ty-list="'+keys.join(' ')+'">'+book+'回木盒</button>';
    }else if(cat!==null){
      if(k==='L1683'&&cat==='sub'&&!quiet9()&&s.plan!=='keep')p20='EX01';
-     more=extra9(k,true,p20);
+     more=extra9(k,true,p20,!!cat);
      resume='<button type="button" class="tyAside" data-return7="'+escape(cat)+'">'+book+'回故事清單</button>';
    }else if(other.length===1){
      resume='<button type="button" class="tyAside" data-pair9="'+other[0]+'">'+book+'讀 '+escape(first(other[0]))+' 的故事</button>';
@@ -1725,18 +2336,14 @@ const tuesdayTales = (function(){
      more=extra9(k,false,p20);
    }
    const source=/^https:\/\//.test(story.url)?'<a class="tySource" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" href="'+escape(story.url)+'"><span class="tyProgram">'+escape(story.show)+'<small>'+(story.type?escape(story.type)+'轉述':'訪談轉述')+(story.time?' · '+escape(story.time):'')+'</small></span><span class="tyListen">'+(story.type==='文章'?'讀原文':story.type==='原作'?'讀原作':'聽原集')+' '+external+'</span></a>':'';
-   const hello=p20&&!childOf?ssLine20(p20,'open'):private15||childOf||mode==='object'||quiet9()||s.plan==='keep'||visited12.has(k)?'':reunion13(k);
+   const hello=p20&&!childOf?(lastFocus?.dataset?.cueCd?'':ssLine20(p20,'open')):private15||childOf||mode==='object'||quiet9()||s.plan==='keep'||visited12.has(k)?'':reunion13(k);
    const art='<article class="tyPanel tyPostcard" '+(p20?'data-exchange20="'+p20+'" data-finished20="'+depth20+'" ':'')+(private15?'data-saved15':'data-card9')+'="'+k+'"><header class="tyPostHead"><div><span class="tyBy">'+escape(name)+'</span><h3>'+escape(title(k))+'</h3>'+heart15(k)+'</div><figure>'+image(k)+'<figcaption>情境示意</figcaption></figure></header>'+(hello?'<div class="again13"><small>船夫</small>'+escape(hello)+'</div>':'')+'<div class="tyStoryCopy">'+story.paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+'</div>';
    if(private15)return openLayer(art+source+'<footer class="tyControls"><button type="button" class="tyAside" data-fn="backShelf15">回收藏</button><button type="button" class="tyBack" data-fn="close">回到船上</button></footer></article>','我的收藏','taleLayer card9');
    const label=childOf?'接著〈'+title(childOf)+'〉':first(k)+(/[a-z]$/i.test(first(k))?' 的故事':'的故事');
-   openLayer(art+(p20?(p20==='EX01'?'<div class="afternote7"><small>船夫</small>'+escape(ssLine20(p20,childOf?'two':'one'))+'</div>':''):margin11(k,main?mode:""))+source+more+'<footer class="tyControls">'+resume+'<button type="button" class="tyBack" data-ty-close>回到船上</button></footer></article>',label,'taleLayer card9');
-   if(p20||Object.values(rvEvent20).some(keys=>keys.includes(k))){
-    const card=inside.querySelector('[data-card9]');
-    card.dataset.notBefore20=String(performance.now()+900);
-    card.dataset.ssmain20=main?'y':'n';
-    setTimeout(()=>{if(card.isConnected&&layer.open)rememberRead13()},930);
-   }
-   mark(k,main,!!p20);persist13();
+   openLayer(art+(p20?(p20==='EX01'?'<div class="afternote7"><small>船夫</small>'+escape(ssLine20(p20,childOf?'two':'one'))+'</div>':''):margin11(k,main?mode:""))+source+storyActions22(more,resume,main,childOf,k),label,'taleLayer card9');
+   const card=inside.querySelector('[data-card9]');card.dataset.ssmain20=main?'y':'n'; if(p20)card.dataset.finished20=String(ssDepth20(p20));wait21(card);
+   stage.querySelectorAll('.ssBack20').forEach(p=>p.remove());
+   persist13();
  }
  function open(keys,k=null){
    const list=valid(keys);
@@ -1748,25 +2355,27 @@ const tuesdayTales = (function(){
    const id=b.dataset.more9||b.dataset.pair9;
    if(!root||!stories[id]||!inside.contains(b)||b.closest('[data-card9]')?.querySelector('[data-parent9]'))return;
    const pair=b.hasAttribute('data-pair9');
-   if(!pair)b.querySelector('.status9').innerHTML=check+'<span>已讀</span>';
+
    rememberRead13();
    const p20=b.closest('[data-card9]')?.dataset.exchange20||'',depth20=+b.closest('[data-card9]')?.dataset.finished20||0;
-   parent9={html:inside.innerHTML,label:activeLayer.label,style:activeLayer.style,y:inside.scrollTop,
+   const base=b.closest('[data-card9]'), delta=base.dataset.delta21,remain=Math.max(0,(+base.dataset.notBefore20||0)-performance.now());parent9={remain,html:inside.innerHTML,label:activeLayer.label,style:activeLayer.style,y:inside.scrollTop,
      selector:pair?'[data-pair9]':'[data-more9="'+id+'"]'};
-   showOne([id],id,{childOf:root,mode:pair?'pair':'more',p20,depth20});
+   showOne([id],id,{childOf:root,mode:pair?'pair':'more',p20,depth20});if(delta)inside.querySelector('[data-card9]').dataset.delta21=delta;
  }
  function back9(){
    if(!parent9)return;
    const {html,label,style,y,selector}=parent9;
    rememberRead13();
    const depth=+inside.querySelector('[data-exchange20]')?.dataset.finished20||0;
+   const delta=inside.querySelector('[data-card9]')?.dataset.delta21;
    openLayer(html,label,style);
+   const restored=inside.querySelector('[data-card9]'); if(restored){if(delta)restored.dataset.delta21=delta;sync21();if(!restored.dataset.ack21)wait21(restored,parent9.remain??900)}
    const original=inside.querySelector('[data-exchange20]');
    if(original&&depth>0)original.dataset.finished20=String(depth);
    inside.scrollTop=y;
    const link=inside.querySelector(selector);
    link?.focus({preventScroll:true});
-   revealRow12(link,link?.hasAttribute('data-pair9')?null:inside.querySelector('.tyControls'));
+   if(!restored?.querySelector('.reader22'))revealRow12(link,link?.hasAttribute('data-pair9')?null:inside.querySelector('.tyControls'));
  }
  document.addEventListener('click',e=>{
    const b=e.target.closest('button[data-story],button[data-ty-list],button[data-ty-close],button[data-more9],button[data-parent9],button[data-pair9],button[data-shore9]');
@@ -1783,8 +2392,7 @@ const tuesdayTales = (function(){
  });
  // Snapshot the previous scene so Back and object flips keep the same suggestions.
  function skipNext10(){
-   const offered=prefs13.books==='hide'?[]:Array.from(stage.querySelectorAll('.tyStrip [data-story]'),b=>b.dataset.story);
-   return [...new Set([...offered,...(s.read7||[]),...visited12])];
+   return [...new Set([...(s.read7||[]).filter(id=>finished15.has(id)),...finished15])];
  }
  function resume13(ids){
    visited12.clear();
@@ -1792,7 +2400,7 @@ const tuesdayTales = (function(){
    const recent=[...visited12];latest9=recent.at(-1)||'';previous9=recent.at(-2)||'';parent9=null
  }
  function wipe13(){opened.clear();resume13([])}
- return {ack20,readSaved15:k=>showOne([k],k,{mode:'saved15'}),resume13,wipe13,recent:()=>Array.from(visited12),open,collection,seen:k=>opened.has(k),readThisTrip:k=>visited12.has(k),newTrip,shoreBook,skipNext10};
+ return {ack20,readSaved15:k=>showOne([k],k,{mode:'saved15'}),resume13,wipe13,recent:()=>Array.from(visited12),open,collection,seen:k=>opened.has(k),readThisTrip:k=>finished15.has(k),newTrip,shoreBook,skipNext10};
 })();
 // Keep the student's answer and the membership card's reverse side a surprise.
 function eventBooks9(keys){
@@ -2263,7 +2871,7 @@ const ferryLanding7=(()=>{
       const row=selected();
       root.querySelectorAll('[data-pick-arc]').forEach(b=>b.setAttribute('aria-pressed',String(b===stop)));
       root.querySelector('.w7-art').innerHTML=picture(row);
-      root.querySelector('#w7-reply').innerHTML=reply(row);
+      root.querySelector('#w7-reply').innerHTML=reply(row);groupStories21();
       capture13();const target=root.querySelector('.w7-go');
       if(target.getBoundingClientRect().bottom>window.innerHeight-10){
         target.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
@@ -2429,6 +3037,7 @@ const groups7={sub:['p1','p8','p12','sub5','cover','adam'],practice:['cathy','ma
 const titles7={sub:'有代課就接',practice:'沒空練習',rest:'休息不夠',teach:'教課卡住',class:'學生變少',income:'收入不穩'};
 for(const [route,books] of Object.entries({"sub":["F101","F102","F103","L1856","L0203","L0277","L0318","L0364","L0422","L0615","L0822","L0857","L0924","L0327","L1178","L1245","L1281","L1372","S146","L1501","L1587","L1683","L1748","K114.13","K003.15","K077.51","K092.11","K167.14","K199.13","K001.48"],"practice":["F201","F202","F203","F204","F205","L1282","O10","O12","S003","L0035","L0122","S024","L0420","L0749","L1279","S145","L1451","L1045","L1342","K010.12","K015.9","K017.214-216","K040.1","K042.31","K063.34","K070.7","K093.1","K126.9","K186.1","K195.6-9"],"rest":["F302","F303","L0012","O15","S047","L0388","L0578","L0750","L0885","L1114","L1322","L1610","L1714","L1772","L0972","L1138","L1821","S193","K004.30","K032.16","K118.7"],"teach":["F401","F402","F404","L1614","O11","O13","O14","O16","L0048","L0121","L0200","L0348","L0457","S051","S054","L0521","S079","L0742","L0744","L0787","L0922","L1000","L1371","L1377","L1392","L1606","L1046","K033.8","K034.12","K089.22-23","K106.168-170","K143.186-187","K147.1","K171.41-42","K183.74-75"],"class":["F501","F502","L0801","L0069","L0153","L0294","L0391","L0400","L0537","L0614","S075","L0782","L0862","L0919","L0943","L0988","L1050","L1168","L1171","L1386","L1881","K114.12-13","K021.5","K063.33-34","K071.20","K086.12","K138.1"],"income":["F502","F601","F602","F603","F604","F605","F606","L0092","L1529","L0011","L0166","S021","L0337","L0531","S061","L0600","L0865","L1263","L1544","L1625","L1737","L1836","K114.18","K014.99-102","K057.2","K082.163","K090.22","K153.6","K164.3","K114.97-100"]}))groups7[route].push(...books);
 ssSetup20();
+for(const [route,keys] of Object.entries(groups22))for(const id of keys)if(stories[id]&&!groups7[route].includes(id))groups7[route].push(id);
 const shelfHeadings={sub:'代課',practice:'練習',rest:'休息',teach:'教學',class:'學生',income:'收入'};
 function startArc(theme){go(theme==='practice'?'last':'first7',{...boot,...restInit8,...otherInit8,theme,changed7:null,read7:(s.at==='welcome'?(s.read7||[]):[]).filter(k=>groups7[theme].includes(k)),planned:theme!=='practice',picked7:theme,record:[],choice7:null,circle7:false,blank7:false,fast7:false,kept7:null,old:null,quiet:false,show:false,join:false,dock:null,advice7:false,view7:null,branch7:null,reply7:null,via7:null,arcCue7:null,plan:null,need:false,sent:false,prep:false,bed:'',travel:'',minute:'',draftTime:null,myline:null,mood:0})}
 function returnMap(){go('welcome',{...boot,...restInit8,...otherInit8,picked7:null,theme:null,planned:false,record:[],blank7:false,quiet:false,old:null})}
@@ -2664,7 +3273,7 @@ function shelfRows11(active){
  const all=groups7[active]||Object.keys(stories);
  const word=shelfQuery11.toLowerCase().trim();
  const ids=word?all.filter(k=>{
-   const t=stories[k];return [t.name,t.title,t.show,...t.paragraphs].some(s=>s?.toLowerCase().includes(word))
+   const t=stories[k];return [t.name,t.title,titles22[k],t.show,...t.paragraphs].some(s=>s?.toLowerCase().includes(word))
  }):all;
  const count=Math.max(1,Math.ceil(ids.length/8));
  const page=shelfPage11=Math.min(count-1,Math.max(0,shelfPage11));
@@ -2734,9 +3343,10 @@ try{history.replaceState({key,pos},'');history.scrollRestoration='manual'}catch{
 function go(to,extra={}){
  if(layer.open){closeLayer(()=>go(to,extra));return}
  if(s.at==='start'&&!detached15&&prefs13.save)adopt15();
+ const promptCD=to===s.at?s.promptCD:pickCueCD(to);
  if(to==='welcome'){trip15=tripCode15();rev15=0;tuesdayTales.newTrip()}fork13();
  const skipBooks10=to==='welcome'?[]:to===s.at?s.skipBooks10:tuesdayTales.skipNext10();
- s={...(['welcome','first7','last'].includes(to)?boot:s),...extra,at:to,skipBooks10};stack.splice(++pos);stack.push(s);
+ s={...(['welcome','first7','last'].includes(to)?boot:s),...extra,at:to,edition22:to===s.at?s.edition22:null,skipBooks10,promptCD:promptCD||''};sameSceneCD=to===stack[pos].at&&s.theme===stack[pos].theme;stack.splice(++pos);stack.push(s);
  try{history.pushState({key,pos},'')}catch{}render();
 }
 function restart(){if(layer.open){closeLayer(restart);return}reset13();tuesdayTales.newTrip();key='tue'+Date.now();s={...boot};pos=0;stack=[s];try{history.replaceState({key,pos},'')}catch{}render()}
@@ -2757,8 +3367,8 @@ function openLayer(html,label,style=''){
  if(!layer.open)layer.showModal();inside.scrollTop=0;layer.scrollTop=0;layer.querySelector('[data-fn=close]').focus({preventScroll:true})
 }
 function clearLayer(){
- if(inside.querySelector('[data-exchange20][data-card9]')){rememberRead13();ssBack20()}
- if(activeLayer){activeLayer.y=inside.scrollTop;activeLayer.shelf=!!inside.querySelector('#find11')}
+ if(inside.querySelector('[data-card9]')){rememberRead13();ssBack20()}const foldBack21=return21();
+ if(activeLayer){if(inside.querySelector('[data-card9]'))activeLayer.html=inside.innerHTML;activeLayer.y=inside.scrollTop;activeLayer.shelf=!!inside.querySelector('#find11')}
  if(s.at==='end'){
    mountTicket14();
    const offer=stage.querySelector('[data-shore9]');
@@ -2769,9 +3379,9 @@ function clearLayer(){
  riderFocus15=null;if(layer.open)layer.close();document.body.classList.remove('lock');inside.innerHTML='';hasLayerState=false;
  if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});if(window.scrollY!==shipY12)window.scrollTo(0,shipY12);
  if(shipWidth12!==window.innerWidth&&lastFocus?.isConnected&&stage.contains(lastFocus))lastFocus.scrollIntoView({block:'nearest',inline:'nearest'});
- let fn=onClose;onClose=null;if(fn)fn()
+ let fn=onClose;onClose=null;if(fn)fn();else if(foldBack21)requestAnimationFrame(focus21)
 }
-function closeLayer(fn){
+function closeLayer(fn){const leaving21=inside.querySelector('[data-card9]');if(leaving21&&layer.open){rememberRead13();leaving21.dataset.leaving21='1'}
  if(!layer.open)return;onClose=typeof fn==='function'?fn:null;
  if(hasLayerState&&history.state?.popup){hasLayerState=false;
   const previous=activeLayer;
@@ -2795,17 +3405,17 @@ window.addEventListener('popstate',e=>{
  if(t.popup&&activeLayer){shipWidth12=window.innerWidth;shipY12=window.scrollY;hasLayerState=true;lastFocus=document.activeElement;document.body.classList.add('lock');layer.showModal();
    const {html,label,style,shelf,y}=activeLayer;
    if(shelf){shelfScroll7=y||0;library7(shelfTab11,true)}
-   else if(style.includes("rv20")){if(hush16())closeLayer();else ops.river20()}else{openLayer(html,label,style);inside.scrollTop=y||0}
+   else if(style.includes("rv20")){if(hush16())closeLayer();else ops.river20()}else{openLayer(html,label,style);inside.scrollTop=y||0;const c=inside.querySelector('[data-card9]');if(c){delete c.dataset.leaving21;wait21(c);sync21()}}
  }
 });
-function menu(){openLayer('<div class="panelBtns"><button data-fn="close">回到剛剛那句話</button><button data-fn="library">打開船上的木盒</button><button data-fn="shelf15">我的收藏</button>'+visitLink20()+'<button data-fn="play15">船上的小插曲　·　換你當船夫</button><button data-fn="settings13">閱讀與續搭</button><button data-fn="sail14">選一班船　·　'+shift14()+'</button>'+(s.at!=='start'?'<button data-fn="history13">剛剛聊到哪了？</button>':'')+(s.at!=='start'&&s.at!=='end'?'<button data-fn="moor">今天先靠岸</button>':'')+'<button data-fn="map">回循環圖，換件事聊</button><button data-fn="info">故事出處與原作</button><button data-fn="classic">直接剪箭頭 · 經典版</button><button data-fn="confirm">從頭再玩</button><a href="../../index.html">回瑜珈故事館首頁</a></div>','這一程')}
+function menu(){if(s.at==='start')return opener21();openLayer('<div class="panelBtns"><button data-fn="close">回到剛剛那句話</button><button data-fn="library">打開船上的木盒</button><button data-fn="shelf15">我的收藏</button>'+visitLink20()+'<button data-fn="play15">船上的小插曲　·　換你當船夫</button><button data-fn="settings13">閱讀與續搭</button><button data-fn="sail14">選一班船　·　'+shift14()+'</button>'+(s.at!=='start'?'<button data-fn="history13">剛剛聊到哪了？</button>':'')+(s.at!=='start'&&s.at!=='end'?'<button data-fn="moor">今天先靠岸</button>':'')+'<button data-fn="map">回循環圖，換件事聊</button><button data-fn="info">故事出處與原作</button><button data-fn="classic">直接剪箭頭 · 經典版</button><button data-fn="confirm">從頭再玩</button><a href="../../index.html">回瑜珈故事館首頁</a></div>','這一程')}
 function confirmAgain(){openLayer('<div class="panelBtns"><p>這趟的選擇會清掉。要從碼頭重新出發嗎？</p><button data-fn="restart">好，再上一次船</button><button data-fn="close">先繼續這一趟</button></div>','從頭再玩')}
 const ops={library:()=>openChest8(s.theme||s.picked7||''),map:returnMap,classic:classic7,info:showInfo7,undo,menu,close:()=>closeLayer(),restart,confirm:confirmAgain,moor:()=>go('pause7',{quiet:true,blank7:true}),save:saveTicket,share:shareTicket,preview:ticketPreview};
 document.addEventListener('click',ev=>{
  let b=ev.target.closest('[data-act],[data-fn]');if(!b||!b.isConnected||b.disabled)return;
  if(b.dataset.fn)ops[b.dataset.fn]?.();else {
    picked13=b.matches('.opt')&&!b.hasAttribute('data-day8')?(b.querySelector('span')||b).textContent.trim():'';
-   try{events[+b.dataset.act]?.()}finally{picked13=''}
+   pickedButtonCD=b;try{events[+b.dataset.act]?.()}finally{pickedButtonCD=null;picked13=''}
  }
 });
 const bind=f=>'data-act="'+(events.push(f)-1)+'"';
@@ -2845,7 +3455,7 @@ function dragPaper(){
 function planButtons(){return choices(...noteKinds.map((n,i)=>nearChoice(n,'booked',{kind:i,planned:true},['cathy','ruth','marque'][i])))}
 function take(a){return ()=>go('move',{accept:a})}
 function outcome(what){return ()=>go('result',{what})}
-const firstView=()=>'<section class="intro"><div class="tag">瑜珈老師的惡性循環'+skyButton14()+'</div><h1 tabindex="-1">老師，<br>這一程我送你。</h1><div class="preamble">教完課啦？還是正要趕下一堂？<br>上船吧，我送你。</div>'+talk(hello14())+choices(primary('好啊，聊一會兒。','welcome'),tiny('想先聽個故事。',ops.library,book),tiny('今天，陪我坐一下就好。',()=>go('pause7',{blank7:true,quiet:true}),wave))+'</section>';
+const firstView=()=>first21();
 function moveButtons(){
  const options=s.kind===0?['我教完再練。','明天早點起來練。','挪到下個星期二。']:s.kind===1?['去上隔壁十一點的課。','改上早上七點那堂。','下星期二再當學生。']:['教完先補個眠。','今天提早上床。','下星期二再睡到飽。'];
  return choices(...options.map((n,i)=>nearChoice(n,['after','early','week'][i],{move:['after','early','week'][i]},[['cathy','marque','sub5'],['lin2','ruth','sub5'],['p13','night','sub5']][s.kind][i],'moveHere')))
@@ -3078,7 +3688,7 @@ async function shareTicket(){
 function render(stay=false){
  events=[];document.body.className=s.at==='start'?'start':s.at==='again'?'return':['dock','note','edit','end','reveal','write7','gift7'].includes(s.at)?'shore':'';
  $('#left').innerHTML=s.at==='start'?'<a class="brand" href="../../index.html" title="回到瑜珈故事館首頁" aria-label="IronyogAI，回到瑜珈故事館首頁"><img src="../../boatman.webp" alt=""><span>Ironyog<em>AI</em></span></a>':'<a class="brand home-icon" href="../../index.html" title="回到瑜珈故事館首頁" aria-label="IronyogAI，回到瑜珈故事館首頁"><img src="../../boatman.webp" alt=""></a><button data-fn="undo">'+back+'上一句</button><span class="sub">'+(titles7[s.theme]||'')+'</span>';
- stage.dataset.part=s.at;stage.innerHTML=screen();finish8();tie11();echo13();applyView13();tide14();capture13();invite15();arrival20();
+ stage.dataset.part=s.at;stage.innerHTML=screen();finish8();tie11();echo13();applyView13();groupStories21();sameSceneCD=false;tide14();capture13();invite15();arrival20();
  // Keep the original face on Back/Forward. Only a new turn can choose the other face.
  if(s.at==='flip'&&s.show&&!seen){seen=true;if(owns15())writeLocal13(memo,'ashore')}
  if(s.at==='end'){
@@ -3170,6 +3780,7 @@ const otherDay8=(()=>{
    case 'first7':return page(a.stamp,a.title,pic('n06','備課本，第一頁'),scene(a.open)+talk(a.ask)+rows8(a.a,'second7'),'act7 oa8');
    case 'second7':{
     const notes=['上禮拜教過了，明天換什麼？','這一句講到哪裡，要停一下？','做一個動作，爬起來寫兩行。'];
+    if(i===0)return page(a.mid[0],'明天的十五分鐘',blank8('備課本　·　第三頁','上禮拜教過的那一段','明天，空出十五分鐘。','').replace('oa8-leaf','oa8-leaf spare21'),talk('最後這十五分鐘，你想怎麼帶？')+rows8(a.b,'third7'),'act7 oa8');
     return page(a.mid[0],'明天的十五分鐘',blank8('備課本　·　第三頁',notes[i],'明天，最後一段', '<i></i><i></i>'),
      me(z[0][0])+scene(z[0][2])+talk('明天那堂課，最後十五分鐘你打算怎麼帶？')+rows8(a.b,'third7'),'act7 oa8')
    }
@@ -3993,8 +4604,8 @@ document.addEventListener('click',e=>{
 function settings13(){
  const group=(key,label,options)=>'<fieldset><legend>'+label+'</legend>'+Object.entries(options).map(([v,l])=>'<button type="button" data-pref13="'+key+'" data-val13="'+v+'" aria-pressed="'+(String(prefs13[key])===v)+'">'+l+'</button>').join('')+'</fieldset>';
  openLayer('<div class="prefs13">'+group('size','閱讀字級',{auto:'一般',large:'大字',xl:'特大字'})+
- group('books','選項旁的故事',{auto:'跟船夫聊聊',more:'多聽一點',hide:'收起書籤'})+
- '<p class="sample13">欸，老師。要不要再坐一會兒？</p><p>'+(prefs13.books==='hide'?'書籤收好了。想聽故事，木盒還在。':prefs13.books==='more'?'每個回答旁最多一篇。想多看，還有這條航線沒讀過的故事。':'想聽故事，點回答下方的小書籤。')+'</p>'+
+ group('books','船上的故事',{auto:'點開再看',more:'多聽一點',hide:'只留木盒'})+
+ '<p class="sample13">欸，老師。要不要再坐一會兒？</p><p>'+(prefs13.books==='hide'?'書籤收好了。想聽故事，木盒還在。':prefs13.books==='more'?'展開故事後，還能找這條航線沒讀過的故事。':'點「那，別的老師呢？」翻面看故事。按「換我回答」回來，不會替你選。')+'</p>'+
  group('save','下次再上船',{true:'記住航程',false:'不保留進度'})+
  '<p>主線進度存在這個瀏覽器。換線會取代上一趟進度。手寫的話請另外存成船票。關閉後不再保存航程與翻閱紀錄。短航小冊也會清掉。原收藏暫時收起，新的收藏只留在這個分頁。字級、書籤顯示與航班偏好會保留。</p>'+
  (detached15?'<p role="status">另一個分頁已更新航程。這頁先不存。請先存好船票，再重新整理，接著最新進度。</p>':'')+
@@ -4002,19 +4613,11 @@ function settings13(){
  '<div class="panelBtns"><button data-fn="close">好，回船上</button><button data-fn="erase13">清除航程與閱讀記憶…</button><button data-fn="menu">回選單</button></div></div>','閱讀與續搭')
 }
 function applyView13(){
- if(s.at==='start'){
-  const prev=load13();
-  if(prev){
-   const stop=prev.steps.at(-1);
-   const name=titles7[stop.theme]||'上一趟';
-   stage.querySelector('.intro .answers').insertAdjacentHTML('afterbegin','<button type="button" class="opt gold" data-fn="resume13"><span>接著聊上次的事<small class="sub13">'+esc(name)+'　·　'+(stop.at==='end'?'回看船票':'船還在這裡')+'</small></span>'+right+'</button>')
-  }
- }
  const bookMode=prefs13.books==='more';
  if(bookMode&&s.theme&&!s.blank7&&!s.still8&&!s.quiet&&s.plan!=='keep'&&stage.querySelector('.storyChoice .tyStrip')){
    const opts=(groups7[s.theme]||[]).filter(k=>!guestFlags11[k]&&!ssMeta20[k]&&!tuesdayTales.seen(k)&&!stage.querySelector('[data-story="'+k+'"]')&&eventBooks9([k]).length);
    const home=stage.querySelector('.dialogue .answers');
-   if(opts.length&&home)home.insertAdjacentHTML('afterend','<div class="tail center">'+tiny('木盒裡，還有幾位老師',()=>openTales(opts.slice(0,3)),book)+'</div>')
+   if(opts.length&&home)home.insertAdjacentHTML('afterend','<div class="tail center tail21">'+tiny('木盒裡，還有幾位老師',()=>openTales(opts.slice(0,3)),book)+'</div>')
  }
 }
 function fork13(){noteChange16();journal13.splice(pos+1);journal13.push({answer:picked13,heading:'',words:[]});picked13=''}
@@ -4332,7 +4935,7 @@ document.addEventListener('click',e=>{
   again?.focus({preventScroll:true});revealRow12(again,layer.querySelector('.catch15'))
  }
 });
-function invite15(){
+function invite15(){if(s.at==='start')return;
  if(s.at!=='start'&&(s.at!=='end'||s.blank7||s.quiet||s.still8||s.plan==='keep'))return;
  const atStart=s.at==='start';
  const target=stage.querySelector(atStart?'.intro .answers':'.kept .dialogue');
@@ -4771,7 +5374,7 @@ function riverReset20(remove=false){
    if(r.done?.[x.id]===true){rvData20.done[x.id]=true;if(r.skipped?.[x.id]===true){rvData20.skipped=rvData20.skipped||{};rvData20.skipped[x.id]=true}}
   }
   if(typeof r.trip==='string'&&/^[\w-]{1,56}$/.test(r.trip))rvData20.trip=r.trip;
-  if([0,1,2].includes(r.note))rvData20.note=r.note
+  if([0,1,2].includes(r.note))rvData20.note=r.note;rvData20.told21=!!r.told21
  }
 }
 window.riverReset20=riverReset20;
@@ -4851,7 +5454,7 @@ function rvIndex20(tab){
  }
  text+='<div class="acts15">'+more+html+'</div>';
  if(Object.keys(rvData20.at).length)text+=rvAction20('陪船夫划一趟空船。',rvMiddle20,'pLight15 rvCross','一小段路，想安靜也可以。');
- text+='<p class="hint15">'+(fresh.length?'有小點的航線，還有話可以接著聽。':'先聽一段，隔一趟再來。')+' 選了「聽完了」才會記下。'+rvNote20()+'</p>';
+ text+='<p class="hint15">'+(fresh.length?'有小點的航線，還有話可以接著聽。':'先聽一段，隔一趟再來。')+' 這裡按「聽完了」才記。船上讀過的同一段也算。'+rvNote20()+'</p>';
  rvPlace20('老師的渡口',text,false)
 }
 function rvRefs20(x,second){
@@ -4902,12 +5505,12 @@ const rvPause20=[
 function rvMiddle20(){
  if(hush16())return;
  rvNew20();
- const note=rvPause20[rvData20.note]?.[2]||'';
+ const note=rvData20.told21?'':rvPause20[rvData20.note]?.[2]||'';if(note){rvData20.told21=true;rvCommit20()}
  rvPlace20('去接下一位乘客',`<div class="kicker15">過了幾天　／　船上小事</div><h3>去接人，咱們得先划過去。</h3>${note?'<p>'+esc(note)+'</p>':''}<p>船夫彎腰解開繩子。船頭一晃，茶杯跟著晃。旁邊還鋪著一張墊子。</p><div class="acts15">`+rvPause20.map(([answer,body],i)=>rvAction20(answer,()=>{
   rvNew20();
   rvPlace20('船到對岸了','<div class="kicker15">空船　／　靠岸</div><h3>'+esc(body)+'</h3><div class="acts15">'+rvAction20('把纜繩繫好，下船。',()=>{
    if(hush16())return;
-   rvData20.n++;rvData20.note=i;rvCommit20();rvNew20();
+   rvData20.n++;rvData20.note=i;rvData20.told21=false;rvCommit20();rvNew20();
    const next=rvRows20.find(x=>rvPhase20(x.id)==='later'&&+x.route===rvTab20)||rvRows20.find(x=>rvPhase20(x.id)==='later');
    rvPlace20('渡口','<div class="kicker15">另一天</div><h3>船夫把槳挪了挪，空出一個位子。</h3><div class="acts15">'+rvAction20('再搭一趟。',()=>rvIndex20(next?+next.route:rvTab20),'continue16')+rvAction20('今天就到這裡。',()=>closeLayer(),'pLight15')+'</div>',false)
   },'continue16')+'</div>')
