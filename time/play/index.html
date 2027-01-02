@@ -2289,10 +2289,10 @@ const tuesdayTales = (function(){
    const last=latest9===k?previous9:latest9;const ordinary21=['book',s.theme,s.at,inList?'list':'stage',k,''].join('|');
    const pair=ssPairs20[p20];
    const candidates=pair?[[pair.b,pair.bridge]]:(related9[k]||[]).slice();
+   if(!pair&&onShore&&shoreOnly11[k])candidates.push(shoreOnly11[k]);
    if(!pair&&inList&&onShore)for(const [code,p] of Object.entries(ssPairs20)){
      if(p.a===k&&p.b&&stories[p.b]&&!candidates.some(([id])=>id===p.b))candidates[category22?'unshift':'push']([p.b,p.bridge])
    }
-   if(!pair&&onShore&&shoreOnly11[k])candidates.push(shoreOnly11[k]);
    const choices=candidates.filter(([id])=>{
      const replay=pair?linked21.has(p20):linked21.has(ordinary21+id);if(id===k||!stories[id]||!replay&&(id===last||visited12.has(id)))return false;
      if(!replay&&(ssTwin20(id,[k,...visited12])||pair&&!inList&&!ssEligible20(id)))return false;
